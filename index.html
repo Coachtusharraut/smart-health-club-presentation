@@ -16,6 +16,7 @@ html,body{margin:0;width:100%;height:100%;font-family:Inter,Arial,sans-serif;bac
 button{font:inherit}
 .app{height:100vh;width:100vw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:10px 18px 12px}
 .stage-wrap{width:min(calc(100vw - 36px), calc(177.7778vh - 153px));aspect-ratio:16/9;position:relative;flex:none;filter:drop-shadow(0 12px 35px rgba(11,36,56,.10));}
+.stage-wrap{touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;}
 .stage{width:1920px;height:1080px;position:absolute;left:0;top:0;transform-origin:top left;overflow:hidden;border-radius:26px;background:var(--ivory);container-type:inline-size;}
 .slide{position:absolute;inset:0;overflow:hidden;background:var(--ivory);padding:0;display:none;isolation:isolate}
 .slide.active{display:block}
@@ -347,10 +348,6 @@ button{font:inherit}
     </main>
   </div>
   <div class="controls" aria-label="Presentation controls">
-    <div class="control-group">
-      <button class="ctrl" id="prevBtn" type="button" aria-label="Previous slide">← Previous</button>
-      <button class="ctrl primary" id="nextBtn" type="button" aria-label="Next slide or point">Next →</button>
-    </div>
     <div class="control-group"><span class="status" id="status">Slide 1 / 12 · Cover</span><div class="progress"><span id="progressBar"></span></div></div>
     <div class="control-group"><span class="help">SPACE / → next · ← back · R replay · F fullscreen</span><button class="ctrl" id="fullBtn" type="button">Fullscreen</button></div>
   </div>
@@ -425,9 +422,45 @@ async function toggleFull(){
   }catch(e){ status.textContent='Fullscreen not available in this browser'; }
 }
 
-document.getElementById('nextBtn').addEventListener('click', next);
-document.getElementById('prevBtn').addEventListener('click', previous);
+
 document.getElementById('fullBtn').addEventListener('click', toggleFull);
+
+// Touch navigation: swipe left to move forward; swipe right to go back.
+// The gesture is attached to the slide canvas, so no on-screen arrows are needed.
+let swipeStartX = 0;
+let swipeStartY = 0;
+let swipeStartAt = 0;
+let swipeTracking = false;
+
+stageWrap.addEventListener('touchstart', (event) => {
+  if (!event.touches || event.touches.length !== 1) return;
+  const touch = event.touches[0];
+  swipeStartX = touch.clientX;
+  swipeStartY = touch.clientY;
+  swipeStartAt = Date.now();
+  swipeTracking = true;
+}, { passive: true });
+
+stageWrap.addEventListener('touchend', (event) => {
+  if (!swipeTracking || !event.changedTouches || event.changedTouches.length !== 1) {
+    swipeTracking = false;
+    return;
+  }
+  const touch = event.changedTouches[0];
+  const dx = touch.clientX - swipeStartX;
+  const dy = touch.clientY - swipeStartY;
+  const elapsed = Date.now() - swipeStartAt;
+  swipeTracking = false;
+
+  // Ignore taps, vertical gestures and very slow drags.
+  if (Math.abs(dx) < 48 || Math.abs(dy) > 90 || elapsed > 1200) return;
+  if (dx < 0) next();
+  else previous();
+}, { passive: true });
+
+stageWrap.addEventListener('touchcancel', () => {
+  swipeTracking = false;
+}, { passive: true });
 
 window.addEventListener('keydown', (e)=>{
   if(['INPUT','TEXTAREA'].includes(document.activeElement.tagName)) return;
