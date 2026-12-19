@@ -48,6 +48,92 @@ h1{max-width:1450px;margin:12px 0 0;color:var(--navy);font:850 74px/1.05 Manrope
 .controls{width:min(calc(100vw - 24px),calc(177.7778vh - 112px));display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--navy);height:38px}.status{font:700 12px "IBM Plex Mono",monospace;color:#536271;white-space:nowrap}.progress{width:160px;height:6px;border-radius:10px;background:#D9E2DD;overflow:hidden}.progress span{display:block;height:100%;width:0;background:var(--green);transition:width .15s}.help{font:600 12px Inter,Arial,sans-serif;color:#667789;white-space:nowrap}.ctrl{border:1px solid rgba(11,36,56,.15);background:#fff;color:var(--navy);border-radius:10px;padding:8px 13px;font:700 13px Inter,Arial,sans-serif;cursor:pointer}.ctrl:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media(max-width:900px){.app{padding:5px 8px;gap:5px}.stage-wrap,.controls{width:calc(100vw - 16px)}.help{display:none}.progress{width:80px}.status{font-size:10px}.ctrl{padding:7px 10px;font-size:11px}}
 @media(prefers-reduced-motion:reduce){.progress span{transition:none!important}}
+
+/* Targeted visual fixes: D2 V03 cover illustration and slide 07 two-lever layout */
+.slide.cover .cover-layout{
+  grid-template-columns:minmax(0,1fr) minmax(0,.85fr);
+  gap:30px;
+  min-height:0;
+  height:100%;
+  align-items:center;
+}
+.slide.cover .cover-callout{
+  padding:32px 36px;
+  min-width:0;
+}
+.slide.cover .cover-art{
+  width:440px;
+  max-width:100%;
+  height:455px;
+  justify-self:center;
+  align-self:center;
+  position:relative;
+  overflow:visible;
+}
+.slide.cover .cover-art svg{
+  width:100%;
+  height:auto;
+  max-height:440px;
+  display:block;
+}
+.slide.cover .art-label{
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:100%;
+  padding:0 8px;
+  line-height:1.25;
+  text-align:center;
+  color:var(--navy);
+  font-size:13px;
+}
+
+/* Slide 07: place the takeaway after the cards, never on top of their copy */
+.slide:nth-of-type(7) .content{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  justify-content:center;
+  gap:18px;
+  min-height:0;
+}
+.slide:nth-of-type(7) .two-levers{
+  flex:1 1 auto;
+  min-height:0;
+  align-items:stretch;
+  grid-template-columns:minmax(0,1fr) 70px minmax(0,1fr);
+  gap:16px;
+}
+.slide:nth-of-type(7) .lever-card{
+  height:100%;
+  min-height:0;
+  padding:26px 30px;
+  justify-content:flex-start;
+}
+.slide:nth-of-type(7) .lever-card h3{
+  font-size:36px;
+  line-height:1.12;
+}
+.slide:nth-of-type(7) .lever-card p{
+  font-size:21px;
+  line-height:1.32;
+}
+.slide:nth-of-type(7) .lever-card strong{
+  margin-top:auto;
+  padding-top:14px;
+}
+.slide:nth-of-type(7) .plus-sign{
+  align-self:center;
+}
+.slide:nth-of-type(7) .bottom-banner{
+  position:static;
+  flex:0 0 auto;
+  margin:0 38px;
+  padding:15px 24px;
+  line-height:1.28;
+  font-size:21px;
+  box-shadow:0 6px 16px rgba(11,36,56,.06);
+}
 </style></head><body><div class="app"><div class="stage-wrap" id="stageWrap"><main class="stage" id="stage" aria-label="Smart Health Club Day 2 Break the Sitting Cycle presentation"><section class="slide dark"><div class="webcam-safe" aria-hidden="true"></div><div class="brand-row"><div class="logo-box" role="img" aria-label="Official Smart Health Club logo"></div><div class="brand-meta"><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div><div class="tag">DAY 2 · VIDEO 3</div><h1>Break the<br/>sitting cycle.</h1><p class="sub">Your body needs movement between workouts—not only during workouts.</p><div class="content">
 <div class="cover-layout"><div class="cover-callout"><span class="eyebrow">THE EVERYDAY MOVEMENT PRINCIPLE</span><strong>Interrupt long<br/>sitting blocks.</strong><p>Small movement breaks can fit into a real workday.</p><div class="cover-chips"><span>STAND</span><span>WALK</span><span>MOVE</span></div></div><div class="cover-art"><svg viewBox="0 0 520 520" role="img" aria-label="Illustration of a desk changing into walking movement"><circle cx="260" cy="260" r="218" fill="#EAF2E6"/><circle cx="260" cy="260" r="174" fill="#fff"/><path d="M95 310h142M114 310v-105h105v105M139 205v-46h55v46" stroke="#0B2438" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="158" cy="123" r="18" fill="#D49A28"/><path d="M158 145l25 25-18 34M179 168l39-4M165 203l-22 42M160 200l32 42" stroke="#2F6B3B" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M269 264c35-55 89-83 146-86" stroke="#D49A28" stroke-width="10" stroke-dasharray="9 18" fill="none" stroke-linecap="round"/><path d="M395 160l26 18-28 13" fill="none" stroke="#D49A28" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="335" cy="329" r="25" fill="#2F6B3B"/><path d="M329 353l-27 47 37 16 26-38 36 26 19-15-46-56-37-2z" fill="#2F6B3B"/><path d="M341 404l-9 53M399 406l25 42" stroke="#0B2438" stroke-width="16" stroke-linecap="round"/><path d="M274 246l20-15 18 20" stroke="#D49A28" stroke-width="8" fill="none" stroke-linecap="round"/></svg><div class="art-label">FROM STILLNESS<br/>TO SMALL MOVES</div></div></div></div><div class="footer"><span>DAY 2 · MOVE</span><span class="counter">01 / 17</span></div><aside class="speaker-notes" hidden>Introduce the idea: exercise sessions matter, but the hours between them matter too. Today is about interrupting long sitting blocks—not adding a complicated workout plan.</aside></section><section class="slide"><div class="webcam-safe" aria-hidden="true"></div><div class="brand-row"><div class="logo-box" role="img" aria-label="Official Smart Health Club logo"></div><div class="brand-meta"><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div><div class="tag">THE ENGINEER’S WORKDAY</div><h1>Your calendar moves.<br/>Your body may not.</h1><p class="sub">One meeting becomes another. One coding block becomes three. Hours can pass before you stand.</p><div class="content">
 <div class="timeline-board"><div class="time-head"><span>9:00 AM</span><span>12:00 PM</span><span>3:00 PM</span><span>6:00 PM</span></div><div class="timeline-track"><div class="time-block sitting"><b>FOCUS WORK</b><small>Long sitting</small></div><div class="time-block sitting"><b>MEETINGS</b><small>Still seated</small></div><div class="time-block sitting"><b>DEADLINES</b><small>Still seated</small></div><div class="time-block sitting"><b>SCREEN TIME</b><small>Still seated</small></div></div><div class="timeline-punctuations"><span>?</span><span>?</span><span>?</span><span>?</span></div><div class="timeline-caption"><strong>Notice the pattern:</strong> the work changes, but the posture may stay the same.</div></div>
