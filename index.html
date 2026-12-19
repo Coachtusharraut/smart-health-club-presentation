@@ -1,28 +1,250 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0B2438"><title>D1_V01_Orientation — Welcome to Smart Health Club</title><style>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B2438">
+<title>Day 1 Video 1 — Welcome to Smart Health Club</title>
+<style>
 :root{--navy:#0B2438;--green:#2F6B3B;--gold:#D49A28;--ivory:#F6F8F5;--ink:#17212B;--muted:#64748B}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#071a2a;color:var(--ink);font-family:Manrope,Inter,Arial,sans-serif}
-body{display:flex;align-items:center;justify-content:center}#app{width:min(100vw,177.78vh);height:min(100vh,56.25vw);aspect-ratio:16/9;position:relative;overflow:hidden;background:linear-gradient(135deg,#F6F8F5,#fff 72%,#f0f5ee);box-shadow:0 24px 80px #0005}
-#topline{position:absolute;top:0;left:0;width:100%;height:9px;background:linear-gradient(90deg,var(--green),var(--gold));z-index:3}
-#brand{position:absolute;top:4.3%;left:4.3%;font-size:clamp(10px,1vw,18px);font-weight:800;letter-spacing:.14em;color:var(--green);z-index:2}
-#slides{position:absolute;inset:0}.slide{display:none;position:absolute;inset:0;padding:10.5% 5.2% 10%;background:radial-gradient(circle at 12% 92%,#2f6b3b12,transparent 30%)}
-.slide.active{display:flex;flex-direction:column;justify-content:center}.inner{width:min(69%,1120px);max-height:100%;display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,1.8vh,25px)}
-.kicker{font:700 clamp(10px,.9vw,16px) Consolas,monospace;letter-spacing:.15em;color:var(--green);text-transform:uppercase}
-h1{margin:0;color:var(--navy);font-size:clamp(34px,4.1vw,78px);line-height:1.04;letter-spacing:-.04em;font-weight:850}
-.lead{margin:0;color:#284154;font-size:clamp(20px,2.05vw,38px);font-weight:650;line-height:1.22}
-.items{display:flex;flex-direction:column;gap:clamp(8px,1.15vh,17px);margin-top:1vh}
-.item{display:flex;gap:14px;align-items:flex-start;font-size:clamp(16px,1.48vw,28px);line-height:1.24;font-weight:550}
-.dot{width:11px;height:11px;flex:0 0 11px;border-radius:50%;background:var(--gold);margin-top:.42em}
-.reveal{opacity:0;transform:translateY(12px);transition:opacity .22s ease,transform .22s ease}.reveal.visible{opacity:1;transform:none}
-.cover h1{font-size:clamp(42px,5vw,94px)}.cover .lead{font-size:clamp(21px,2.25vw,42px);max-width:86%}
-.phgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:4px}
-.phcard{border-radius:15px;padding:clamp(10px,1.15vw,20px);display:flex;gap:12px;align-items:center;font-size:clamp(15px,1.4vw,25px);font-weight:800;color:var(--navy);border:1px solid #0b243812;min-height:65px}
-.phcard b{font:800 .9em Consolas,monospace;color:var(--green)}.phcard:nth-child(1){background:#EAF2E6}.phcard:nth-child(2){background:#E2F1F1}.phcard:nth-child(3){background:#FFF0E4}.phcard:nth-child(4){background:#F2E8F7}.phcard:nth-child(5){background:#FBE7E8}.phcard:nth-child(6){background:#FFF4D6}
-#footer{position:absolute;bottom:3.2%;left:4.3%;right:4.3%;display:flex;align-items:center;justify-content:space-between;gap:10px;color:#64748b;font:clamp(9px,.72vw,13px) Consolas,monospace;z-index:4}
-#progress{position:absolute;bottom:0;left:0;width:100%;height:6px;background:#0b24381a;z-index:5}#fill{height:100%;width:0;background:var(--green);transition:width .18s}
-#full{border:1px solid #0b243833;background:#fff;color:var(--navy);border-radius:99px;padding:7px 13px;font-weight:700;cursor:pointer}
-#notes{display:none;position:absolute;left:4%;right:4%;bottom:9%;max-height:38%;overflow:auto;background:#071a2af5;color:#fff;border:1px solid #d49a28aa;border-radius:15px;padding:17px 21px;z-index:10;font-size:clamp(13px,1vw,18px);line-height:1.5}
-#notes.open{display:block}#notes .nh{font:700 .8em Consolas,monospace;letter-spacing:.12em;color:#f5cf72;margin-bottom:8px}#notes a{color:#b7e2be;overflow-wrap:anywhere}
-#keys{position:absolute;bottom:3.2%;left:50%;transform:translateX(-50%);white-space:nowrap;color:#8492a0;font:clamp(8px,.68vw,12px) Consolas,monospace}
-@media(max-aspect-ratio:4/3){.inner{width:84%}.slide{padding-top:14%}.phgrid{gap:7px}.phcard{min-height:52px}}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#071a2a;color:var(--ink);font-family:Manrope,Inter,Arial,sans-serif}
+body{display:flex;align-items:center;justify-content:center}
+#app{position:relative;width:min(100vw,177.78vh);height:min(100vh,56.25vw);aspect-ratio:16/9;overflow:hidden;background:linear-gradient(135deg,#F6F8F5 0%,#fff 72%,#f0f5ee 100%);box-shadow:0 24px 80px #0005}
+#topline{position:absolute;top:0;left:0;width:100%;height:9px;background:linear-gradient(90deg,var(--green),var(--gold));z-index:5}
+#brand{position:absolute;top:4.2%;left:4.3%;font-size:clamp(11px,1vw,18px);font-weight:850;letter-spacing:.14em;color:var(--green);z-index:3}
+#cam-safe{position:absolute;right:2.6%;top:2.5%;width:26%;height:29%;pointer-events:none}
+#slides{position:absolute;inset:0}
+.slide{display:none;position:absolute;inset:0;padding:11% 5.5% 11%;background:radial-gradient(circle at 12% 92%,#2f6b3b12,transparent 30%)}
+.slide.active{display:flex;align-items:center}
+.slide-inner{width:min(68%,1120px);max-height:100%;display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,2vh,27px)}
+.kicker{font:750 clamp(10px,.84vw,15px) Consolas,monospace;letter-spacing:.13em;color:var(--green);text-transform:uppercase;line-height:1.4}
+.kicker span{color:var(--gold);padding:0 .18em}
+h1{margin:0;color:var(--navy);font-size:clamp(38px,4.5vw,84px);line-height:1.02;letter-spacing:-.045em;font-weight:850;max-width:100%}
+.lead{margin:0;color:#284154;font-size:clamp(21px,2.12vw,39px);font-weight:680;line-height:1.2;max-width:100%}
+.points{display:flex;flex-direction:column;gap:clamp(9px,1.35vh,19px);margin-top:.5vh}
+.point{display:flex;align-items:flex-start;gap:15px;color:var(--ink);font-size:clamp(17px,1.55vw,29px);font-weight:560;line-height:1.24}
+.bullet{width:11px;height:11px;flex:0 0 11px;border-radius:50%;background:var(--gold);margin-top:.42em}
+.reveal{opacity:0;transform:translateY(12px);transition:opacity .22s ease,transform .22s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+#footer{position:absolute;bottom:3.1%;left:4.3%;right:4.3%;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#64748b;font:clamp(9px,.73vw,13px) Consolas,monospace;z-index:6}
+#counter{white-space:nowrap}
+#full{border:1px solid #0b243833;background:#fff;color:var(--navy);border-radius:99px;padding:8px 15px;font-size:clamp(10px,.8vw,14px);font-weight:800;cursor:pointer}
+#keys{position:absolute;bottom:3.45%;left:50%;transform:translateX(-50%);white-space:nowrap;color:#8492a0;font:clamp(8px,.65vw,12px) Consolas,monospace;pointer-events:none}
+#progress{position:absolute;bottom:0;left:0;width:100%;height:6px;background:#0b24381a;z-index:7}
+#fill{height:100%;width:0;background:var(--green);transition:width .18s}
+#notes{display:none;position:absolute;left:4%;right:4%;bottom:10%;max-height:38%;overflow:auto;background:#071a2af5;color:#fff;border:1px solid #d49a28aa;border-radius:15px;padding:17px 21px;z-index:10;font-size:clamp(13px,1vw,18px);line-height:1.5}
+#notes.open{display:block}
+#notes .nh{font:700 .8em Consolas,monospace;letter-spacing:.12em;color:#f5cf72;margin-bottom:8px}
+@media(max-width:700px){
+ html,body{height:100%;height:100dvh;background:var(--ivory);overflow:hidden}
+ body{display:block}
+ #app{width:100vw;height:100vh;height:100dvh;aspect-ratio:auto;box-shadow:none}
+ #topline{height:6px}
+ #brand{top:calc(env(safe-area-inset-top,0px) + 17px);left:22px;font-size:12px;letter-spacing:.12em}
+ #cam-safe{display:none}
+ .slide{padding:calc(env(safe-area-inset-top,0px) + 78px) 23px calc(env(safe-area-inset-bottom,0px) + 112px);overflow-y:auto;overscroll-behavior:contain;align-items:flex-start}
+ .slide.active{display:flex}
+ .slide-inner{width:100%;max-height:none;min-height:100%;justify-content:center;gap:18px;padding:8px 0 22px}
+ .kicker{font-size:10px;letter-spacing:.09em;line-height:1.5}
+ h1{font-size:clamp(34px,9vw,46px);line-height:1.04;letter-spacing:-.04em}
+ .lead{font-size:21px;line-height:1.25}
+ .points{gap:15px;margin-top:5px}
+ .point{font-size:17px;line-height:1.36;gap:12px}
+ .bullet{width:9px;height:9px;flex-basis:9px;margin-top:.48em}
+ #footer{bottom:calc(env(safe-area-inset-bottom,0px) + 13px);left:18px;right:18px;gap:8px;font-size:9px}
+ #footer>span:first-child{max-width:45%;line-height:1.3}
+ #counter{font-size:10px}
+ #full{padding:10px 13px;font-size:11px}
+ #keys{left:22px;bottom:calc(env(safe-area-inset-bottom,0px) + 64px);transform:none;font-size:9px;color:#64748b}
+ #progress{height:4px}
+ #notes{left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 75px);max-height:42%;font-size:14px}
+}
 @media(prefers-reduced-motion:reduce){.reveal,#fill{transition:none}}
-</style></head><body><div id="app"><div id="topline"></div><div id="brand">SMART HEALTH CLUB</div><main id="slides"><section class="slide cover" data-i="0"><div class="inner"><div class="kicker">SMART HEALTH CLUB · D1_V01_Orientation · 01/12</div><h1>Welcome to Smart Health Club</h1><p class="lead reveal" data-b="0">Your 3-day starting point for a healthier, more consistent routine.</p><div class="item reveal" data-b="1"><span class="dot"></span><span>Coach Tushar Raut</span></div><div class="item reveal" data-b="2"><span class="dot"></span><span>Practical health education for busy professionals</span></div></div><div class="ndata" hidden>Welcome learners warmly. Keep the promise realistic: this is practical education, not medical treatment or a guaranteed weight-loss result.</div></section><section class="slide " data-i="1"><div class="inner"><div class="kicker">SMART HEALTH CLUB · D1_V01_Orientation · 02/12</div><h1>The 3-day journey</h1><p class="lead reveal" data-b="0">From clarity to a practical 90-day plan.</p><div class="item reveal" data-b="1"><span class="dot"></span><span>DAY 1 — DECODE: understand your current health and starting point</span></div><div class="item reveal" data-b="2"><span class="dot"></span><span>DAY 2 — DESIGN: build practical routines for the first three pH areas</span></div><div class="item reveal" data-b="3"><span class="dot"></span><span>DAY 3 — DEPLOY: apply the remaining areas, review and improve</span></div><div class="item reveal" data-b="4"><span class="dot"></span><span>Leave with a six pH map, a baseline and a next-90-day plan</span></div></div><div class="ndata" hidden>Explain the programme like an engineering project: first understand the current system, then design a workable routine, then deploy and optimise. The goal is clarity and practical action, not a guaranteed result in three days.</div></section><section class="slide " data-i="3"><div class="inner"><div class="kicker">SMART HEALTH CLUB · D1_V01_Orientation · 04/12</div><h1>How to use this course</h1><p class="lead reveal" data-b="0">Don't just watch. Pause, practise and save your work.</p><div class="item reveal" data-b="1"><span class="dot"></span><span>Watch one video at a time</span></div><div class="item reveal" data-b="2"><span class="dot"></span><span>Complete the small action at the end</span></div><div class="item reveal" data-b="3"><span class="dot"></span><span>Keep your Health Journey Map and Goal Card together</span></div></div><div class="ndata" hidden>The best result comes from doing the exercises, not binge-watching the videos.</div></section><section class="slide " data-i="4"><div class="inner"><div class="kicker">SMART HEALTH CLUB · D1_V01_Orientation · 05/12</div><h1>Your start survey</h1><p class="lead reveal" data-b="0">Help us understand your starting point.</p><div class="item reveal" data-b="1"><span class="dot"></span><span>Use the survey shared in your welcome message or below this lesson</span></div><div class="item reveal" data-b="2"><span class="dot"></span><span>Answer honestly; there are no good or bad answers</span></div><div class="item reveal" data-b="3"><span class="dot"></span><span>Submit it before moving ahead</span></div></div><div class="ndata" hidden>Explain why the survey matters. Complete it privately; do not post sensitive health information in the group.</div></section><section class="slide " data-i="5"><div class="inner"><div class="kicker">SMART HEALTH CLUB · D1_V01_Orientation · 06/12</div><h1>GST invoice details — only if needed</h1><p class="lead reveal" data-b="0">This step is optional.</p><div class="item reveal" data-b="1"><span class="dot"></span><span>Need an invoice with GST details? Use the private request form</span></div><div class="item reveal" data-b="2"><span class="dot"></span><span>Don't need one? Skip this step</span></div><div class="item reveal" data-b="3"><span class="dot"></span><span>Keep tax and billing details private</span></div></div><div class="ndata" hidden>Do not imply that every learner must register for GST. Never ask anyone to post GSTIN or billing details in the community.</div></section><section class="slide " data-i="6"><div class="inner"><div class="kicker">SMART HEALTH CLUB · D1_V01_Orientation · 07/12</div><h1>Your Inner Circle support</h1><p class="lead reveal" data-b="0">Know where live support happens.</p><div class="item reveal" data-b="1"><span class="dot"></span><span>Check the call details supplied with your membership</span></div><div class="item reveal" data-b="2"><span class="dot"></span><span>Save the schedule or meeting link</span></div><div class="item reveal" data-b="3"><span class="dot"></span><span>Bring questions from the lessons</span></div></div><div class="ndata" hidden>Mention the Inner Circle only if it is included in this membership. Do not invent a schedule or link.</div></section><section class="slide " data-i="7"><div class="inner"><div class="kicker">SMART HEALTH CLUB · D1_V01_Orientation · 08/12</div><h1>Access your course</h1><p class="lead reveal" data-b="0">Make sure you can return to the lessons easily.</p><div class="item reveal" data-b="1"><span class="dot"></span><span>Open the official course portal or app shared with you</span></div><div class="item reveal" data-b="2"><span class="dot"></span><span>Sign in using your welcome instructions</span></div><div class="item reveal" data-b="3"><span class="dot"></span><span>Confirm that the videos are accessible</span></div></div><div class="ndata" hidden>Use only the official portal/app details supplied. Never ask learners to share passwords.</div></section><section class="slide " data-i="8"><div class="inner"><div class="kicker">SMART HEALTH CLUB · D1_V01_Orientation · 09/12</div><h1>Join the community</h1><p class="lead reveal" data-b="0">You don't have to figure everything out alone.</p><div class="item reveal" data-b="1"><span class="dot"></span><span>Open the community invitation shared with you</span></div><div class="item reveal" data-b="2"><span class="dot"></span><span>Read the group guidelines</span></div><div class="item reveal" data-b="3"><span class="dot"></span><span>Introduce yourself if comfortable</span></div></div><div class="ndata" hidden>Explain accountability and support. Remind members not to diagnose each other or share private medical information.</div></section><section class="slide " data-i="9"><div class="inner"><div class="kicker">SMART HEALTH CLUB · D1_V01_Orientation · 10/12</div><h1>Where to get help</h1><p class="lead reveal" data-b="0">A small access issue should not stop your learning.</p><div class="item reveal" data-b="1"><span class="dot"></span><span>Use the support channel in your welcome message</span></div><div class="item reveal" data-b="2"><span class="dot"></span><span>Explain the issue without sharing passwords</span></div><div class="item reveal" data-b="3"><span class="dot"></span><span>Continue with lessons while access is resolved</span></div></div><div class="ndata" hidden>Point to the actual support channel if available. Do not invent an email address or phone number.</div></section><section class="slide " data-i="10"><div class="inner"><div class="kicker">SMART HEALTH CLUB · D1_V01_Orientation · 11/12</div><h1>Your actions now — part 1</h1><p class="lead reveal" data-b="0">Complete the first three setup actions.</p><div class="item reveal" data-b="1"><span class="dot"></span><span>Submit your start survey</span></div><div class="item reveal" data-b="2"><span class="dot"></span><span>Request an invoice only if you need one</span></div><div class="item reveal" data-b="3"><span class="dot"></span><span>Save Inner Circle details if they apply</span></div></div><div class="ndata" hidden>Pause after each item. Completion evidence: survey confirmation and saved details where applicable.</div></section><section class="slide " data-i="11"><div class="inner"><div class="kicker">SMART HEALTH CLUB · D1_V01_Orientation · 12/12</div><h1>Your actions now — part 2</h1><p class="lead reveal" data-b="0">Finish setting up your learning space.</p><div class="item reveal" data-b="1"><span class="dot"></span><span>Log in to the official course portal/app</span></div><div class="item reveal" data-b="2"><span class="dot"></span><span>Join Smart Health Club community</span></div><div class="item reveal" data-b="3"><span class="dot"></span><span>Post a short introduction if comfortable</span></div></div><div class="ndata" hidden>Completion evidence: successful course access, community visible and introduction posted if appropriate.</div></section><section class="slide " data-i="12"><div class="inner"><div class="kicker">SMART HEALTH CLUB · D1_V01_Orientation · 13/12</div><h1>You're ready</h1><p class="lead reveal" data-b="0">Now let's understand the system behind your health.</p><div class="item reveal" data-b="1"><span class="dot"></span><span>Keep your notes and Goal Card ready</span></div><div class="item reveal" data-b="2"><span class="dot"></span><span>Next: Your Unique 6 pH System</span></div></div><div class="ndata" hidden>Close with encouragement. The next video introduces the six areas of the user's established framework.</div></section>undefined</main><div id="notes"><div class="nh">PRIVATE PRESENTER NOTES · PRESS N TO CLOSE</div><div id="notecontent"></div></div><div id="footer"><span>HEALTH UPGRADE BLUEPRINT · COACH TUSHAR RAUT</span><span id="counter">01 / 12</span><button id="full" type="button">FULLSCREEN</button></div><div id="keys">SWIPE / CLICK TO REVEAL · SPACE / → NEXT · ← BACK · R REPLAY · N NOTES</div><div id="progress"><div id="fill"></div></div></div><script>(()=>{const S=[...document.querySelectorAll(".slide")],N=document.getElementById("notes"),NC=document.getElementById("notecontent"),C=document.getElementById("counter"),F=document.getElementById("fill"),A=document.getElementById("app");let i=0,b=0,tx=0,ty=0;const items=k=>[...S[k].querySelectorAll("[data-b]")].sort((x,y)=>+x.dataset.b-+y.dataset.b);function paint(){S.forEach((x,j)=>x.classList.toggle("active",j===i));items(i).forEach((x,j)=>x.classList.toggle("visible",j<b));C.textContent=String(i+1).padStart(2,"0")+" / "+String(S.length).padStart(2,"0");F.style.width=((i+b/Math.max(1,items(i).length))/S.length*100)+"%";NC.innerHTML=S[i].querySelector(".ndata").innerHTML}function next(){if(b<items(i).length)b++;else if(i<S.length-1){i++;b=0}paint()}function prev(){if(b>0)b--;else if(i>0){i--;b=items(i).length}paint()}function fs(){if(!document.fullscreenElement)A.requestFullscreen?.();else document.exitFullscreen?.()}document.addEventListener("keydown",e=>{if(["ArrowRight"," ","PageDown"].includes(e.key)){e.preventDefault();next()}else if(["ArrowLeft","PageUp"].includes(e.key)){e.preventDefault();prev()}else if(e.key.toLowerCase()==="r"){b=0;paint()}else if(e.key.toLowerCase()==="n")N.classList.toggle("open");else if(e.key.toLowerCase()==="f")fs();else if(e.key==="Home"){i=0;b=0;paint()}else if(e.key==="End"){i=S.length-1;b=items(i).length;paint()}else if(e.key==="Escape")N.classList.remove("open")});document.getElementById("full").addEventListener("click",e=>{e.stopPropagation();fs()});A.addEventListener("touchstart",e=>{tx=e.changedTouches[0].screenX;ty=e.changedTouches[0].screenY},{passive:true});A.addEventListener("touchend",e=>{const dx=e.changedTouches[0].screenX-tx,dy=e.changedTouches[0].screenY-ty;if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.2){dx<0?next():prev()}},{passive:true});A.addEventListener("click",e=>{if(e.target.closest("#full")||e.target.closest("#notes"))return;next()});paint()})();</script></body></html>
+</style>
+</head>
+<body>
+<div id="app" aria-label="Smart Health Club Day 1 Video 1 presentation">
+  <div id="topline"></div>
+  <div id="brand">SMART HEALTH CLUB</div>
+  <div id="cam-safe" aria-hidden="true"></div>
+  <main id="slides">
+<section class="slide active" data-index="0">
+  <div class="slide-inner">
+    <div class="kicker">HEALTH UPGRADE BLUEPRINT <span>·</span> DAY 1 <span>·</span> VIDEO 1 <span>·</span> 01/12</div>
+    <h1>Welcome to Smart Health Club</h1>
+    <p class="lead reveal" data-build="0">Your health deserves the same attention as your career.</p>
+    <div class="points">
+      <div class="point reveal" data-build="1"><span class="bullet"></span><span>I&#39;m Coach Tushar Raut.</span></div><div class="point reveal" data-build="2"><span class="bullet"></span><span>A practical health journey for busy professionals.</span></div><div class="point reveal" data-build="3"><span class="bullet"></span><span>Start with understanding. Build habits that fit real life.</span></div>
+    </div>
+  </div>
+  <div class="presenter-note" hidden>Welcome the learner warmly. Connect with the reality of engineers and working professionals: meetings, deadlines, sitting for long periods and irregular routines. Explain that the programme provides practical health education and habit-building support; it is not medical treatment and does not promise a fixed weight-loss result.</div>
+</section>
+<section class="slide " data-index="1">
+  <div class="slide-inner">
+    <div class="kicker">HEALTH UPGRADE BLUEPRINT <span>·</span> DAY 1 <span>·</span> VIDEO 1 <span>·</span> 02/12</div>
+    <h1>What you will get from these three days</h1>
+    <p class="lead reveal" data-build="0">Clarity about your health — and a practical way forward.</p>
+    <div class="points">
+      <div class="point reveal" data-build="1"><span class="bullet"></span><span>Understand the Unique 6 pH System.</span></div><div class="point reveal" data-build="2"><span class="bullet"></span><span>Recognise your current habits and priorities.</span></div><div class="point reveal" data-build="3"><span class="bullet"></span><span>Build practical actions and a personal 90-day plan.</span></div>
+    </div>
+  </div>
+  <div class="presenter-note" hidden>The promise is clarity and practical direction, not a complete transformation in three days. Learners will create a six-area map, a baseline, a goal card and an action plan they can use after the course.</div>
+</section>
+<section class="slide " data-index="2">
+  <div class="slide-inner">
+    <div class="kicker">HEALTH UPGRADE BLUEPRINT <span>·</span> DAY 1 <span>·</span> VIDEO 1 <span>·</span> 03/12</div>
+    <h1>Your three-day journey</h1>
+    <p class="lead reveal" data-build="0">Think of it like an engineering project.</p>
+    <div class="points">
+      <div class="point reveal" data-build="1"><span class="bullet"></span><span>DAY 1 — DECODE: understand your health and starting point.</span></div><div class="point reveal" data-build="2"><span class="bullet"></span><span>DAY 2 — DESIGN: build practical routines for the first three pH areas.</span></div><div class="point reveal" data-build="3"><span class="bullet"></span><span>DAY 3 — DEPLOY: apply the remaining areas, review and improve.</span></div>
+    </div>
+  </div>
+  <div class="presenter-note" hidden>Use the Health Engineering Method analogy: Debug/understand the current situation, Design a realistic solution, Deploy it and optimise. Keep the Codex&#39;s day structure unchanged.</div>
+</section>
+<section class="slide " data-index="3">
+  <div class="slide-inner">
+    <div class="kicker">HEALTH UPGRADE BLUEPRINT <span>·</span> DAY 1 <span>·</span> VIDEO 1 <span>·</span> 04/12</div>
+    <h1>How the programme is organised</h1>
+    <p class="lead reveal" data-build="0">15 main lessons. Six practical bonus courses.</p>
+    <div class="points">
+      <div class="point reveal" data-build="1"><span class="bullet"></span><span>Five flagship videos each day, across three days.</span></div><div class="point reveal" data-build="2"><span class="bullet"></span><span>Six bonus courses give you more focused practice.</span></div><div class="point reveal" data-build="3"><span class="bullet"></span><span>Each lesson ends with a small action to complete.</span></div>
+    </div>
+  </div>
+  <div class="presenter-note" hidden>Explain that the flagship lessons give the complete overview and implementation path. The six bonuses deepen the corresponding pH areas. Encourage learners to follow the sequence rather than jumping randomly between lessons.</div>
+</section>
+<section class="slide " data-index="4">
+  <div class="slide-inner">
+    <div class="kicker">HEALTH UPGRADE BLUEPRINT <span>·</span> DAY 1 <span>·</span> VIDEO 1 <span>·</span> 05/12</div>
+    <h1>How to get the best from this course</h1>
+    <p class="lead reveal" data-build="0">Don&#39;t just watch. Pause, practise and save your work.</p>
+    <div class="points">
+      <div class="point reveal" data-build="1"><span class="bullet"></span><span>Watch one video at a time.</span></div><div class="point reveal" data-build="2"><span class="bullet"></span><span>Complete the short action at the end.</span></div><div class="point reveal" data-build="3"><span class="bullet"></span><span>Keep your Health Journey Map and Goal Card together.</span></div>
+    </div>
+  </div>
+  <div class="presenter-note" hidden>Encourage a notebook or digital folder. The course has small tasks because implementation matters more than collecting information. The learner should not feel pressured to change everything at once.</div>
+</section>
+<section class="slide " data-index="5">
+  <div class="slide-inner">
+    <div class="kicker">HEALTH UPGRADE BLUEPRINT <span>·</span> DAY 1 <span>·</span> VIDEO 1 <span>·</span> 06/12</div>
+    <h1>Your starting-point survey</h1>
+    <p class="lead reveal" data-build="0">Help us understand your goals and current routine.</p>
+    <div class="points">
+      <div class="point reveal" data-build="1"><span class="bullet"></span><span>Open the survey shared in your welcome message or below this lesson.</span></div><div class="point reveal" data-build="2"><span class="bullet"></span><span>Answer honestly; there are no perfect answers.</span></div><div class="point reveal" data-build="3"><span class="bullet"></span><span>Submit it before moving ahead.</span></div>
+    </div>
+  </div>
+  <div class="presenter-note" hidden>Explain the survey&#39;s role in understanding goals and context. Use only the actual survey link supplied by the programme. Keep private health information in the private form; never ask participants to post sensitive details in a public group.</div>
+</section>
+<section class="slide " data-index="6">
+  <div class="slide-inner">
+    <div class="kicker">HEALTH UPGRADE BLUEPRINT <span>·</span> DAY 1 <span>·</span> VIDEO 1 <span>·</span> 07/12</div>
+    <h1>GST invoice details — only if required</h1>
+    <p class="lead reveal" data-build="0">This step is optional.</p>
+    <div class="points">
+      <div class="point reveal" data-build="1"><span class="bullet"></span><span>Need an invoice with GST details? Use the private invoice request form.</span></div><div class="point reveal" data-build="2"><span class="bullet"></span><span>Don&#39;t need one? Skip this step.</span></div><div class="point reveal" data-build="3"><span class="bullet"></span><span>Keep billing and tax details private.</span></div>
+    </div>
+  </div>
+  <div class="presenter-note" hidden>Be very clear that this is only for learners who need an invoice. Do not imply that every participant must register for GST. Do not provide tax advice or ask participants to share GSTIN or billing details in the community.</div>
+</section>
+<section class="slide " data-index="7">
+  <div class="slide-inner">
+    <div class="kicker">HEALTH UPGRADE BLUEPRINT <span>·</span> DAY 1 <span>·</span> VIDEO 1 <span>·</span> 08/12</div>
+    <h1>Your Inner Circle support</h1>
+    <p class="lead reveal" data-build="0">Know where to find the live support included with your membership.</p>
+    <div class="points">
+      <div class="point reveal" data-build="1"><span class="bullet"></span><span>Check the call details shared in your welcome message.</span></div><div class="point reveal" data-build="2"><span class="bullet"></span><span>Save the schedule or meeting link if it applies to you.</span></div><div class="point reveal" data-build="3"><span class="bullet"></span><span>Bring questions from the lessons.</span></div>
+    </div>
+  </div>
+  <div class="presenter-note" hidden>Mention this only if Inner Circle calls are included in the learner&#39;s membership. Do not invent a schedule, frequency or meeting URL. Direct learners to their actual welcome communication.</div>
+</section>
+<section class="slide " data-index="8">
+  <div class="slide-inner">
+    <div class="kicker">HEALTH UPGRADE BLUEPRINT <span>·</span> DAY 1 <span>·</span> VIDEO 1 <span>·</span> 09/12</div>
+    <h1>Access your course</h1>
+    <p class="lead reveal" data-build="0">Make sure you can return to the lessons easily.</p>
+    <div class="points">
+      <div class="point reveal" data-build="1"><span class="bullet"></span><span>Open the official course portal or app shared with you.</span></div><div class="point reveal" data-build="2"><span class="bullet"></span><span>Sign in using your welcome instructions.</span></div><div class="point reveal" data-build="3"><span class="bullet"></span><span>Open this course and confirm the videos are accessible.</span></div>
+    </div>
+  </div>
+  <div class="presenter-note" hidden>Use only the real official app/portal details supplied to learners. Never ask anyone to share a password. If access fails, use the support channel shown in the welcome communication.</div>
+</section>
+<section class="slide " data-index="9">
+  <div class="slide-inner">
+    <div class="kicker">HEALTH UPGRADE BLUEPRINT <span>·</span> DAY 1 <span>·</span> VIDEO 1 <span>·</span> 10/12</div>
+    <h1>Join the Smart Health Club community</h1>
+    <p class="lead reveal" data-build="0">You don&#39;t have to figure everything out alone.</p>
+    <div class="points">
+      <div class="point reveal" data-build="1"><span class="bullet"></span><span>Open the community invitation shared with you.</span></div><div class="point reveal" data-build="2"><span class="bullet"></span><span>Read the group guidelines.</span></div><div class="point reveal" data-build="3"><span class="bullet"></span><span>Introduce yourself and share one goal if you feel comfortable.</span></div>
+    </div>
+  </div>
+  <div class="presenter-note" hidden>Explain the benefit of supportive accountability. Remind people not to compare bodies, diagnose one another or recommend stopping medication. They should share only what they are comfortable making visible.</div>
+</section>
+<section class="slide " data-index="10">
+  <div class="slide-inner">
+    <div class="kicker">HEALTH UPGRADE BLUEPRINT <span>·</span> DAY 1 <span>·</span> VIDEO 1 <span>·</span> 11/12</div>
+    <h1>Where to get help</h1>
+    <p class="lead reveal" data-build="0">An access issue should not stop your learning.</p>
+    <div class="points">
+      <div class="point reveal" data-build="1"><span class="bullet"></span><span>Use the support contact or channel in your welcome message.</span></div><div class="point reveal" data-build="2"><span class="bullet"></span><span>Explain the issue clearly.</span></div><div class="point reveal" data-build="3"><span class="bullet"></span><span>Never share passwords or private documents in a public group.</span></div>
+    </div>
+  </div>
+  <div class="presenter-note" hidden>Point learners to the real support route if available. Do not invent an email address or phone number. Encourage a screenshot of an error only through the approved private support channel.</div>
+</section>
+<section class="slide " data-index="11">
+  <div class="slide-inner">
+    <div class="kicker">HEALTH UPGRADE BLUEPRINT <span>·</span> DAY 1 <span>·</span> VIDEO 1 <span>·</span> 12/12</div>
+    <h1>Your actions now</h1>
+    <p class="lead reveal" data-build="0">Finish these five setup steps in your own time.</p>
+    <div class="points">
+      <div class="point reveal" data-build="1"><span class="bullet"></span><span>1 — Submit your starting-point survey.</span></div><div class="point reveal" data-build="2"><span class="bullet"></span><span>2 — Request a GST invoice only if you need one.</span></div><div class="point reveal" data-build="3"><span class="bullet"></span><span>3 — Save Inner Circle details if they apply to your membership.</span></div><div class="point reveal" data-build="4"><span class="bullet"></span><span>4 — Log in to the official course portal/app.</span></div><div class="point reveal" data-build="5"><span class="bullet"></span><span>5 — Join the community and introduce yourself if comfortable.</span></div>
+    </div>
+  </div>
+  <div class="presenter-note" hidden>Read each action one at a time. Completion evidence: survey confirmation; optional invoice request if applicable; saved call details if applicable; successful course login; community access and introduction if appropriate. Then transition to Day 1 Video 2: Your Unique 6 pH System.</div>
+</section></main>
+  <div id="notes" role="region" aria-label="Private presenter notes"><div class="nh">PRIVATE PRESENTER NOTES · PRESS N TO CLOSE</div><div id="notecontent"></div></div>
+  <div id="footer">
+    <span>HEALTH UPGRADE BLUEPRINT · COACH TUSHAR RAUT</span>
+    <span id="counter">01 / 12</span>
+    <button id="full" type="button">FULLSCREEN</button>
+  </div>
+  <div id="keys">SWIPE OR TAP TO REVEAL · SPACE / → NEXT · ← BACK · R REPLAY · N NOTES</div>
+  <div id="progress"><div id="fill"></div></div>
+</div>
+<script>
+(()=>{
+ const S=[...document.querySelectorAll(".slide")],N=document.getElementById("notes"),NC=document.getElementById("notecontent"),C=document.getElementById("counter"),F=document.getElementById("fill"),A=document.getElementById("app");
+ let i=0,b=0,tx=0,ty=0;
+ const items=k=>[...S[k].querySelectorAll("[data-build]")].sort((x,y)=>+x.dataset.build-+y.dataset.build);
+ function paint(){
+   S.forEach((x,j)=>x.classList.toggle("active",j===i));
+   items(i).forEach((x,j)=>x.classList.toggle("visible",j<b));
+   C.textContent=String(i+1).padStart(2,"0")+" / "+String(S.length).padStart(2,"0");
+   F.style.width=((i+b/Math.max(1,items(i).length))/S.length*100)+"%";
+   NC.textContent=S[i].querySelector(".presenter-note").textContent;
+ }
+ function next(){if(b<items(i).length)b++;else if(i<S.length-1){i++;b=0;}paint();}
+ function prev(){if(b>0)b--;else if(i>0){i--;b=items(i).length;}paint();}
+ function replay(){b=0;paint();}
+ function full(){if(!document.fullscreenElement)A.requestFullscreen?.();else document.exitFullscreen?.();}
+ document.addEventListener("keydown",e=>{
+   if(["ArrowRight"," ","PageDown"].includes(e.key)){e.preventDefault();next();}
+   else if(["ArrowLeft","PageUp"].includes(e.key)){e.preventDefault();prev();}
+   else if(e.key.toLowerCase()==="r")replay();
+   else if(e.key.toLowerCase()==="n")N.classList.toggle("open");
+   else if(e.key.toLowerCase()==="f")full();
+   else if(e.key==="Home"){i=0;b=0;paint();}
+   else if(e.key==="End"){i=S.length-1;b=items(i).length;paint();}
+   else if(e.key==="Escape")N.classList.remove("open");
+ });
+ document.getElementById("full").addEventListener("click",e=>{e.stopPropagation();full();});
+ A.addEventListener("touchstart",e=>{tx=e.changedTouches[0].screenX;ty=e.changedTouches[0].screenY;},{passive:true});
+ A.addEventListener("touchend",e=>{
+   const dx=e.changedTouches[0].screenX-tx,dy=e.changedTouches[0].screenY-ty;
+   if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.2){dx<0?next():prev();}
+ },{passive:true});
+ A.addEventListener("click",e=>{if(e.target.closest("#full")||e.target.closest("#notes"))return;next();});
+ paint();
+})();
+</script>
+</body>
+</html>
