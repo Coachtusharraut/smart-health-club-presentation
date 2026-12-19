@@ -663,6 +663,23 @@
 .slide:not(.cover) .slide-subtitle{top:392px!important;width:1160px!important;max-width:1160px;font-size:24px!important;line-height:1.2!important}
 .slide:not(.cover) .content{top:470px!important;bottom:92px!important}
 
+
+/* FINAL COVER ART SPACING FIX — keep the illustration fully clear of the title and subtitle. */
+.slide.cover .cover-art{
+  left:1330px!important;
+  right:auto!important;
+  top:430px!important;
+  width:520px!important;
+  height:430px!important;
+  z-index:1!important;
+  overflow:visible!important;
+}
+.slide.cover .cover-art svg{
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+}
+.slide.cover .cover-left{width:990px!important;max-width:990px!important;z-index:3!important}
 </style></head><body>
 <div class="app"><div class="stage-wrap" id="stageWrap">
 <main class="stage" id="stage" aria-label="Smart Health Club Bonus 3 Video 3: Make It a Routine"><section class="slide cover active" data-index="0">
