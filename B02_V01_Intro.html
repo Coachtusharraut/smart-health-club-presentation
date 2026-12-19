@@ -475,11 +475,87 @@
 .cover .cover-content-pill{display:block;width:max-content;max-width:880px;background:#FFFFFF;border:1px solid rgba(255,255,255,.3);border-radius:17px;padding:16px 21px;box-shadow:0 9px 24px rgba(0,0,0,.13)}
 .cover .cover-content-pill strong{display:block;font:900 20px/1.2 Manrope,Arial,sans-serif;color:#0B2438}
 .cover .cover-content-pill small{display:block;margin-top:6px;font:800 13px "IBM Plex Mono",monospace;letter-spacing:.1em;color:#245A30}
+
+/* MOBILE PORTRAIT PRESENTATION — true 9:16 slides, not a shrunken desktop canvas. */
+@media(max-width:760px){
+ html,body{width:100%;height:100%;height:100dvh;overflow:hidden}
+ .app{height:100%;height:100dvh;width:100vw;justify-content:center;gap:8px;padding:8px 10px 10px}
+ .stage-wrap{width:min(calc(100vw - 20px),calc((100dvh - 112px)*.5625));aspect-ratio:9/16;border-radius:18px;flex:none;overflow:hidden}
+ .stage{width:1080px;height:1920px;border-radius:24px;container-type:inline-size}
+ .slide{border-radius:24px}
+ .slide:before{left:-280px;bottom:-430px;width:930px;height:570px}
+ .slide:after{left:-290px;bottom:-450px;width:920px;height:545px}
+ .brand-row{left:58px;top:48px;gap:22px;height:112px;align-items:center}
+ .logo-box{width:112px;height:112px;border-radius:20px}
+ .brand-meta{gap:5px;min-width:0}
+ .brand-name{font-size:31px;line-height:1.05;letter-spacing:.025em;white-space:nowrap}
+ .brand-sub{font-size:15px;line-height:1.2;letter-spacing:.07em;white-space:normal}
+ .slide:not(.cover) .lesson-tag{left:68px!important;top:220px!important;font-size:19px!important;letter-spacing:.1em!important}
+ .slide:not(.cover) .slide-title{left:64px!important;top:278px!important;width:950px!important;font-size:55px!important;line-height:1.05!important;letter-spacing:-.035em!important}
+ .slide:not(.cover) .slide-subtitle{left:68px!important;top:410px!important;width:940px!important;font-size:29px!important;line-height:1.25!important}
+ .slide:not(.cover) .content{left:64px!important;right:64px!important;top:530px!important;bottom:115px!important;gap:18px!important;justify-content:flex-start!important;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+ .slide:not(.cover) .content::-webkit-scrollbar{display:none}
+ .b02-g2,.b02-g3,.b02-g4,.b02-compare,.b02-journey,.b02-prep{grid-template-columns:1fr!important;gap:16px!important;width:100%;max-width:none!important}
+ .b02-card{min-height:0!important;padding:22px 24px!important;gap:12px!important;border-radius:20px}
+ .b02-card h3{font-size:29px!important;line-height:1.12!important}
+ .b02-card p,.b02-card li{font-size:23px!important;line-height:1.3!important}
+ .b02-card ul{gap:9px}
+ .b02-tag{font-size:15px!important;letter-spacing:.1em}
+ .b02-icon{height:92px!important;justify-content:flex-start!important}
+ .b02-icon svg{width:110px!important;height:88px!important}
+ .b02-call,.b02-green{font-size:22px!important;line-height:1.3!important;padding:17px 20px!important;max-width:none!important}
+ .b02-step{min-height:0!important;padding:22px 24px!important;gap:12px!important;border-radius:20px}
+ .b02-step b{font-size:30px!important}
+ .b02-step p{font-size:23px!important;line-height:1.3!important}
+ .b02-step .num{font-size:15px!important}
+ .b02-sheet{padding:22px 24px!important;gap:14px!important}
+ .b02-sheet h3{font-size:29px!important}
+ .b02-sheet li{font-size:22px!important;line-height:1.3!important}
+ .b02-field{grid-template-columns:48px 1fr;gap:14px;padding:13px 0}
+ .b02-field i{width:42px;height:42px;font-size:16px}
+ .b02-field span{font-size:22px!important;line-height:1.28!important}
+ .b02-product{padding:19px!important;gap:18px!important;align-items:center!important}
+ .b02-product h3{font-size:25px!important}
+ .b02-product p{font-size:20px!important;line-height:1.3!important}
+ .b02-pack{width:115px!important;height:140px!important}
+ .cover .brand-row{left:58px;top:48px}
+ .cover .cover-left{left:64px!important;top:235px!important;width:950px!important}
+ .cover .cover-eyebrow{font-size:19px!important;line-height:1.3;letter-spacing:.1em}
+ .cover .cover-left h1{font-size:88px!important;line-height:1.02!important;margin:27px 0 24px!important;max-width:940px!important}
+ .cover .cover-lead{font-size:29px!important;line-height:1.3!important;max-width:925px!important}
+ .cover .cover-steps{margin-top:35px!important;gap:15px!important;font-size:18px!important;flex-wrap:wrap}
+ .cover .cover-steps b{font-size:17px!important}
+ .cover .cover-art{left:170px!important;right:auto!important;top:970px!important;width:740px!important;height:560px!important}
+ .cover .content{left:64px!important;right:64px!important;top:1600px!important;bottom:120px!important;width:auto!important;justify-content:flex-start!important;overflow:visible!important}
+ .cover .cover-content-pill{max-width:940px!important;width:auto!important;padding:20px 24px!important}
+ .cover .cover-content-pill strong{font-size:26px!important;line-height:1.2!important}
+ .cover .cover-content-pill small{font-size:15px!important;line-height:1.3!important}
+ .footer{left:64px!important;right:64px!important;bottom:40px!important;font-size:13px!important;letter-spacing:.04em!important}
+ .cover .footer{left:64px!important;right:64px!important;bottom:40px!important}
+ .controls{width:min(calc(100vw - 20px),calc((100dvh - 112px)*.5625));display:flex;gap:6px;justify-content:space-between;align-items:center;flex-wrap:nowrap}
+ .control-group{gap:6px;min-width:0}
+ .status{font-size:10px!important;letter-spacing:-.03em;white-space:nowrap}
+ .progress{width:42px!important;height:6px}
+ .help{display:none!important}
+ .ctrl{padding:7px 9px!important;font-size:11px!important;border-radius:10px!important;white-space:nowrap}
+ .notes-panel{bottom:90px!important;width:calc(100vw - 24px)!important;max-height:42dvh!important;padding:14px 16px!important}
+ .notes-body{font-size:15px!important;line-height:1.4!important}
+}
+@media(max-width:390px){
+ .brand-name{font-size:27px!important}
+ .brand-sub{font-size:13px!important}
+ .cover .cover-left h1{font-size:78px!important}
+ .slide:not(.cover) .slide-title{font-size:49px!important}
+ .slide:not(.cover) .slide-subtitle{font-size:26px!important}
+ .b02-card h3,.b02-sheet h3{font-size:26px!important}
+ .b02-card p,.b02-card li,.b02-step p,.b02-sheet li,.b02-field span{font-size:20px!important}
+}
+
 </style>
 </head><body><div class="app">
 <div class="stage-wrap" id="stageWrap">
 <main class="stage" id="stage" aria-label="Smart Health Club Bonus 2 Video 1: Smart Grocery List">
-<section class="slide cover active" data-index="0"><div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div><div class="cover-left"><div class="cover-eyebrow">BONUS 02 · SMART GROCERY LIST</div><h1>Shop smarter.<br><em>Choose with clarity.</em></h1><p class="cover-lead">A practical guide to making more informed grocery choices—without overthinking every packet or buying expensive products.</p><div class="cover-steps"><span><b>01</b> NOTICE</span><span>—</span><span><b>02</b> COMPARE</span><span>—</span><span><b>03</b> CHOOSE</span></div></div><div class="cover-art"><svg viewBox="0 0 640 500" role="img" aria-label="Illustration of a grocery bag with everyday foods and a nutrition label">
+<section class="slide cover active" data-index="0"><div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div><div class="cover-left"><div class="cover-eyebrow">BONUS 02 · SMART GROCERY LIST</div><h1>Shop smarter.<br><em>Choose with clarity.</em></h1><p class="cover-lead">A practical guide to making more informed grocery choices—without overthinking every packet or buying expensive products.</p><div class="cover-steps"><span><b>01</b> NOTICE</span><span>—</span><span><b>02</b> COMPARE</span><span>—</span><span><b>03</b> CHOOSE</span></div></div><div class="cover-art"><svg viewBox="0 0 640 500" role="img" aria-label="Illustration of a grocery bag with everyday foods and a nutrition label">
 <ellipse cx="320" cy="410" rx="225" ry="35" fill="rgba(0,0,0,.16)"/>
 <path d="M160 177h318l-30 237H190Z" fill="#D49A28" stroke="#F6F8F5" stroke-width="9" stroke-linejoin="round"/>
 <path d="M224 181c0-116 185-116 185 0" fill="none" stroke="#F6F8F5" stroke-width="11" stroke-linecap="round"/>
@@ -503,27 +579,27 @@
 </svg></div><div class="content"><div class="cover-content-pill"><strong>Buy with a plan. Read beyond the front.</strong><small>EVERYDAY SHOPPING · CLEARER CHOICES</small></div></div>
  <div class="footer"><span>SMART HEALTH CLUB · SMART GROCERY LIST</span><span><b>01</b> / 08</span></div>
  <div class="webcam-safe" aria-hidden="true"></div><div class="notes-data" hidden>Welcome to Smart Grocery List. This bonus is about becoming more confident when you shop for your home. Many of us make grocery decisions quickly—between work, meetings, family responsibilities and a busy week. The front of a packet may use attractive words, but the information that helps us compare products is often elsewhere. I am not asking you to become a food scientist or to reject every packaged food. I want you to learn a few practical checks, build a shopping list that reflects your needs, and make choices with more clarity. We will keep the process simple, evidence-informed and affordable.</div></section>
-<section class="slide" data-index="1"><div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div><div class="lesson-tag">THE HOOK</div><h1 class="slide-title">The front of the pack wants your attention.</h1><p class="slide-subtitle">The back of the pack deserves a little of it too.</p><div class="content"><div class="b02-compare">
+<section class="slide" data-index="1"><div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div><div class="lesson-tag">THE HOOK</div><h1 class="slide-title">The front of the pack wants your attention.</h1><p class="slide-subtitle">The back of the pack deserves a little of it too.</p><div class="content"><div class="b02-compare">
  <div class="b02-product reveal"><div class="b02-pack"><span class="brandmark">NATURAL</span><span class="stripe"></span><span class="flavour">ENERGY</span><div class="mini-label">FRONT CLAIMS</div></div><div><span class="b02-tag">WHAT CATCHES YOUR EYE</span><h3>Big words. Bright colours.</h3><p>“Natural”, “high protein”, “multigrain” or “zero added sugar” can make a product look appealing.</p></div></div>
  <div class="b02-product pale reveal"><div class="b02-pack"><span class="brandmark">FACTS</span><div class="mini-label">NUTRITION</div><div class="stripe"></div><div class="mini-label">INGREDIENTS</div></div><div><span class="b02-tag">WHAT HELPS YOU COMPARE</span><h3>Useful details.</h3><p>Ingredients, serving size and nutrition information help put the front message into context.</p></div></div>
  </div><div class="b02-call reveal">You don't need to memorise everything. You need a simple way to check.</div></div>
  <div class="footer"><span>SMART HEALTH CLUB · SMART GROCERY LIST</span><span><b>02</b> / 08</span></div>
  <div class="webcam-safe" aria-hidden="true"></div><div class="notes-data" hidden>Think about the last time you bought a packet at a supermarket or through an app. What caught your eye first? Usually it is the front: colourful packaging, a big claim or a familiar brand. That is normal. But when two products look similar, the ingredient list, serving information and nutrition panel can help you compare them more thoughtfully. We will learn how to look at those details without getting overwhelmed. We are not going to assume that every front-of-pack claim is false or every packaged product is bad. The skill is to check the information and decide whether the product fits your own needs and budget.</div></section>
-<section class="slide" data-index="2"><div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div><div class="lesson-tag">THE REAL-LIFE FRICTION</div><h1 class="slide-title">Shopping decisions happen when you're busy.</h1><p class="slide-subtitle">A rushed cart can become a repeat habit—especially when the same products get reordered automatically.</p><div class="content"><div class="b02-g3">
+<section class="slide" data-index="2"><div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div><div class="lesson-tag">THE REAL-LIFE FRICTION</div><h1 class="slide-title">Shopping decisions happen when you're busy.</h1><p class="slide-subtitle">A rushed cart can become a repeat habit—especially when the same products get reordered automatically.</p><div class="content"><div class="b02-g3">
  <div class="b02-card pale reveal"><span class="b02-tag">01 · TOO MANY CHOICES</span><div class="b02-icon"><svg viewBox="0 0 140 110" role="img" aria-hidden="true"><path d="M18 23h14l10 52h65l13-38H37" fill="none" stroke="#0B2438" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="52" cy="92" r="8" fill="#D49A28" stroke="#0B2438" stroke-width="3"/><circle cx="96" cy="92" r="8" fill="#D49A28" stroke="#0B2438" stroke-width="3"/><path d="M50 52h47M57 40v25M77 40v25" stroke="#2F6B3B" stroke-width="3"/></svg></div><h3>Which one should I pick?</h3><p>Rows of similar products. Not enough time to compare them calmly.</p></div>
  <div class="b02-card reveal"><span class="b02-tag">02 · CONFUSING WORDS</span><div class="b02-icon"><svg viewBox="0 0 140 110" role="img" aria-hidden="true"><rect x="22" y="12" width="96" height="88" rx="10" fill="#fff" stroke="#0B2438" stroke-width="4"/><path d="M36 31h66M36 43h46M36 58h66M36 72h52" stroke="#64748B" stroke-width="4" stroke-linecap="round"/><path d="M83 84l8 8 16-20" fill="none" stroke="#2F6B3B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>What does this claim mean?</h3><p>Packaging language can be hard to interpret without context.</p></div>
  <div class="b02-card gold reveal"><span class="b02-tag">03 · AUTO-REORDER</span><div class="b02-icon"><svg viewBox="0 0 140 110" role="img" aria-hidden="true"><path d="M20 46h100l-10 55H30Z" fill="#EAF2E6" stroke="#0B2438" stroke-width="4"/><path d="M43 47 61 20M97 47 79 20" stroke="#0B2438" stroke-width="5" stroke-linecap="round"/><path d="M37 64h66M40 79h60" stroke="#2F6B3B" stroke-width="4"/></svg></div><h3>The same cart again.</h3><p>Convenience often decides before we check if the choice still fits.</p></div>
  </div></div>
  <div class="footer"><span>SMART HEALTH CLUB · SMART GROCERY LIST</span><span><b>03</b> / 08</span></div>
  <div class="webcam-safe" aria-hidden="true"></div><div class="notes-data" hidden>For busy professionals, shopping can be one more task between many others. You may be buying groceries after work, placing an online order between calls or quickly restocking the same items every week. A large range of options can make simple decisions feel complicated. Product claims can add to the confusion. And once something is saved in a recurring order, it can become the default without much thought. This is why we are building a repeatable shopping method. It should make decisions clearer, not slower or more stressful. We will practise on familiar grocery categories, not on a long list of exotic health foods.</div></section>
-<section class="slide" data-index="3"><div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div><div class="lesson-tag">THE PROMISE</div><h1 class="slide-title">A simple system for smarter grocery choices.</h1><p class="slide-subtitle">Know what you need. Compare what matters. Choose what fits your home and routine.</p><div class="content"><div class="b02-journey">
+<section class="slide" data-index="3"><div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div><div class="lesson-tag">THE PROMISE</div><h1 class="slide-title">A simple system for smarter grocery choices.</h1><p class="slide-subtitle">Know what you need. Compare what matters. Choose what fits your home and routine.</p><div class="content"><div class="b02-journey">
  <div class="b02-step reveal"><span class="num">01 · PLAN</span><b>Start with your needs</b><p>Know the meals, people, preferences and budget you're shopping for.</p></div>
  <div class="b02-step reveal"><span class="num">02 · CHECK</span><b>Read beyond the claim</b><p>Use ingredients, serving information and nutrition details to compare similar items.</p></div>
  <div class="b02-step reveal"><span class="num">03 · CHOOSE</span><b>Make a practical decision</b><p>Pick an option that suits your needs, availability and budget—not just the packaging.</p></div>
  </div><div class="b02-green reveal">The goal is confident decisions—not a perfect or expensive shopping basket.</div></div>
  <div class="footer"><span>SMART HEALTH CLUB · SMART GROCERY LIST</span><span><b>04</b> / 08</span></div>
  <div class="webcam-safe" aria-hidden="true"></div><div class="notes-data" hidden>Here is what I want you to get from this bonus. First, plan around what you and your family actually use. Second, check the useful information on a product rather than relying only on the front. Third, choose an option that fits your needs, preferences, availability and budget. We are not chasing the most expensive product, the newest trend or a perfect shopping basket. We want choices that you can understand and repeat. This three-part process is the simple spine for the rest of the bonus.</div></section>
-<section class="slide" data-index="4"><div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div><div class="lesson-tag">WHAT YOU WILL LEARN</div><h1 class="slide-title">Four practical lessons inside this bonus.</h1><p class="slide-subtitle">Each lesson solves one everyday grocery-shopping question.</p><div class="content"><div class="b02-g4">
+<section class="slide" data-index="4"><div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div><div class="lesson-tag">WHAT YOU WILL LEARN</div><h1 class="slide-title">Four practical lessons inside this bonus.</h1><p class="slide-subtitle">Each lesson solves one everyday grocery-shopping question.</p><div class="content"><div class="b02-g4">
  <div class="b02-card pale reveal"><span class="b02-tag">LESSON 01</span><div class="b02-icon"><svg viewBox="0 0 140 110" role="img" aria-hidden="true"><rect x="22" y="12" width="96" height="88" rx="10" fill="#fff" stroke="#0B2438" stroke-width="4"/><path d="M36 31h66M36 43h46M36 58h66M36 72h52" stroke="#64748B" stroke-width="4" stroke-linecap="round"/><path d="M83 84l8 8 16-20" fill="none" stroke="#2F6B3B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Decode food labels</h3><p>Know where to look and how to compare similar products.</p></div>
  <div class="b02-card reveal"><span class="b02-tag">LESSON 02</span><div class="b02-icon"><svg viewBox="0 0 140 110" role="img" aria-hidden="true"><path d="M70 12 112 37v48L70 108 28 85V37Z" fill="#FFF5DD" stroke="#0B2438" stroke-width="4"/><path d="m70 12 42 25-42 25-42-25Z" fill="#F3DFAF" stroke="#0B2438" stroke-width="3"/><path d="M70 62v46M28 37v48M112 37v48" stroke="#0B2438" stroke-width="3"/><path d="M56 43h28M58 79h24" stroke="#875A08" stroke-width="5" stroke-linecap="round"/></svg></div><h3>Spot added sugars</h3><p>Understand ingredient names and avoid being misled by a single phrase.</p></div>
  <div class="b02-card gold reveal"><span class="b02-tag">LESSON 03</span><div class="b02-icon"><svg viewBox="0 0 140 110" role="img" aria-hidden="true"><path d="M70 10c-12 20-30 38-30 58a30 30 0 0 0 60 0c0-20-18-38-30-58Z" fill="#F0D17B" stroke="#0B2438" stroke-width="4"/><path d="M55 70c2 10 9 15 17 16" fill="none" stroke="#875A08" stroke-width="5" stroke-linecap="round"/></svg></div><h3>Compare everyday foods</h3><p>Explore cooking oils, protein and fibre sources with context.</p></div>
@@ -531,13 +607,13 @@
  </div></div>
  <div class="footer"><span>SMART HEALTH CLUB · SMART GROCERY LIST</span><span><b>05</b> / 08</span></div>
  <div class="webcam-safe" aria-hidden="true"></div><div class="notes-data" hidden>Here is the roadmap. In the first lesson, we will learn where to find useful information on food labels and how to compare similar products. In the second, we will look at added sugars and the different names that may appear in ingredient lists. In the third, we will explore everyday cooking oils, protein and fibre sources without turning it into a debate about one magic product. In the fourth, we will turn the learning into a practical weekly grocery list and a shopping strategy. Each video will have examples and a small action.</div></section>
-<section class="slide" data-index="5"><div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div><div class="lesson-tag">WHAT THIS IS — AND ISN'T</div><h1 class="slide-title">No fear. No expensive “superfood” shopping.</h1><p class="slide-subtitle">The aim is to make familiar grocery choices easier to understand.</p><div class="content"><div class="b02-g2">
+<section class="slide" data-index="5"><div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div><div class="lesson-tag">WHAT THIS IS — AND ISN'T</div><h1 class="slide-title">No fear. No expensive “superfood” shopping.</h1><p class="slide-subtitle">The aim is to make familiar grocery choices easier to understand.</p><div class="content"><div class="b02-g2">
  <div class="b02-card navy reveal"><span class="b02-tag">WE WILL DO</span><h3>Make informed comparisons.</h3><ul><li>Compare similar products fairly.</li><li>Look at serving information and ingredients.</li><li>Build a list around real meals and budget.</li></ul></div>
  <div class="b02-card pale reveal"><span class="b02-tag">WE WON'T DO</span><h3>Turn shopping into a stress test.</h3><ul><li>Call every packaged food unhealthy.</li><li>Insist on premium or imported brands.</li><li>Give one universal product list for every household.</li></ul></div>
  </div><div class="b02-call reveal">Your food preferences, allergies, medical needs and family budget always matter.</div></div>
  <div class="footer"><span>SMART HEALTH CLUB · SMART GROCERY LIST</span><span><b>06</b> / 08</span></div>
  <div class="webcam-safe" aria-hidden="true"></div><div class="notes-data" hidden>One important boundary. This bonus will not say every packaged food is unhealthy. Packaged foods vary, and a label is a tool for understanding the product—not a reason to feel guilty. We will not promote expensive imported products or claim there is one perfect oil or brand for everybody. Your food preferences, culture, allergies, health needs and household budget matter. If you have a medical dietary requirement, use your clinician's or registered dietitian's guidance alongside general education. We want smarter shopping, not fear-based shopping.</div></section>
-<section class="slide" data-index="6"><div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div><div class="lesson-tag">GET READY FOR VIDEO 2</div><h1 class="slide-title">Bring two labels. We'll learn by comparing.</h1><p class="slide-subtitle">Choose two everyday products from the same category—something you already buy.</p><div class="content"><div class="b02-prep">
+<section class="slide" data-index="6"><div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div><div class="lesson-tag">GET READY FOR VIDEO 2</div><h1 class="slide-title">Bring two labels. We'll learn by comparing.</h1><p class="slide-subtitle">Choose two everyday products from the same category—something you already buy.</p><div class="content"><div class="b02-prep">
  <div class="b02-sheet reveal"><span class="b02-tag">COLLECT BEFORE THE NEXT LESSON</span><h3>Pick two similar products</h3>
   <div class="b02-field"><i>01</i><span>Take a photo of the front of each packet.</span></div>
   <div class="b02-field"><i>02</i><span>Take a clear photo of the ingredients and nutrition panel.</span></div>
@@ -549,7 +625,7 @@
  </div><div class="b02-green reveal">You don't need to buy anything new. Use packets already at home or photos from your regular shop.</div></div>
  <div class="footer"><span>SMART HEALTH CLUB · SMART GROCERY LIST</span><span><b>07</b> / 08</span></div>
  <div class="webcam-safe" aria-hidden="true"></div><div class="notes-data" hidden>Before Video 2, I want you to collect two examples. Choose two similar products from a category you already buy—perhaps two breakfast cereals, two packaged breads, two yoghurts or two snack products. Do not go out and buy something just for this exercise. Use what is already at home or take photos during your usual grocery shop. For each product, take a clear photo of the front and the back where ingredients and nutrition information appear. Also write down three to five items you buy most weeks and one challenge you face while shopping. We will use these examples to make the label lesson practical. Do not share personal medical details or allergy information publicly; simply keep them in your private notes so you remember to consider them.</div></section>
-<section class="slide" data-index="7"><div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div><div class="lesson-tag">YOUR STARTER ACTION</div><h1 class="slide-title">Prepare your two-product comparison pack.</h1><p class="slide-subtitle">Save it in your course notebook or phone notes before Video 2.</p><div class="content"><div class="b02-g2">
+<section class="slide" data-index="7"><div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div><div class="lesson-tag">YOUR STARTER ACTION</div><h1 class="slide-title">Prepare your two-product comparison pack.</h1><p class="slide-subtitle">Save it in your course notebook or phone notes before Video 2.</p><div class="content"><div class="b02-g2">
  <div class="b02-card reveal"><span class="b02-tag">YOUR TASK</span><h3>Collect the examples.</h3><ul><li>Two products from the same category.</li><li>Front and back label photos for both.</li><li>Your usual weekly grocery shortlist.</li></ul></div>
  <div class="b02-card navy reveal"><span class="b02-tag">YOUR PROOF</span><h3>One saved comparison pack.</h3><p>Keep all four label photos and your short grocery list together in your course notebook or phone notes.</p></div>
  </div><div class="b02-call reveal">Next: we'll decode the label step by step and practise comparing the two products you collected.</div></div>
@@ -566,7 +642,7 @@
 const slides=Array.from(document.querySelectorAll('.slide'));let current=0;
 const stageWrap=document.getElementById('stageWrap'),stage=document.getElementById('stage'),status=document.getElementById('status'),progressBar=document.getElementById('progressBar');
 const notesPanel=document.getElementById('notesPanel'),notesBody=document.getElementById('notesBody'),notesTitle=document.getElementById('notesTitle');
-function updateScale(){const r=stageWrap.getBoundingClientRect();stage.style.transform=`scale(${r.width/1920})`;}window.addEventListener('resize',updateScale);updateScale();
+function updateScale(){const mobile=window.matchMedia('(max-width:760px)').matches;const w=mobile?1080:1920,h=mobile?1920:1080;const r=stageWrap.getBoundingClientRect();stage.style.width=w+'px';stage.style.height=h+'px';stage.style.transform=`scale(${r.width/w})`;}window.addEventListener('resize',updateScale);updateScale();
 function total(i){return slides[i].querySelectorAll('.reveal').length;}function shown(i){return slides[i].querySelectorAll('.reveal.shown').length;}
 function render(){const n=total(current),d=slides[current].classList.contains('cover')?n:shown(current);status.textContent=`Slide ${current+1} / ${slides.length} · ${d}/${n} reveals`;progressBar.style.width=`${((current+(n?d/n:1))/slides.length)*100}%`;}
 function hideNotes(){notesPanel.classList.remove('open');}
