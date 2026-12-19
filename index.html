@@ -152,6 +152,38 @@ button{font:inherit}
 .notes-panel{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);width:min(1120px,92vw);max-height:34vh;overflow:auto;background:#091A35;color:#fff;border:1px solid rgba(212,154,40,.65);border-radius:18px;padding:20px 24px;box-shadow:0 20px 60px rgba(0,0,0,.25);z-index:50;display:none}
 .notes-panel.open{display:block}.notes-head{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#F0D38F;font:700 13px "IBM Plex Mono",monospace;letter-spacing:.12em;margin-bottom:12px}.notes-body{font:500 17px/1.55 Inter,Arial,sans-serif;white-space:pre-wrap;color:#E5EDF2}
 .help{font:600 13px Inter,Arial,sans-serif;color:#667789;white-space:nowrap}
+
+/* Touch navigation: persistent side arrows for iPad and phones */
+.stage-wrap{touch-action:pan-y pinch-zoom}
+.touch-nav{position:fixed;inset:0;pointer-events:none;z-index:80}
+.touch-nav-btn{
+  position:fixed;top:52%;transform:translateY(-50%);
+  width:58px;height:58px;border-radius:50%;
+  display:grid;place-items:center;
+  border:2px solid rgba(255,255,255,.82);
+  background:rgba(11,36,56,.94);color:#fff;
+  box-shadow:0 8px 24px rgba(11,36,56,.24);
+  font:800 34px/1 Arial,sans-serif;
+  cursor:pointer;pointer-events:auto;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+.touch-nav-btn:active{background:var(--green);transform:translateY(-50%) scale(.96)}
+.touch-nav-btn:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+.touch-nav-btn.prev{left:max(10px,env(safe-area-inset-left))}
+.touch-nav-btn.next{right:max(10px,env(safe-area-inset-right))}
+.touch-nav-label{
+  position:fixed;top:calc(52% + 38px);font:700 10px "IBM Plex Mono",monospace;
+  letter-spacing:.08em;color:var(--navy);background:rgba(255,255,255,.88);
+  padding:4px 7px;border-radius:8px;pointer-events:none;
+}
+.touch-nav-label.prev{left:max(8px,env(safe-area-inset-left))}
+.touch-nav-label.next{right:max(8px,env(safe-area-inset-right))}
+@media(max-width:760px){
+  .touch-nav-btn{width:50px;height:50px;font-size:30px}
+  .touch-nav-label{top:calc(52% + 34px);font-size:9px}
+}
+
 @media(max-width:760px){.app{padding:4px;gap:6px}.stage-wrap{width:calc(100vw - 8px)}.controls{width:calc(100vw - 8px)}.ctrl{padding:8px 10px;font-size:12px}.help{display:none}.status{font-size:11px}.progress{width:70px}}
 </style>
 </head>
@@ -345,6 +377,12 @@ button{font:inherit}
     </section>
     </main>
   </div>
+  <nav class="touch-nav" aria-label="Touch presentation navigation">
+    <button class="touch-nav-btn prev" id="touchPrevBtn" type="button" aria-label="Previous slide or reveal" title="Previous">‹</button>
+    <span class="touch-nav-label prev" aria-hidden="true">BACK</span>
+    <button class="touch-nav-btn next" id="touchNextBtn" type="button" aria-label="Next reveal or slide" title="Next">›</button>
+    <span class="touch-nav-label next" aria-hidden="true">NEXT</span>
+  </nav>
   <div class="controls" aria-label="Presentation controls">
     <div class="control-group">
       <button class="ctrl" id="prevBtn" type="button" aria-label="Previous build or slide">← Previous</button>
@@ -440,6 +478,29 @@ document.getElementById('nextBtn').addEventListener('click', next);
 document.getElementById('prevBtn').addEventListener('click', previous);
 document.getElementById('notesBtn').addEventListener('click', toggleNotes);
 document.getElementById('fullBtn').addEventListener('click', toggleFull);
+
+document.getElementById('touchNextBtn').addEventListener('click', next);
+document.getElementById('touchPrevBtn').addEventListener('click', previous);
+
+// Horizontal swipe on the slide area: swipe left = next, swipe right = previous.
+let swipeStartX = 0, swipeStartY = 0, swipeStartTime = 0;
+stageWrap.addEventListener('touchstart', (e) => {
+  if (!e.touches || e.touches.length !== 1) return;
+  swipeStartX = e.touches[0].clientX;
+  swipeStartY = e.touches[0].clientY;
+  swipeStartTime = Date.now();
+}, {passive:true});
+stageWrap.addEventListener('touchend', (e) => {
+  if (!e.changedTouches || e.changedTouches.length !== 1) return;
+  const dx = e.changedTouches[0].clientX - swipeStartX;
+  const dy = e.changedTouches[0].clientY - swipeStartY;
+  const elapsed = Date.now() - swipeStartTime;
+  if (Math.abs(dx) >= 55 && Math.abs(dy) <= 100 && elapsed < 900) {
+    if (dx < 0) next();
+    else previous();
+  }
+}, {passive:true});
+
 window.addEventListener('keydown', (e)=>{
   if(['INPUT','TEXTAREA'].includes(document.activeElement.tagName)) return;
   if(e.key==='ArrowRight' || e.key===' '){ e.preventDefault(); next(); }
