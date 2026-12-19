@@ -562,6 +562,16 @@
 /* Keep the whole title block clear of the upper-right recording camera zone. */
 .slide:not(.cover) .slide-title{width:1230px!important;max-width:1230px!important}
 .slide:not(.cover) .slide-subtitle{width:1220px!important;max-width:1220px!important}
+
+/* Compact control row for phones held in landscape as well as portrait. */
+@media(max-width:900px){
+ .controls{width:min(calc(100vw - 16px),calc((100dvh - 72px)*1.7778))!important;gap:5px;justify-content:space-between}
+ .controls .help{display:none!important}
+ .controls .control-group{gap:5px;min-width:0}
+ .controls .status{font-size:10px;letter-spacing:0}
+ .controls .progress{width:46px!important;flex:none}
+ .controls .ctrl{padding:6px 8px;font-size:11px}
+}
 </style></head><body>
 <div class="app"><div class="stage-wrap" id="stageWrap">
 <main class="stage" id="stage" aria-label="Smart Health Club Bonus 2 Video 3: Practical Grocery Shopping and Implementation">
