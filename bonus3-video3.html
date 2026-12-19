@@ -680,6 +680,27 @@
   object-fit:contain!important;
 }
 .slide.cover .cover-left{width:990px!important;max-width:990px!important;z-index:3!important}
+
+/* ACTUAL FIX: the SVG must live in this positioned wrapper, outside the title column. */
+.slide.cover .cover-art{
+  position:absolute!important;
+  left:1320px!important;
+  right:auto!important;
+  top:430px!important;
+  bottom:auto!important;
+  width:520px!important;
+  height:420px!important;
+  z-index:1!important;
+  display:block!important;
+  overflow:hidden!important;
+  pointer-events:none!important;
+}
+.slide.cover .cover-art svg{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+}
 </style></head><body>
 <div class="app"><div class="stage-wrap" id="stageWrap">
 <main class="stage" id="stage" aria-label="Smart Health Club Bonus 3 Video 3: Make It a Routine"><section class="slide cover active" data-index="0">
@@ -690,7 +711,7 @@
  <p class="cover-lead">Turn your movement menu into a realistic rhythm for busy workdays.</p>
  <div class="cover-steps"><span><b>01</b> CUE</span><span>—</span><span><b>02</b> PLAN</span><span>—</span><span><b>03</b> REPEAT</span></div>
 </div>
-<svg viewBox="0 0 620 500" role="img" aria-label="A desk and a person standing to add movement to the workday">
+<div class="cover-art"><svg viewBox="0 0 620 500" role="img" aria-label="A desk and a person standing to add movement to the workday">
 <ellipse cx="310" cy="438" rx="218" ry="23" fill="rgba(0,0,0,.20)"/>
 <path d="M92 214h338l-22 19H113Z" fill="#D49A28" stroke="#F6F8F5" stroke-width="8"/>
 <path d="M120 234v170M401 234v170" stroke="#F6F8F5" stroke-width="12" stroke-linecap="round"/>
@@ -705,7 +726,7 @@
 <path d="M475 86q27-26 54 0m-27-27v-16" fill="none" stroke="#A7D1A5" stroke-width="8" stroke-linecap="round"/>
 <circle cx="136" cy="112" r="25" fill="#2F6B3B" stroke="#F6F8F5" stroke-width="7"/>
 <path d="M136 87v50m-25-25h50" stroke="#F6F8F5" stroke-width="6" stroke-linecap="round"/>
-</svg>
+</svg></div>
 <div class="content"><div class="cover-content-pill"><strong>Small, repeatable actions. A routine that fits real life.</strong><small>ANCHOR A CUE · KEEP A BACKUP · REVIEW AND ADAPT</small></div></div>
 <div class="footer"><span>SMART HEALTH CLUB · DESK JOB MOVEMENT BLUEPRINT</span><span><b>01</b> / 12</span></div><div class="webcam-safe" aria-hidden="true"></div>
 <div class="notes-data" hidden>Welcome to Bonus 3, Video 3: Make It a Routine. In Video 1, you noticed how sitting adds up. In Video 2, you created a menu of movement options. Now we will connect those options to real moments in your workday so you do not have to rely on remembering or waiting for motivation. The goal is not a perfect timetable. It is a flexible routine with a clear cue, a suitable movement choice and a backup for busy days.</div>
