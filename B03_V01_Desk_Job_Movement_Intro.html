@@ -658,8 +658,10 @@
 }
 
 
-/* HCP revision: keep lesson subtitles clear of the webcam-safe upper-right zone. */
-.slide:not(.cover) .slide-subtitle{width:1160px!important;max-width:1160px}
+/* HCP + layout QA: reserve clear title, subtitle and content bands on teaching slides. */
+.slide:not(.cover) .slide-title.move-title{top:252px!important;width:1160px!important;font-size:60px!important;line-height:1.04!important}
+.slide:not(.cover) .slide-subtitle{top:392px!important;width:1160px!important;max-width:1160px;font-size:24px!important;line-height:1.2!important}
+.slide:not(.cover) .content{top:470px!important;bottom:92px!important}
 
 </style></head><body>
 <div class="app"><div class="stage-wrap" id="stageWrap">
