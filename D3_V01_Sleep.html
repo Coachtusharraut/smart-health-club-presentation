@@ -229,16 +229,37 @@ h1{font-size:56px;line-height:1.08;max-width:1240px}
 .content{top:410px;bottom:118px}
 .notice{font-size:21px;padding:15px 21px;margin-top:14px}
 
+
+/* Opening cover follows the approved Day 3 hero-slide family */
+.hero-layout{height:100%;display:grid;grid-template-columns:1.08fr .92fr;gap:38px;align-items:center}
+.hero-copy{background:var(--navy);border-radius:28px;padding:42px 48px;color:#fff;min-height:405px;display:flex;flex-direction:column;justify-content:center}
+.hero-copy h2{font-size:48px;line-height:1.09;margin:20px 0 13px;color:#fff;letter-spacing:-1px}
+.hero-copy p{font-size:23px;line-height:1.38;color:#E6EEE7;max-width:690px;margin:0}
+.hero-art{height:405px;position:relative;border-radius:28px;background:radial-gradient(circle,#24475B 0,#0B2438 70%);display:grid;place-items:center;overflow:hidden}
+.sleep-orbit{position:absolute;border:2px solid #ffffff30;border-radius:50%;width:270px;height:270px}
+.sleep-orbit.o2{width:360px;height:360px}.sleep-orbit.o3{width:455px;height:455px}
+.sleep-mark{position:relative;z-index:2;width:152px;height:152px;border-radius:50%;background:#F5F0E1;color:var(--navy);display:grid;place-items:center;font-size:72px;font-weight:900;box-shadow:0 0 0 16px #ffffff0b}
+.sleep-path{position:absolute;width:76%;height:3px;background:linear-gradient(90deg,transparent,#D49A28,transparent);transform:rotate(-25deg)}
+.sleep-art-caption{position:absolute;bottom:34px;color:#fff;text-align:center;font-weight:900;letter-spacing:4px;font-size:18px}
+.sleep-art-caption small{display:block;margin-top:8px;font-size:13px;letter-spacing:3px;color:#E8C36B}
+
 </style></head>
 <body><div class="app"><div class="stage-wrap" id="stageWrap"><main class="stage" id="stage">
 <section class="slide active" aria-hidden="false">
  <div class="webcam-safe"></div>
  <div class="brand-row"><div class="logo-box" aria-label="Smart Health Club logo"></div><div><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
  <div class="tag">DAY 3 · VIDEO 1 · STEP 4 — SLEEP</div><h1>Make recovery consistent.</h1><p class="sub">Your sleep plan should work on real workdays—not just ideal days.</p>
- <div class="content"><div class="card-grid cols-3">
-  <div class="feature-card navy reveal"><span class="index">THE FOCUS</span><b>Protect the opportunity</b><p>Make enough room for sleep in the calendar you actually live with.</p></div>
-  <div class="feature-card green reveal"><span class="index">THE METHOD</span><b>Build a repeatable routine</b><p>One anchor, one wind-down sequence and one realistic backup.</p></div>
-  <div class="feature-card gold reveal"><span class="index">THE OUTPUT</span><b>Your 7-day Sleep Plan</b><p>A practical routine you can test, observe and adjust.</p></div>
+ <div class="content"><div class="hero-layout">
+ <div class="hero-copy">
+  <span class="eyebrow" style="color:#E8C36B">STEP 4 · FROM KNOWING TO DOING</span>
+  <h2>Turn sleep knowledge into a routine you can repeat.</h2>
+  <p>A practical plan for real workdays, late meetings and travel—so recovery does not depend on having a perfect day.</p>
+ </div>
+ <div class="hero-art">
+  <div class="sleep-orbit"></div><div class="sleep-orbit o2"></div><div class="sleep-orbit o3"></div>
+  <div class="sleep-path"></div><div class="sleep-mark">☾</div>
+  <div class="sleep-art-caption">PROTECT · PREPARE · REPEAT<small>YOUR 7-DAY SLEEP PLAN</small></div>
+ </div>
 </div></div>
  <div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span class="counter">01 / 17</span></div>
  <aside class="speaker-notes">Welcome to Day 3. In Day 2, we designed a health plan and looked at sleep and recovery. Today we move from knowing what helps to making it happen in a real week. I am not going to repeat the science of sleep cycles or the body clock here. Our task is simpler and more useful: build a sleep routine that fits your work, family responsibilities and actual schedule. By the end, you will have a written seven-day Sleep Plan. It does not need to be perfect. It needs to be specific enough to try.</aside>
