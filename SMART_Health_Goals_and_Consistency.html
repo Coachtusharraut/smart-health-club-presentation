@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0B2438">
+<meta name="description" content="A friendly, interactive session on SMART health goals, consistency and identity-based habits.">
+<title>SMART Health Goals & Consistency | Smart Health Club</title>
+<style>
+:root{--navy:#0B2438;--green:#2F6B3B;--gold:#D49A28;--ivory:#F6F8F5;--pale:#EAF2E6;--ink:#17212B;--slate:#64748B;--white:#fff;--line:rgba(11,36,56,.13);--mint:#DDEBDD;--sky:#DFEAF2;--peach:#F8E9D4}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#dfe7e2;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+button{font:inherit}
+#app{height:100vh;width:100vw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:8px 12px 12px}
+#stageWrap{position:relative;flex:none;filter:drop-shadow(0 14px 36px rgba(11,36,56,.17));touch-action:pan-y pinch-zoom}
+#stage{width:1600px;height:900px;position:absolute;left:0;top:0;transform-origin:top left;overflow:hidden;border-radius:22px;background:var(--ivory)}
+.slide{position:absolute;inset:0;display:none;overflow:hidden;background:var(--ivory);isolation:isolate;padding:72px 86px 78px}
+.slide.active{display:block}
+.slide.dark{background:var(--navy);color:#fff}
+.slide:before{content:"";position:absolute;left:-220px;bottom:-420px;width:760px;height:470px;border:25px solid rgba(47,107,59,.075);border-radius:50%;transform:rotate(-18deg);z-index:-1;pointer-events:none}
+.slide:after{content:"";position:absolute;left:-220px;bottom:-430px;width:745px;height:450px;border:8px solid rgba(212,154,40,.14);border-radius:50%;transform:rotate(-18deg);z-index:-1;pointer-events:none}
+.brand{position:absolute;top:28px;left:80px;display:flex;align-items:center;gap:13px;z-index:3}
+.mark{width:42px;height:42px;border-radius:13px;background:var(--navy);display:grid;place-items:center;color:#fff;font-weight:900;font-size:18px;letter-spacing:-1px}
+.dark .mark{background:#fff;color:var(--navy)}
+.brand-name{font-size:17px;font-weight:850;letter-spacing:.11em;text-transform:uppercase;color:var(--navy)}
+.dark .brand-name{color:#fff}
+.brand-tag{font-size:12px;color:var(--slate);letter-spacing:.04em;margin-top:2px}
+.dark .brand-tag{color:#c5d4dc}
+.slide-no{position:absolute;top:38px;right:82px;font-size:13px;letter-spacing:.14em;font-weight:800;color:#82918f}
+.dark .slide-no{color:#b8c9d1}
+.eyebrow{font-size:15px;text-transform:uppercase;letter-spacing:.19em;font-weight:850;color:var(--green);margin:0 0 15px}
+.dark .eyebrow{color:#b6d5a8}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:74px;line-height:1.02;letter-spacing:-.045em;font-weight:900;margin-bottom:22px}
+h2{font-size:53px;line-height:1.05;letter-spacing:-.04em;font-weight:900;margin:0 0 16px;max-width:1250px}
+h3{font-size:26px;line-height:1.15;margin:0 0 10px;font-weight:850}
+.subtitle{font-size:25px;line-height:1.45;color:#52616a;max-width:1030px}
+.dark .subtitle{color:#d0dce1}
+.small{font-size:17px;line-height:1.45;color:var(--slate)}
+.dark .small{color:#cad6dd}
+.body{font-size:23px;line-height:1.42}
+.muted{color:var(--slate)}
+.gold{color:var(--gold)}
+.green{color:var(--green)}
+.row{display:flex;gap:22px;align-items:stretch}
+.col{display:flex;flex-direction:column;gap:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:25px 27px;box-shadow:0 8px 22px rgba(11,36,56,.035)}
+.card.green-bg{background:var(--pale);border-color:transparent}
+.card.blue-bg{background:var(--sky);border-color:transparent}
+.card.gold-bg{background:#F7EFD9;border-color:transparent}
+.card.peach-bg{background:var(--peach);border-color:transparent}
+.card.navy-bg{background:var(--navy);color:#fff;border-color:transparent}
+.dark .card{color:var(--ink)}
+.kicker{font-size:13px;text-transform:uppercase;letter-spacing:.15em;font-weight:900;color:var(--green);margin-bottom:9px}
+.dark .kicker{color:#c2dda9}
+.big-number{font-size:58px;line-height:1;font-weight:950;color:var(--gold);letter-spacing:-.05em}
+.chip{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:9px 15px;background:#e9efe8;color:var(--green);font-size:14px;font-weight:850;letter-spacing:.04em}
+.dark .chip{background:rgba(255,255,255,.12);color:#e8f2dd}
+.coach-note{position:absolute;left:84px;right:84px;bottom:26px;display:flex;align-items:center;gap:11px;border-top:1px solid var(--line);padding-top:13px;font-size:14px;color:#68777d;line-height:1.3}
+.coach-note b{color:var(--green);text-transform:uppercase;letter-spacing:.13em;font-size:11px;white-space:nowrap}
+.dark .coach-note{border-color:rgba(255,255,255,.18);color:#cad6dd}
+.dark .coach-note b{color:#c4dda9}
+.pill{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:15px;background:var(--navy);color:#fff;font-size:25px;font-weight:900;flex:none}
+.pill.gold-pill{background:var(--gold);color:var(--navy)}
+.pill.green-pill{background:var(--green)}
+.center{text-align:center}
+.center h2,.center .subtitle{margin-left:auto;margin-right:auto}
+.spacer{height:12px}
+ul.clean{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:13px}
+ul.clean li{font-size:21px;line-height:1.32;display:flex;gap:12px;align-items:flex-start}
+.tick{color:var(--green);font-weight:950;font-size:23px;line-height:1}
+.stamp{display:inline-block;border:2px solid var(--gold);border-radius:13px;padding:10px 16px;color:var(--gold);font-weight:900;letter-spacing:.12em;text-transform:uppercase;transform:rotate(-4deg)}
+.hero-art{position:absolute;right:105px;top:182px;width:510px;height:490px}
+.orbit{position:absolute;inset:25px 10px 12px 25px;border:3px solid rgba(212,154,40,.55);border-radius:50%;transform:rotate(-20deg)}
+.orbit:after{content:"";position:absolute;inset:35px;border:3px dashed rgba(47,107,59,.42);border-radius:50%}
+.sun{position:absolute;right:74px;top:28px;width:110px;height:110px;border-radius:50%;background:#F5D987;box-shadow:0 0 0 18px rgba(245,217,135,.16)}
+.path{position:absolute;left:65px;bottom:74px;width:360px;height:190px;border:18px solid #d8e5d6;border-bottom:0;border-left:0;border-radius:0 220px 0 0;transform:rotate(-9deg)}
+.path-dot{position:absolute;left:245px;bottom:165px;width:46px;height:46px;border-radius:50%;background:var(--green);border:8px solid #fff;box-shadow:0 0 0 5px rgba(47,107,59,.2)}
+.hero-card{position:absolute;padding:18px 22px;border-radius:19px;background:#fff;box-shadow:0 15px 35px rgba(11,36,56,.14);font-weight:850;color:var(--navy)}
+.hero-card.one{left:2px;top:95px;transform:rotate(-7deg);font-size:18px}
+.hero-card.two{right:0;bottom:70px;transform:rotate(5deg);font-size:17px}
+.hero-card.three{left:90px;bottom:0;transform:rotate(-2deg);font-size:16px;background:#f5edd7}
+.poll{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 20px;font-size:20px;font-weight:750}
+.poll .emoji{font-size:28px}
+.timeline{display:flex;gap:12px;align-items:stretch;margin-top:24px}
+.timebox{flex:1;background:#fff;border-radius:20px;padding:22px;border:1px solid var(--line);position:relative}
+.timebox:after{content:"";position:absolute;right:-12px;top:50%;width:20px;height:3px;background:var(--gold)}
+.timebox:last-child:after{display:none}
+.time-date{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);font-weight:900;margin-bottom:12px}
+.time-line{font-size:22px;font-weight:850;line-height:1.2}
+.trap{border-left:7px solid var(--gold)}
+.smart-row{display:flex;align-items:center;gap:18px;background:#fff;border:1px solid var(--line);border-radius:17px;padding:16px 20px}
+.smart-letter{width:58px;height:58px;flex:none;display:grid;place-items:center;border-radius:18px;background:var(--navy);color:#fff;font-size:35px;font-weight:950}
+.smart-row h3{font-size:23px;margin:0 0 4px}
+.smart-row p{font-size:17px;color:#5e6d72;margin:0;line-height:1.3}
+.example{font-size:18px;line-height:1.36;color:#34434b;margin-top:7px}
+.example strong{color:var(--green)}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.compare-box{padding:26px 28px;border-radius:22px;min-height:265px}
+.compare-box.before{background:#f3e8df}
+.compare-box.after{background:#e3efdf}
+.compare-label{font-size:13px;text-transform:uppercase;letter-spacing:.14em;font-weight:900;margin-bottom:14px}
+.compare-text{font-size:26px;font-weight:800;line-height:1.28}
+.quote{font-size:32px;line-height:1.3;font-weight:850;letter-spacing:-.02em}
+.write-line{border-bottom:2px dashed rgba(11,36,56,.28);height:39px;margin-top:8px}
+.write-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px;min-height:106px}
+.write-card label{font-size:15px;letter-spacing:.04em;font-weight:850;color:var(--green);text-transform:uppercase}
+.write-card .write-line{height:32px}
+.habit-visual{display:flex;align-items:center;gap:12px}
+.habit-visual .node{width:145px;height:145px;border-radius:50%;background:#fff;border:3px solid var(--green);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:12px;font-weight:850;font-size:19px;box-shadow:0 9px 22px rgba(11,36,56,.06)}
+.habit-visual .arrow{font-size:35px;color:var(--gold);font-weight:900}
+.progress-bars{display:flex;align-items:flex-end;gap:13px;height:160px;padding:14px 18px 0;border-bottom:2px solid rgba(11,36,56,.15)}
+.progress-bars span{flex:1;border-radius:10px 10px 0 0;background:#9fbea1;min-height:12px}
+.progress-bars span:nth-child(2),.progress-bars span:nth-child(5){background:#6f9c75}
+.progress-bars span:nth-child(7){background:var(--gold)}
+.progress-labels{display:flex;justify-content:space-between;font-size:13px;color:var(--slate);padding:7px 18px}
+.rule-card{min-height:190px}
+.rule-icon{font-size:36px;margin-bottom:13px}
+.rule-title{font-size:21px;font-weight:900;margin-bottom:7px}
+.rule-desc{font-size:17px;line-height:1.34;color:#56636a}
+.level{border-radius:22px;padding:24px 25px;min-height:225px;position:relative;overflow:hidden}
+.level .level-no{font-size:12px;letter-spacing:.14em;font-weight:900;opacity:.7}
+.level .level-name{font-size:26px;font-weight:900;margin:11px 0}
+.level .level-example{font-size:19px;line-height:1.35}
+.level .level-icon{position:absolute;right:18px;bottom:7px;font-size:72px;opacity:.18}
+.identity-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.identity-pair div{border-radius:16px;padding:19px 22px;font-size:20px;font-weight:800;line-height:1.3}
+.old{background:#f0e6df;color:#714f43}
+.new{background:#e4efdf;color:#2f6b3b}
+.ifthen{display:flex;align-items:center;gap:12px;margin:10px 0}
+.ifthen .if{background:var(--navy);color:#fff;padding:13px 17px;border-radius:13px;font-weight:900;min-width:100px;text-align:center}
+.ifthen .then{background:#e5efdf;color:var(--green);padding:13px 17px;border-radius:13px;font-weight:850;flex:1}
+.tracker{display:grid;grid-template-columns:160px repeat(7,1fr);gap:5px;align-items:center}
+.tracker div{background:#fff;border:1px solid var(--line);border-radius:9px;min-height:40px;display:grid;place-items:center;font-size:15px;font-weight:750}
+.tracker .head{background:var(--navy);color:#fff}
+.tracker .task{text-align:left;display:block;padding:10px 12px;color:var(--green);font-weight:850}
+.tracker .dot{color:var(--green);font-size:23px}
+.commitment{background:var(--navy);color:#fff;border-radius:24px;padding:28px 34px}
+.commitment .line{border-bottom:1px dashed rgba(255,255,255,.4);height:43px;margin-bottom:16px}
+.nav{width:min(96vw,1100px);display:flex;align-items:center;gap:12px}
+.nav button{border:0;border-radius:999px;padding:10px 17px;background:var(--navy);color:#fff;font-weight:800;cursor:pointer}
+.nav button:disabled{opacity:.3;cursor:not-allowed}
+#counter{font-size:13px;font-weight:850;color:#45545a;min-width:76px;text-align:center}
+#progress{height:5px;background:rgba(11,36,56,.13);border-radius:9px;flex:1;overflow:hidden}
+#bar{height:100%;width:0;background:var(--gold);border-radius:9px;transition:width .25s ease}
+.nav .hint{font-size:12px;color:#6a777c;margin-left:auto}
+@media(max-width:650px){#app{padding:4px 0 8px;gap:6px}.nav{width:96vw}.nav .hint{display:none}.nav button{padding:9px 13px}}
+@media print{html,body{height:auto;overflow:visible;background:#fff}#app{height:auto;display:block;padding:0}#stageWrap{width:100%!important;height:auto!important;filter:none}#stage{position:relative;transform:none!important;width:100%;height:auto;overflow:visible;border-radius:0}.slide{position:relative;display:block!important;width:100%;aspect-ratio:16/9;page-break-after:always;break-after:page}.nav{display:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="stageWrap"><main id="stage" aria-label="SMART Health Goals and Consistency presentation">
+
+    <section class="slide dark active">
+      <div class="brand"><div class="mark">SH</div><div><div class="brand-name">Smart Health Club</div><div class="brand-tag">Think Smart. Live Healthy.</div></div></div>
+      <div class="slide-no">A FRIENDLY HEALTH SESSION</div>
+      <div style="position:absolute;left:88px;top:210px;width:850px">
+        <div class="eyebrow">A fresh start • A simple plan • Real life</div>
+        <h1>SMART Health<br><span style="color:#E0B85C">Goals & Consistency</span></h1>
+        <p class="subtitle">Let's make this year different — not by making bigger promises, but by keeping small promises to ourselves.</p>
+        <div style="display:flex;gap:12px;margin-top:32px;align-items:center"><span class="chip">40–45 MIN</span><span class="chip">THINK • WRITE • COMMIT</span></div>
+        <div style="margin-top:48px;font-size:18px;font-weight:800;letter-spacing:.04em">Coach Tushar Raut</div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="orbit"></div><div class="path"></div><div class="path-dot"></div><div class="hero-card one">One small step 👟</div><div class="hero-card two">A routine that fits real life</div><div class="hero-card three">Progress, not perfection ✨</div></div>
+      <div class="coach-note"><b>Start here</b><span>Smile, welcome everyone and keep it conversational. Today is a discussion, not a lecture.</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="brand"><div class="mark">SH</div><div><div class="brand-name">Smart Health Club</div><div class="brand-tag">Let's start with you</div></div></div><div class="slide-no">01 / 18</div>
+      <div class="eyebrow">Warm-up question</div><h2>New Year resolutions…<br>how many of us have made them?</h2>
+      <p class="subtitle">Weight loss, daily exercise, eating better, waking up early… kuch na kuch toh decide kiya hoga!</p>
+      <div class="grid2" style="margin-top:30px;max-width:1190px">
+        <div class="poll"><span class="emoji">🙋</span><span>I've made a health resolution before.</span></div>
+        <div class="poll"><span class="emoji">💪</span><span>I've followed one for 2–3 months.</span></div>
+        <div class="poll"><span class="emoji">😅</span><span>I started with full josh… then stopped.</span></div>
+        <div class="poll"><span class="emoji">🌱</span><span>I'm ready to try a more practical way.</span></div>
+      </div>
+      <div class="card gold-bg" style="margin-top:24px;max-width:1190px;display:flex;align-items:center;gap:18px"><div class="big-number">?</div><div><h3 style="margin:0 0 5px">Quick question</h3><div class="body">What is one health resolution you have made in the past?</div></div></div>
+      <div class="coach-note"><b>Ask</b><span>Invite hands or chat replies. Let 2–3 people share. React warmly; don't judge or correct.</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="brand"><div class="mark">SH</div><div><div class="brand-name">Smart Health Club</div><div class="brand-tag">We have all been there</div></div></div><div class="slide-no">02 / 18</div>
+      <div class="eyebrow">The January story</div><h2>Full josh on 1st January…<br>but what happens next?</h2>
+      <div class="timeline">
+        <div class="timebox"><div class="time-date">1 January</div><div class="time-line">"Kal se daily workout!"</div><div style="font-size:42px;margin-top:18px">🏃‍♀️</div><div class="small">New shoes. New plan. Full motivation.</div></div>
+        <div class="timebox"><div class="time-date">15 January</div><div class="time-line">"Aaj thoda busy hoon…"</div><div style="font-size:42px;margin-top:18px">📅</div><div class="small">Office work. Meetings. Family plans.</div></div>
+        <div class="timebox"><div class="time-date">31 January</div><div class="time-line">"Monday se pakka!"</div><div style="font-size:42px;margin-top:18px">🙈</div><div class="small">The plan is still waiting for Monday.</div></div>
+      </div>
+      <div class="card navy-bg" style="margin-top:28px;max-width:1370px"><div class="quote">"Problem yeh nahi ki humein healthy nahi banna. Problem yeh hai ki plan real life ke saath fit nahi hota."</div></div>
+      <div class="coach-note"><b>Say</b><span>Keep the humour gentle. Then ask: "Aapke routine ko sabse zyada kya disturb karta hai?"</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="brand"><div class="mark">SH</div><div><div class="brand-name">Smart Health Club</div><div class="brand-tag">Why plans fade</div></div></div><div class="slide-no">03 / 18</div>
+      <div class="eyebrow">Let's understand the real reason</div><h2>Usually, it's not a lack of intention.</h2>
+      <p class="subtitle">We want to feel better. We know health matters. But sometimes the plan is too difficult to repeat.</p>
+      <div class="grid2" style="margin-top:30px;max-width:1360px">
+        <div class="card trap"><div class="kicker">01 · Too much, too soon</div><h3>Zero to 100 in one day</h3><p class="example">From no exercise to 90 minutes daily. From irregular meals to a very strict diet.</p></div>
+        <div class="card trap"><div class="kicker">02 · Too vague</div><h3>"I'll eat healthy."</h3><p class="example">What does that mean tomorrow morning? What exactly will you do?</p></div>
+        <div class="card trap"><div class="kicker">03 · No fixed place or time</div><h3>"Whenever I get time."</h3><p class="example">And then the day fills up. The health activity keeps getting pushed.</p></div>
+        <div class="card trap"><div class="kicker">04 · No Plan B</div><h3>One busy day breaks the plan</h3><p class="example">Travel, guests, deadlines or a late meeting… and there is no backup.</p></div>
+      </div>
+      <div class="coach-note"><b>Ask</b><span>Which of these feels most familiar? Let people choose one. Make them feel understood.</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="brand"><div class="mark">SH</div><div><div class="brand-name">Smart Health Club</div><div class="brand-tag">A useful distinction</div></div></div><div class="slide-no">04 / 18</div>
+      <div class="eyebrow">Goals vs systems</div><h2>A goal gives direction.<br>A system gives you a way to get there.</h2>
+      <div class="grid2" style="margin-top:32px;max-width:1360px">
+        <div class="card blue-bg" style="min-height:330px"><div style="font-size:55px">🎯</div><div class="kicker">The goal</div><div style="font-size:35px;font-weight:900;line-height:1.15">"I want to lose 5 kg."</div><p class="example" style="margin-top:18px">This tells me what I want. But it doesn't tell me what to do on Tuesday morning.</p></div>
+        <div class="card green-bg" style="min-height:330px"><div style="font-size:55px">🧭</div><div class="kicker">The system</div><div style="font-size:31px;font-weight:900;line-height:1.18">"I'll build a routine I can follow."</div><p class="example" style="margin-top:18px">For example: planned walks, balanced meals, regular sleep and a simple weekly review.</p></div>
+      </div>
+      <div class="card" style="margin-top:20px;max-width:1360px;display:flex;gap:15px;align-items:center"><div class="big-number">→</div><div class="body"><b>We need both.</b> The goal tells us where to go; the system helps us take the next step.</div></div>
+      <div class="coach-note"><b>Say</b><span>"Goal decide karna easy hai. Roz kya karna hai, that's where the real work begins."</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="brand"><div class="mark">SH</div><div><div class="brand-name">Smart Health Club</div><div class="brand-tag">Make the goal clear</div></div></div><div class="slide-no">05 / 18</div>
+      <div class="eyebrow">The SMART framework</div><h2>Make your health goal SMART.</h2>
+      <p class="subtitle">Five small checks before you write it down.</p>
+      <div class="grid2" style="margin-top:25px;max-width:1320px">
+        <div class="smart-row"><div class="smart-letter">S</div><div><h3>Specific</h3><p>What exactly will I do?</p></div></div>
+        <div class="smart-row"><div class="smart-letter">M</div><div><h3>Measurable</h3><p>How will I track it?</p></div></div>
+        <div class="smart-row"><div class="smart-letter">A</div><div><h3>Achievable</h3><p>Can I do this with my current routine?</p></div></div>
+        <div class="smart-row"><div class="smart-letter">R</div><div><h3>Relevant</h3><p>Why does this matter to me?</p></div></div>
+        <div class="smart-row" style="grid-column:1 / span 2;max-width:650px"><div class="smart-letter">T</div><div><h3>Time-bound</h3><p>When will I review or complete it?</p></div></div>
+      </div>
+      <div class="coach-note"><b>Explain</b><span>Keep each meaning simple. Don't spend too long on definitions; you'll practise them next.</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="brand"><div class="mark">SH</div><div><div class="brand-name">Smart Health Club</div><div class="brand-tag">See the difference</div></div></div><div class="slide-no">06 / 18</div>
+      <div class="eyebrow">From vague to clear</div><h2>Let's make one goal SMART.</h2>
+      <div class="compare">
+        <div class="compare-box before"><div class="compare-label">Before · Too vague</div><div class="compare-text">"Mujhe fit hona hai. I'll exercise regularly."</div><div style="font-size:48px;margin-top:22px">🤷</div><p class="example">No clear action. No days. No way to check.</p></div>
+        <div class="compare-box after"><div class="compare-label">After · SMART example</div><div class="compare-text">"I'll walk for 20 minutes after dinner, Monday to Friday, for the next 4 weeks."</div><div style="font-size:48px;margin-top:22px">👟</div><p class="example">Clear action, frequency, timing and review date.</p></div>
+      </div>
+      <div class="grid3" style="margin-top:18px">
+        <div class="card"><div class="kicker">Specific</div><div class="example">Walk for 20 minutes.</div></div>
+        <div class="card"><div class="kicker">Measurable</div><div class="example">5 days a week.</div></div>
+        <div class="card"><div class="kicker">Time-bound</div><div class="example">Review after 4 weeks.</div></div>
+      </div>
+      <div class="coach-note"><b>Say</b><span>"Notice: the example is not extreme. It is clear and repeatable. Adjust the target to your own ability."</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="brand"><div class="mark">SH</div><div><div class="brand-name">Smart Health Club</div><div class="brand-tag">Examples for real life</div></div></div><div class="slide-no">07 / 18</div>
+      <div class="eyebrow">Your life, your goal</div><h2>Pick one area you'd like to improve.</h2>
+      <div class="grid3" style="margin-top:28px">
+        <div class="card green-bg"><div style="font-size:36px">🥗</div><h3>Food habits</h3><div class="example">"I'll include a protein-rich food at breakfast on 5 weekdays."</div><div class="small" style="margin-top:9px">For example: dal, curd, eggs, paneer or sprouts, as suitable.</div></div>
+        <div class="card blue-bg"><div style="font-size:36px">🚶</div><h3>Daily movement</h3><div class="example">"I'll take a 10-minute walk after lunch, Monday to Friday."</div><div class="small" style="margin-top:9px">Even a meeting-heavy day can have a short movement break.</div></div>
+        <div class="card gold-bg"><div style="font-size:36px">🌙</div><h3>Sleep routine</h3><div class="example">"I'll keep my phone away 30 minutes before bedtime, 5 nights a week."</div></div>
+        <div class="card"><div style="font-size:36px">💧</div><h3>Water routine</h3><div class="example">"I'll keep a water bottle at my desk and refill it at planned breaks."</div></div>
+        <div class="card"><div style="font-size:36px">🧘</div><h3>Stress & reset</h3><div class="example">"I'll take 5 quiet minutes after work before switching to home time."</div></div>
+        <div class="card"><div style="font-size:36px">🧍</div><h3>Desk routine</h3><div class="example">"I'll stand, stretch or move for 2–3 minutes between long work blocks."</div></div>
+      </div>
+      <div class="coach-note"><b>Remind</b><span>These are examples, not a checklist. Choose one area that matters to you and fits your current circumstances.</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="brand"><div class="mark">SH</div><div><div class="brand-name">Smart Health Club</div><div class="brand-tag">Your turn to write</div></div></div><div class="slide-no">08 / 18</div>
+      <div class="eyebrow">Activity · take 4 minutes</div><h2>Write one SMART health goal.</h2>
+      <p class="subtitle">Choose one area. Keep it realistic. Make it yours.</p>
+      <div class="grid2" style="margin-top:20px;max-width:1360px">
+        <div class="write-card"><label>1 · What exactly do I want to improve?</label><div class="write-line"></div></div>
+        <div class="write-card"><label>2 · Why is this important to me?</label><div class="write-line"></div></div>
+        <div class="write-card"><label>3 · What action will I take?</label><div class="write-line"></div></div>
+        <div class="write-card"><label>4 · How often will I do it?</label><div class="write-line"></div></div>
+        <div class="write-card"><label>5 · How will I track it?</label><div class="write-line"></div></div>
+        <div class="write-card"><label>6 · When will I review it?</label><div class="write-line"></div></div>
+      </div>
+      <div class="coach-note"><b>Do</b><span>Give them quiet time. Walk them through the prompts. Invite 2–3 people to read their goal aloud.</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="brand"><div class="mark">SH</div><div><div class="brand-name">Smart Health Club</div><div class="brand-tag">The real game begins here</div></div></div><div class="slide-no">09 / 18</div>
+      <div class="eyebrow">Consistency</div><h2>One perfect day is not the goal.<br>Coming back is the goal.</h2>
+      <div class="grid2" style="margin-top:27px;max-width:1360px">
+        <div class="card peach-bg"><div style="font-size:44px">😓</div><h3>Perfection mindset</h3><div class="quote" style="font-size:25px">"I missed one workout. Ab poora week kharab ho gaya."</div><p class="example">One missed day turns into giving up.</p></div>
+        <div class="card green-bg"><div style="font-size:44px">🌱</div><h3>Consistency mindset</h3><div class="quote" style="font-size:25px">"Aaj miss hua. Koi baat nahi. Next chance par wapas."</div><p class="example">A missed day is a pause, not the end of the plan.</p></div>
+      </div>
+      <div style="margin-top:28px;max-width:1160px">
+        <div class="kicker">A realistic week can look like this</div>
+        <div class="progress-bars"><span style="height:80%"></span><span style="height:96%"></span><span style="height:15%"></span><span style="height:75%"></span><span style="height:90%"></span><span style="height:20%"></span><span style="height:82%"></span></div>
+        <div class="progress-labels"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+      </div>
+      <div class="coach-note"><b>Say</b><span>"Aapko har din perfect nahi karna. Bas apne routine mein wapas aana seekhna hai."</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="brand"><div class="mark">SH</div><div><div class="brand-name">Smart Health Club</div><div class="brand-tag">Five friendly rules</div></div></div><div class="slide-no">10 / 18</div>
+      <div class="eyebrow">Make it easier to continue</div><h2>Five small rules for consistency.</h2>
+      <div class="grid3" style="margin-top:28px">
+        <div class="card rule-card"><div class="rule-icon">🌱</div><div class="rule-title">1. Start small</div><div class="rule-desc">15 minutes of movement is a better start than a plan you never begin.</div></div>
+        <div class="card rule-card"><div class="rule-icon">👟</div><div class="rule-title">2. Make it easy</div><div class="rule-desc">Keep shoes ready. Keep simple meal options available. Reduce friction.</div></div>
+        <div class="card rule-card"><div class="rule-icon">⏰</div><div class="rule-title">3. Fix a time or cue</div><div class="rule-desc">After lunch. Before your shower. After reaching home. Choose a clear cue.</div></div>
+        <div class="card rule-card"><div class="rule-icon">✅</div><div class="rule-title">4. Track your actions</div><div class="rule-desc">A simple tick on a calendar helps you see what you're actually doing.</div></div>
+        <div class="card rule-card"><div class="rule-icon">🔁</div><div class="rule-title">5. Come back quickly</div><div class="rule-desc">Missed today? Don't wait for Monday. Restart at the next opportunity.</div></div>
+        <div class="card navy-bg rule-card"><div class="rule-icon">💬</div><div class="rule-title">Remember</div><div class="rule-desc" style="color:#e2ebef">Make the healthy choice easier to repeat — not harder to begin.</div></div>
+      </div>
+      <div class="coach-note"><b>Ask</b><span>Which one of these would make the biggest difference to your routine this week?</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="brand"><div class="mark">SH</div><div><div class="brand-name">Smart Health Club</div><div class="brand-tag">A tiny start is still a start</div></div></div><div class="slide-no">11 / 18</div>
+      <div class="eyebrow">A simple idea from Atomic Habits</div><h2>Make the first step so easy<br>that you don't argue with yourself.</h2>
+      <p class="subtitle">Try a 2-minute version when starting feels difficult.</p>
+      <div class="grid2" style="margin-top:25px;max-width:1360px">
+        <div class="card green-bg"><div class="rule-icon">👟</div><h3>Don't feel like walking?</h3><div class="quote" style="font-size:25px">Just put on your shoes and step outside.</div></div>
+        <div class="card blue-bg"><div class="rule-icon">📖</div><h3>Don't feel like reading?</h3><div class="quote" style="font-size:25px">Read one page.</div></div>
+        <div class="card gold-bg"><div class="rule-icon">🥣</div><h3>Food prep feels too much?</h3><div class="quote" style="font-size:25px">Start by keeping one useful food option ready.</div></div>
+        <div class="card"><div class="rule-icon">🧘</div><h3>Mind feels overloaded?</h3><div class="quote" style="font-size:25px">Take two quiet minutes and breathe.</div></div>
+      </div>
+      <div class="card navy-bg" style="margin-top:20px;max-width:1360px"><div class="quote" style="font-size:29px">"Pehle shuru toh karo. Momentum baad mein aayega."</div></div>
+      <div class="coach-note"><b>Explain</b><span>The tiny version is a way to begin. You can do more when it feels right; the aim is to reduce the starting barrier.</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="brand"><div class="mark">SH</div><div><div class="brand-name">Smart Health Club</div><div class="brand-tag">Change at three levels</div></div></div><div class="slide-no">12 / 18</div>
+      <div class="eyebrow">Inspired by Atomic Habits · James Clear</div><h2>Don't just change the result.<br>Change the way you see yourself.</h2>
+      <div class="grid3" style="margin-top:30px">
+        <div class="level" style="background:#e4edf5"><div class="level-no">LEVEL 1</div><div class="level-name">Outcome</div><div class="level-example">What do I want?<br><b>"I want to lose 5 kg."</b></div><div class="level-icon">🎯</div></div>
+        <div class="level" style="background:#e5efdf"><div class="level-no">LEVEL 2</div><div class="level-name">Process</div><div class="level-example">What will I do?<br><b>"I'll build regular movement and food routines."</b></div><div class="level-icon">🔁</div></div>
+        <div class="level" style="background:#f6ecd5"><div class="level-no">LEVEL 3</div><div class="level-name">Identity</div><div class="level-example">Who am I becoming?<br><b>"I'm someone who takes care of my health."</b></div><div class="level-icon">🌟</div></div>
+      </div>
+      <div class="card" style="margin-top:23px;max-width:1360px"><div class="body"><b>Every small action is a vote</b> for the kind of person you want to become.</div></div>
+      <div class="coach-note"><b>Say</b><span>Pause after the identity example. Ask: "Aap kis type ke person banna chahte ho?"</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="brand"><div class="mark">SH</div><div><div class="brand-name">Smart Health Club</div><div class="brand-tag">A small shift in self-talk</div></div></div><div class="slide-no">13 / 18</div>
+      <div class="eyebrow">Identity shift</div><h2>Let's change the way we talk to ourselves.</h2>
+      <div class="identity-pair" style="margin-top:26px;max-width:1340px">
+        <div class="old">"I have to exercise."</div><div class="new">"I am someone who makes time to move."</div>
+        <div class="old">"I always eat badly when I'm busy."</div><div class="new">"I can make one thoughtful choice, even on busy days."</div>
+        <div class="old">"I never have time for myself."</div><div class="new">"I can protect a small part of my day for my health."</div>
+        <div class="old">"I failed because I missed yesterday."</div><div class="new">"I can begin again today. One day doesn't define me."</div>
+      </div>
+      <div class="card navy-bg" style="margin-top:22px;max-width:1340px"><div class="quote" style="font-size:29px">"I'm not trying to become perfect. I'm becoming someone who takes care of themselves."</div></div>
+      <div class="coach-note"><b>Invite</b><span>Ask everyone to choose one old sentence they say to themselves and rewrite it in a helpful way.</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="brand"><div class="mark">SH</div><div><div class="brand-name">Smart Health Club</div><div class="brand-tag">Real life needs a Plan B</div></div></div><div class="slide-no">14 / 18</div>
+      <div class="eyebrow">When the day doesn't go to plan</div><h2>Don't make a plan for perfect days only.</h2>
+      <p class="subtitle">Office deadlines, travel, guests, family responsibilities… life happens. Decide your backup in advance.</p>
+      <div class="grid2" style="margin-top:22px;max-width:1370px">
+        <div class="card"><div class="kicker">Busy office day</div><div style="font-size:22px;font-weight:850">Long meetings, no time for a full workout.</div><div class="ifthen"><span class="if">IF</span><span class="then">Then I'll take a 10-minute walk or a short movement break.</span></div></div>
+        <div class="card"><div class="kicker">Travel day</div><div style="font-size:22px;font-weight:850">Routine and meals are different.</div><div class="ifthen"><span class="if">IF</span><span class="then">Then I'll plan one walk and make the best practical food choice available.</span></div></div>
+        <div class="card"><div class="kicker">Family or guests</div><div style="font-size:22px;font-weight:850">The evening is full.</div><div class="ifthen"><span class="if">IF</span><span class="then">Then I'll take a short walk with family or move it to another time.</span></div></div>
+        <div class="card"><div class="kicker">Low-energy day</div><div style="font-size:22px;font-weight:850">I don't feel like doing the full plan.</div><div class="ifthen"><span class="if">IF</span><span class="then">Then I'll choose a gentle, manageable version that suits me.</span></div></div>
+      </div>
+      <div class="coach-note"><b>Ask</b><span>"Aapka most common difficult situation kya hai? Uske liye ek Plan B likho."</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="brand"><div class="mark">SH</div><div><div class="brand-name">Smart Health Club</div><div class="brand-tag">Make progress visible</div></div></div><div class="slide-no">15 / 18</div>
+      <div class="eyebrow">A simple weekly tracker</div><h2>Don't just track the result.<br>Track the actions.</h2>
+      <p class="subtitle">You can use a notebook, calendar or phone reminder. Keep it simple.</p>
+      <div class="tracker" style="margin-top:26px;max-width:1350px">
+        <div class="head">My action</div><div class="head">M</div><div class="head">T</div><div class="head">W</div><div class="head">T</div><div class="head">F</div><div class="head">S</div><div class="head">S</div>
+        <div class="task">Walk / move</div><div class="dot">✓</div><div class="dot">✓</div><div>–</div><div class="dot">✓</div><div class="dot">✓</div><div>–</div><div class="dot">✓</div>
+        <div class="task">Planned breakfast</div><div class="dot">✓</div><div class="dot">✓</div><div class="dot">✓</div><div>–</div><div class="dot">✓</div><div class="dot">✓</div><div>–</div>
+        <div class="task">Bedtime routine</div><div>–</div><div class="dot">✓</div><div class="dot">✓</div><div class="dot">✓</div><div>–</div><div class="dot">✓</div><div class="dot">✓</div>
+      </div>
+      <div class="grid2" style="margin-top:22px;max-width:1350px">
+        <div class="card green-bg"><h3>What went well?</h3><p class="example">Notice the actions you managed to repeat.</p></div>
+        <div class="card gold-bg"><h3>What needs adjusting?</h3><p class="example">Make the plan easier or move it to a better time.</p></div>
+      </div>
+      <div class="coach-note"><b>Remind</b><span>The tracker is feedback, not a report card. Use it to learn, not to feel guilty.</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="brand"><div class="mark">SH</div><div><div class="brand-name">Smart Health Club</div><div class="brand-tag">Your personal commitment</div></div></div><div class="slide-no">16 / 18</div>
+      <div class="eyebrow">Activity · take 3 minutes</div><h2>Write your consistency plan.</h2>
+      <p class="subtitle">Let's make your goal easier to follow in real life.</p>
+      <div class="grid2" style="margin-top:22px;max-width:1360px">
+        <div class="write-card"><label>My SMART health goal</label><div class="write-line"></div></div>
+        <div class="write-card"><label>My fixed time or daily cue</label><div class="write-line"></div></div>
+        <div class="write-card"><label>My smallest version for busy days</label><div class="write-line"></div></div>
+        <div class="write-card"><label>My Plan B / if-then plan</label><div class="write-line"></div></div>
+      </div>
+      <div class="commitment" style="margin-top:24px;max-width:1360px">
+        <div style="font-size:13px;text-transform:uppercase;letter-spacing:.15em;color:#c5dfa9;font-weight:900;margin-bottom:11px">My identity statement</div>
+        <div style="font-size:29px;font-weight:850">"I am becoming someone who ______________________________."</div>
+        <div style="font-size:15px;color:#cbd7dc;margin-top:12px">Name: ____________________________   Date: __________________</div>
+      </div>
+      <div class="coach-note"><b>Do</b><span>Ask everyone to complete the lines. Let them share one commitment with the group.</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="brand"><div class="mark">SH</div><div><div class="brand-name">Smart Health Club</div><div class="brand-tag">A few ideas to remember</div></div></div><div class="slide-no">17 / 18</div>
+      <div class="eyebrow">Before we finish</div><h2>Three things to take away.</h2>
+      <div class="col" style="margin-top:25px;max-width:1290px;gap:19px">
+        <div class="row" style="align-items:center"><div class="pill">1</div><div><h3 style="margin:0 0 4px">Make the goal clear.</h3><div class="body muted">Know what you want to do, how often and when you'll review it.</div></div></div>
+        <div class="row" style="align-items:center"><div class="pill green-pill">2</div><div><h3 style="margin:0 0 4px">Make the action repeatable.</h3><div class="body muted">Start small. Fix a cue. Make it easy. Have a Plan B.</div></div></div>
+        <div class="row" style="align-items:center"><div class="pill gold-pill">3</div><div><h3 style="margin:0 0 4px">Become the person who does it.</h3><div class="body muted">Every small action is a chance to reinforce your new identity.</div></div></div>
+      </div>
+      <div class="card gold-bg" style="margin-top:32px;max-width:1290px"><div class="quote" style="font-size:31px">"Perfect nahi banna. Bas apne aap se kiya hua chhota promise baar-baar nibhana hai."</div></div>
+      <div class="coach-note"><b>Close</b><span>Thank them. Keep the tone warm. Remind them to put their written plan somewhere visible.</span></div>
+    </section>
+
+    <section class="slide dark">
+      <div class="brand"><div class="mark">SH</div><div><div class="brand-name">Smart Health Club</div><div class="brand-tag">Think Smart. Live Healthy.</div></div></div><div class="slide-no">18 / 18</div>
+      <div class="center" style="position:absolute;left:150px;right:150px;top:170px">
+        <div style="font-size:82px;margin-bottom:24px">🌱 ✨ 👟</div>
+        <div class="eyebrow">Your next step starts today</div>
+        <h2 style="font-size:69px;max-width:1250px;margin-left:auto;margin-right:auto">Small actions.<br><span style="color:#E0B85C">Repeated consistently.</span></h2>
+        <p class="subtitle" style="font-size:27px">You don't have to change everything in one day.<br>Just take the next small step — and keep coming back to it.</p>
+        <div style="margin-top:38px;font-size:24px;font-weight:900">Your health. Your greatest asset.</div>
+        <div style="margin-top:18px;color:#c7d6dc;font-size:16px;letter-spacing:.08em">COACH TUSHAR RAUT · SMART HEALTH CLUB</div>
+      </div>
+      <div class="coach-note"><b>Final words</b><span>"Let's make this year different — not with bigger promises, but with smaller promises we actually keep."</span></div>
+    </section>
+
+    <section class="slide">
+      <div class="brand"><div class="mark">SH</div><div><div class="brand-name">Smart Health Club</div><div class="brand-tag">A little reading behind these ideas</div></div></div><div class="slide-no">BONUS</div>
+      <div class="eyebrow">Research & further reading</div><h2>Simple ideas, with good thinking behind them.</h2>
+      <div class="col" style="margin-top:24px;max-width:1370px;gap:17px">
+        <div class="card"><div class="kicker">Planning ahead</div><h3>Implementation intentions</h3><p class="example">Gollwitzer & Sheeran (2006) reviewed 94 tests and found that specific "if–then" plans can support goal achievement.</p><a href="https://doi.org/10.1016/S0065-2601(06)38002-1" target="_blank" rel="noopener">Read the research ↗</a></div>
+        <div class="card"><div class="kicker">Repeating in a steady context</div><h3>How habits form</h3><p class="example">Lally et al. (2010) found that repeating a behaviour in a consistent context was linked with increasing automaticity. Habit timelines varied widely across people.</p><a href="https://doi.org/10.1002/ejsp.674" target="_blank" rel="noopener">Read the research ↗</a></div>
+        <div class="card"><div class="kicker">Identity-based habits</div><h3>Atomic Habits</h3><p class="example">The outcome, process and identity layers are a practical framework explained in James Clear's book.</p><a href="https://jamesclear.com/identity-based-habits" target="_blank" rel="noopener">Read more ↗</a></div>
+      </div>
+      <div class="coach-note"><b>For coach</b><span>Optional reference slide. You do not need to teach the research details during the session.</span></div>
+    </section>
+
+  </main></div>
+  <div class="nav" aria-label="Presentation controls">
+    <button id="prev" type="button" aria-label="Previous slide">← Back</button>
+    <div id="counter">1 / 19</div>
+    <div id="progress"><div id="bar"></div></div>
+    <button id="next" type="button" aria-label="Next slide">Next →</button>
+    <span class="hint">Use ← → keys · Space to advance · swipe on touch</span>
+  </div>
+</div>
+<script>
+(function(){
+  const stage=document.getElementById('stage');
+  const wrap=document.getElementById('stageWrap');
+  const slides=Array.from(document.querySelectorAll('.slide'));
+  const prev=document.getElementById('prev');
+  const next=document.getElementById('next');
+  const counter=document.getElementById('counter');
+  const bar=document.getElementById('bar');
+  let index=0,startX=0,startY=0;
+  function fit(){
+    const availableW=window.innerWidth-24;
+    const availableH=window.innerHeight-76;
+    const scale=Math.min(availableW/1600,availableH/900);
+    stage.style.transform='scale('+scale+')';
+    wrap.style.width=(1600*scale)+'px';
+    wrap.style.height=(900*scale)+'px';
+  }
+  function show(n){
+    index=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach((s,i)=>s.classList.toggle('active',i===index));
+    prev.disabled=index===0;
+    next.textContent=index===slides.length-1?'Start again ↺':'Next →';
+    counter.textContent=(index+1)+' / '+slides.length;
+    bar.style.width=((index+1)/slides.length*100)+'%';
+    document.title=slides[index].querySelector('h1,h2')?.textContent.replace(/\s+/g,' ').trim()+' | Smart Health Club';
+  }
+  prev.addEventListener('click',()=>show(index-1));
+  next.addEventListener('click',()=>show(index===slides.length-1?0:index+1));
+  window.addEventListener('resize',fit);
+  window.addEventListener('keydown',e=>{
+    if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(index+1)}
+    if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(index-1)}
+    if(e.key==='Home')show(0);
+    if(e.key==='End')show(slides.length-1);
+  });
+  wrap.addEventListener('touchstart',e=>{startX=e.changedTouches[0].screenX;startY=e.changedTouches[0].screenY},{passive:true});
+  wrap.addEventListener('touchend',e=>{
+    const dx=e.changedTouches[0].screenX-startX,dy=e.changedTouches[0].screenY-startY;
+    if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy))show(index+(dx<0?1:-1));
+  },{passive:true});
+  fit();show(0);
+})();
+</script>
+</body>
+</html>
