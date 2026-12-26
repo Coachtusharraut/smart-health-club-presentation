@@ -3,41 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0B2438">
+<meta name="theme-color" content="#2874B9">
 <meta name="description" content="A friendly, interactive session on SMART health goals, consistency and identity-based habits.">
-<title>SMART Health Goals & Consistency | Smart Health Club</title>
+<title>SMART Health Goals & Consistency | ReshapeNation</title>
 <style>
-:root{--navy:#0B2438;--green:#2F6B3B;--gold:#D49A28;--ivory:#F6F8F5;--pale:#EAF2E6;--ink:#17212B;--slate:#64748B;--white:#fff;--line:rgba(11,36,56,.13);--mint:#DDEBDD;--sky:#DFEAF2;--peach:#F8E9D4}
+:root{--navy:#2469A8;--blue:#2874B9;--green:#299447;--gold:#F47A28;--orange:#F47A28;--ivory:#FFFFFF;--pale:#E6F4E8;--ink:#17344F;--slate:#607486;--white:#fff;--line:rgba(29,91,145,.14);--mint:#E6F4E8;--sky:#E7F1FB;--peach:#FFF0E4}
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#dfe7e2;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#EAF2F5;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
 button{font:inherit}
 #app{height:100vh;width:100vw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:8px 12px 12px}
 #stageWrap{position:relative;flex:none;filter:drop-shadow(0 14px 36px rgba(11,36,56,.17));touch-action:pan-y pinch-zoom}
 #stage{width:1600px;height:900px;position:absolute;left:0;top:0;transform-origin:top left;overflow:hidden;border-radius:22px;background:var(--ivory)}
 .slide{position:absolute;inset:0;display:none;overflow:hidden;background:var(--ivory);isolation:isolate;padding:72px 86px 78px}
 .slide.active{display:block}
-.slide.dark{background:var(--navy);color:#fff}
-.slide:before{content:"";position:absolute;left:-220px;bottom:-420px;width:760px;height:470px;border:25px solid rgba(47,107,59,.075);border-radius:50%;transform:rotate(-18deg);z-index:-1;pointer-events:none}
-.slide:after{content:"";position:absolute;left:-220px;bottom:-430px;width:745px;height:450px;border:8px solid rgba(212,154,40,.14);border-radius:50%;transform:rotate(-18deg);z-index:-1;pointer-events:none}
+.slide.dark{background:linear-gradient(135deg,#FFFFFF 0%,#F2FAF4 72%,#FFF5EC 100%);color:var(--ink)}
+.slide:before{content:"";position:absolute;left:-220px;bottom:-420px;width:760px;height:470px;border:25px solid rgba(41,148,71,.09);border-radius:50%;transform:rotate(-18deg);z-index:-1;pointer-events:none}
+.slide:after{content:"";position:absolute;left:-220px;bottom:-430px;width:745px;height:450px;border:8px solid rgba(244,122,40,.18);border-radius:50%;transform:rotate(-18deg);z-index:-1;pointer-events:none}
 .brand{position:absolute;top:28px;left:80px;display:flex;align-items:center;gap:13px;z-index:3}
-.mark{width:42px;height:42px;border-radius:13px;background:var(--navy);display:grid;place-items:center;color:#fff;font-weight:900;font-size:18px;letter-spacing:-1px}
+.mark{width:64px;height:70px;flex:none;border-radius:0;background:transparent url(data:image/webp;base64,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) center/contain no-repeat;display:block}
 .dark .mark{background:#fff;color:var(--navy)}
-.brand-name{font-size:17px;font-weight:850;letter-spacing:.11em;text-transform:uppercase;color:var(--navy)}
-.dark .brand-name{color:#fff}
+.brand-name{font-size:17px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.dark .brand-name{color:var(--blue)}
 .brand-tag{font-size:12px;color:var(--slate);letter-spacing:.04em;margin-top:2px}
-.dark .brand-tag{color:#c5d4dc}
+.dark .brand-tag{color:#607486}
 .slide-no{position:absolute;top:38px;right:82px;font-size:13px;letter-spacing:.14em;font-weight:800;color:#82918f}
-.dark .slide-no{color:#b8c9d1}
-.eyebrow{font-size:15px;text-transform:uppercase;letter-spacing:.19em;font-weight:850;color:var(--green);margin:0 0 15px}
-.dark .eyebrow{color:#b6d5a8}
+.dark .slide-no{color:#7890A0}
+.eyebrow{font-size:15px;text-transform:uppercase;letter-spacing:.19em;font-weight:850;color:var(--orange);margin:0 0 15px}
+.dark .eyebrow{color:var(--green)}
 h1,h2,h3,p{margin-top:0}
 h1{font-size:74px;line-height:1.02;letter-spacing:-.045em;font-weight:900;margin-bottom:22px}
 h2{font-size:53px;line-height:1.05;letter-spacing:-.04em;font-weight:900;margin:0 0 16px;max-width:1250px}
 h3{font-size:26px;line-height:1.15;margin:0 0 10px;font-weight:850}
 .subtitle{font-size:25px;line-height:1.45;color:#52616a;max-width:1030px}
-.dark .subtitle{color:#d0dce1}
+.dark .subtitle{color:#526675}
 .small{font-size:17px;line-height:1.45;color:var(--slate)}
-.dark .small{color:#cad6dd}
+.dark .small{color:#607486}
 .body{font-size:23px;line-height:1.42}
 .muted{color:var(--slate)}
 .gold{color:var(--gold)}
@@ -52,17 +52,17 @@ h3{font-size:26px;line-height:1.15;margin:0 0 10px;font-weight:850}
 .card.blue-bg{background:var(--sky);border-color:transparent}
 .card.gold-bg{background:#F7EFD9;border-color:transparent}
 .card.peach-bg{background:var(--peach);border-color:transparent}
-.card.navy-bg{background:var(--navy);color:#fff;border-color:transparent}
+.card.navy-bg{background:var(--blue);color:#fff;border-color:transparent}
 .dark .card{color:var(--ink)}
 .kicker{font-size:13px;text-transform:uppercase;letter-spacing:.15em;font-weight:900;color:var(--green);margin-bottom:9px}
 .dark .kicker{color:#c2dda9}
 .big-number{font-size:58px;line-height:1;font-weight:950;color:var(--gold);letter-spacing:-.05em}
 .chip{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:9px 15px;background:#e9efe8;color:var(--green);font-size:14px;font-weight:850;letter-spacing:.04em}
-.dark .chip{background:rgba(255,255,255,.12);color:#e8f2dd}
+.dark .chip{background:#E7F1FB;color:#2469A8}
 .coach-note{position:absolute;left:84px;right:84px;bottom:26px;display:flex;align-items:center;gap:11px;border-top:1px solid var(--line);padding-top:13px;font-size:14px;color:#68777d;line-height:1.3}
 .coach-note b{color:var(--green);text-transform:uppercase;letter-spacing:.13em;font-size:11px;white-space:nowrap}
-.dark .coach-note{border-color:rgba(255,255,255,.18);color:#cad6dd}
-.dark .coach-note b{color:#c4dda9}
+.dark .coach-note{border-color:rgba(36,105,168,.18);color:#607486}
+.dark .coach-note b{color:var(--green)}
 .pill{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:15px;background:var(--navy);color:#fff;font-size:25px;font-weight:900;flex:none}
 .pill.gold-pill{background:var(--gold);color:var(--navy)}
 .pill.green-pill{background:var(--green)}
@@ -93,7 +93,7 @@ ul.clean li{font-size:21px;line-height:1.32;display:flex;gap:12px;align-items:fl
 .time-line{font-size:22px;font-weight:850;line-height:1.2}
 .trap{border-left:7px solid var(--gold)}
 .smart-row{display:flex;align-items:center;gap:18px;background:#fff;border:1px solid var(--line);border-radius:17px;padding:16px 20px}
-.smart-letter{width:58px;height:58px;flex:none;display:grid;place-items:center;border-radius:18px;background:var(--navy);color:#fff;font-size:35px;font-weight:950}
+.smart-letter{width:58px;height:58px;flex:none;display:grid;place-items:center;border-radius:18px;background:var(--blue);color:#fff;font-size:35px;font-weight:950}
 .smart-row h3{font-size:23px;margin:0 0 4px}
 .smart-row p{font-size:17px;color:#5e6d72;margin:0;line-height:1.3}
 .example{font-size:18px;line-height:1.36;color:#34434b;margin-top:7px}
@@ -131,17 +131,17 @@ ul.clean li{font-size:21px;line-height:1.32;display:flex;gap:12px;align-items:fl
 .old{background:#f0e6df;color:#714f43}
 .new{background:#e4efdf;color:#2f6b3b}
 .ifthen{display:flex;align-items:center;gap:12px;margin:10px 0}
-.ifthen .if{background:var(--navy);color:#fff;padding:13px 17px;border-radius:13px;font-weight:900;min-width:100px;text-align:center}
+.ifthen .if{background:var(--blue);color:#fff;padding:13px 17px;border-radius:13px;font-weight:900;min-width:100px;text-align:center}
 .ifthen .then{background:#e5efdf;color:var(--green);padding:13px 17px;border-radius:13px;font-weight:850;flex:1}
 .tracker{display:grid;grid-template-columns:160px repeat(7,1fr);gap:5px;align-items:center}
 .tracker div{background:#fff;border:1px solid var(--line);border-radius:9px;min-height:40px;display:grid;place-items:center;font-size:15px;font-weight:750}
-.tracker .head{background:var(--navy);color:#fff}
+.tracker .head{background:var(--blue);color:#fff}
 .tracker .task{text-align:left;display:block;padding:10px 12px;color:var(--green);font-weight:850}
 .tracker .dot{color:var(--green);font-size:23px}
 .commitment{background:var(--navy);color:#fff;border-radius:24px;padding:28px 34px}
 .commitment .line{border-bottom:1px dashed rgba(255,255,255,.4);height:43px;margin-bottom:16px}
 .nav{width:min(96vw,1100px);display:flex;align-items:center;gap:12px}
-.nav button{border:0;border-radius:999px;padding:10px 17px;background:var(--navy);color:#fff;font-weight:800;cursor:pointer}
+.nav button{border:0;border-radius:999px;padding:10px 17px;background:var(--blue);color:#fff;font-weight:800;cursor:pointer}
 .nav button:disabled{opacity:.3;cursor:not-allowed}
 #counter{font-size:13px;font-weight:850;color:#45545a;min-width:76px;text-align:center}
 #progress{height:5px;background:rgba(11,36,56,.13);border-radius:9px;flex:1;overflow:hidden}
@@ -156,11 +156,11 @@ ul.clean li{font-size:21px;line-height:1.32;display:flex;gap:12px;align-items:fl
   <div id="stageWrap"><main id="stage" aria-label="SMART Health Goals and Consistency presentation">
 
     <section class="slide dark active">
-      <div class="brand"><div class="mark">SH</div><div><div class="brand-name">Smart Health Club</div><div class="brand-tag">Think Smart. Live Healthy.</div></div></div>
+      <div class="brand"><div class="mark" role="img" aria-label="ReshapeNation logo"></div><div><div class="brand-name">ReshapeNation</div><div class="brand-tag">HEALTH • MOVEMENT • MINDSET</div></div></div>
       <div class="slide-no">A FRIENDLY HEALTH SESSION</div>
       <div style="position:absolute;left:88px;top:210px;width:850px">
         <div class="eyebrow">A fresh start • A simple plan • Real life</div>
-        <h1>SMART Health<br><span style="color:#E0B85C">Goals & Consistency</span></h1>
+        <h1>SMART Health<br><span style="color:#F47A28">Goals & Consistency</span></h1>
         <p class="subtitle">Let's make this year different — not by making bigger promises, but by keeping small promises to ourselves.</p>
         <div style="display:flex;gap:12px;margin-top:32px;align-items:center"><span class="chip">40–45 MIN</span><span class="chip">THINK • WRITE • COMMIT</span></div>
         <div style="margin-top:48px;font-size:18px;font-weight:800;letter-spacing:.04em">Coach Tushar Raut</div>
@@ -170,7 +170,7 @@ ul.clean li{font-size:21px;line-height:1.32;display:flex;gap:12px;align-items:fl
     </section>
 
     <section class="slide">
-      <div class="brand"><div class="mark">SH</div><div><div class="brand-name">Smart Health Club</div><div class="brand-tag">Let's start with you</div></div></div><div class="slide-no">01 / 18</div>
+      <div class="brand"><div class="mark" role="img" aria-label="ReshapeNation logo"></div><div><div class="brand-name">ReshapeNation</div><div class="brand-tag">HEALTH • MOVEMENT • MINDSET</div></div></div><div class="slide-no">01 / 18</div>
       <div class="eyebrow">Warm-up question</div><h2>New Year resolutions…<br>how many of us have made them?</h2>
       <p class="subtitle">Weight loss, daily exercise, eating better, waking up early… kuch na kuch toh decide kiya hoga!</p>
       <div class="grid2" style="margin-top:30px;max-width:1190px">
@@ -184,7 +184,7 @@ ul.clean li{font-size:21px;line-height:1.32;display:flex;gap:12px;align-items:fl
     </section>
 
     <section class="slide">
-      <div class="brand"><div class="mark">SH</div><div><div class="brand-name">Smart Health Club</div><div class="brand-tag">We have all been there</div></div></div><div class="slide-no">02 / 18</div>
+      <div class="brand"><div class="mark" role="img" aria-label="ReshapeNation logo"></div><div><div class="brand-name">ReshapeNation</div><div class="brand-tag">HEALTH • MOVEMENT • MINDSET</div></div></div><div class="slide-no">02 / 18</div>
       <div class="eyebrow">The January story</div><h2>Full josh on 1st January…<br>but what happens next?</h2>
       <div class="timeline">
         <div class="timebox"><div class="time-date">1 January</div><div class="time-line">"Kal se daily workout!"</div><div style="font-size:42px;margin-top:18px">🏃‍♀️</div><div class="small">New shoes. New plan. Full motivation.</div></div>
@@ -196,7 +196,7 @@ ul.clean li{font-size:21px;line-height:1.32;display:flex;gap:12px;align-items:fl
     </section>
 
     <section class="slide">
-      <div class="brand"><div class="mark">SH</div><div><div class="brand-name">Smart Health Club</div><div class="brand-tag">Why plans fade</div></div></div><div class="slide-no">03 / 18</div>
+      <div class="brand"><div class="mark" role="img" aria-label="ReshapeNation logo"></div><div><div class="brand-name">ReshapeNation</div><div class="brand-tag">HEALTH • MOVEMENT • MINDSET</div></div></div><div class="slide-no">03 / 18</div>
       <div class="eyebrow">Let's understand the real reason</div><h2>Usually, it's not a lack of intention.</h2>
       <p class="subtitle">We want to feel better. We know health matters. But sometimes the plan is too difficult to repeat.</p>
       <div class="grid2" style="margin-top:30px;max-width:1360px">
@@ -209,7 +209,7 @@ ul.clean li{font-size:21px;line-height:1.32;display:flex;gap:12px;align-items:fl
     </section>
 
     <section class="slide">
-      <div class="brand"><div class="mark">SH</div><div><div class="brand-name">Smart Health Club</div><div class="brand-tag">A useful distinction</div></div></div><div class="slide-no">04 / 18</div>
+      <div class="brand"><div class="mark" role="img" aria-label="ReshapeNation logo"></div><div><div class="brand-name">ReshapeNation</div><div class="brand-tag">HEALTH • MOVEMENT • MINDSET</div></div></div><div class="slide-no">04 / 18</div>
       <div class="eyebrow">Goals vs systems</div><h2>A goal gives direction.<br>A system gives you a way to get there.</h2>
       <div class="grid2" style="margin-top:32px;max-width:1360px">
         <div class="card blue-bg" style="min-height:330px"><div style="font-size:55px">🎯</div><div class="kicker">The goal</div><div style="font-size:35px;font-weight:900;line-height:1.15">"I want to lose 5 kg."</div><p class="example" style="margin-top:18px">This tells me what I want. But it doesn't tell me what to do on Tuesday morning.</p></div>
@@ -220,7 +220,7 @@ ul.clean li{font-size:21px;line-height:1.32;display:flex;gap:12px;align-items:fl
     </section>
 
     <section class="slide">
-      <div class="brand"><div class="mark">SH</div><div><div class="brand-name">Smart Health Club</div><div class="brand-tag">Make the goal clear</div></div></div><div class="slide-no">05 / 18</div>
+      <div class="brand"><div class="mark" role="img" aria-label="ReshapeNation logo"></div><div><div class="brand-name">ReshapeNation</div><div class="brand-tag">HEALTH • MOVEMENT • MINDSET</div></div></div><div class="slide-no">05 / 18</div>
       <div class="eyebrow">The SMART framework</div><h2>Make your health goal SMART.</h2>
       <p class="subtitle">Five small checks before you write it down.</p>
       <div class="grid2" style="margin-top:25px;max-width:1320px">
@@ -234,7 +234,7 @@ ul.clean li{font-size:21px;line-height:1.32;display:flex;gap:12px;align-items:fl
     </section>
 
     <section class="slide">
-      <div class="brand"><div class="mark">SH</div><div><div class="brand-name">Smart Health Club</div><div class="brand-tag">See the difference</div></div></div><div class="slide-no">06 / 18</div>
+      <div class="brand"><div class="mark" role="img" aria-label="ReshapeNation logo"></div><div><div class="brand-name">ReshapeNation</div><div class="brand-tag">HEALTH • MOVEMENT • MINDSET</div></div></div><div class="slide-no">06 / 18</div>
       <div class="eyebrow">From vague to clear</div><h2>Let's make one goal SMART.</h2>
       <div class="compare">
         <div class="compare-box before"><div class="compare-label">Before · Too vague</div><div class="compare-text">"Mujhe fit hona hai. I'll exercise regularly."</div><div style="font-size:48px;margin-top:22px">🤷</div><p class="example">No clear action. No days. No way to check.</p></div>
@@ -249,7 +249,7 @@ ul.clean li{font-size:21px;line-height:1.32;display:flex;gap:12px;align-items:fl
     </section>
 
     <section class="slide">
-      <div class="brand"><div class="mark">SH</div><div><div class="brand-name">Smart Health Club</div><div class="brand-tag">Examples for real life</div></div></div><div class="slide-no">07 / 18</div>
+      <div class="brand"><div class="mark" role="img" aria-label="ReshapeNation logo"></div><div><div class="brand-name">ReshapeNation</div><div class="brand-tag">HEALTH • MOVEMENT • MINDSET</div></div></div><div class="slide-no">07 / 18</div>
       <div class="eyebrow">Your life, your goal</div><h2>Pick one area you'd like to improve.</h2>
       <div class="grid3" style="margin-top:28px">
         <div class="card green-bg"><div style="font-size:36px">🥗</div><h3>Food habits</h3><div class="example">"I'll include a protein-rich food at breakfast on 5 weekdays."</div><div class="small" style="margin-top:9px">For example: dal, curd, eggs, paneer or sprouts, as suitable.</div></div>
@@ -263,7 +263,7 @@ ul.clean li{font-size:21px;line-height:1.32;display:flex;gap:12px;align-items:fl
     </section>
 
     <section class="slide">
-      <div class="brand"><div class="mark">SH</div><div><div class="brand-name">Smart Health Club</div><div class="brand-tag">Your turn to write</div></div></div><div class="slide-no">08 / 18</div>
+      <div class="brand"><div class="mark" role="img" aria-label="ReshapeNation logo"></div><div><div class="brand-name">ReshapeNation</div><div class="brand-tag">HEALTH • MOVEMENT • MINDSET</div></div></div><div class="slide-no">08 / 18</div>
       <div class="eyebrow">Activity · take 4 minutes</div><h2>Write one SMART health goal.</h2>
       <p class="subtitle">Choose one area. Keep it realistic. Make it yours.</p>
       <div class="grid2" style="margin-top:20px;max-width:1360px">
@@ -278,7 +278,7 @@ ul.clean li{font-size:21px;line-height:1.32;display:flex;gap:12px;align-items:fl
     </section>
 
     <section class="slide">
-      <div class="brand"><div class="mark">SH</div><div><div class="brand-name">Smart Health Club</div><div class="brand-tag">The real game begins here</div></div></div><div class="slide-no">09 / 18</div>
+      <div class="brand"><div class="mark" role="img" aria-label="ReshapeNation logo"></div><div><div class="brand-name">ReshapeNation</div><div class="brand-tag">HEALTH • MOVEMENT • MINDSET</div></div></div><div class="slide-no">09 / 18</div>
       <div class="eyebrow">Consistency</div><h2>One perfect day is not the goal.<br>Coming back is the goal.</h2>
       <div class="grid2" style="margin-top:27px;max-width:1360px">
         <div class="card peach-bg"><div style="font-size:44px">😓</div><h3>Perfection mindset</h3><div class="quote" style="font-size:25px">"I missed one workout. Ab poora week kharab ho gaya."</div><p class="example">One missed day turns into giving up.</p></div>
@@ -293,7 +293,7 @@ ul.clean li{font-size:21px;line-height:1.32;display:flex;gap:12px;align-items:fl
     </section>
 
     <section class="slide">
-      <div class="brand"><div class="mark">SH</div><div><div class="brand-name">Smart Health Club</div><div class="brand-tag">Five friendly rules</div></div></div><div class="slide-no">10 / 18</div>
+      <div class="brand"><div class="mark" role="img" aria-label="ReshapeNation logo"></div><div><div class="brand-name">ReshapeNation</div><div class="brand-tag">HEALTH • MOVEMENT • MINDSET</div></div></div><div class="slide-no">10 / 18</div>
       <div class="eyebrow">Make it easier to continue</div><h2>Five small rules for consistency.</h2>
       <div class="grid3" style="margin-top:28px">
         <div class="card rule-card"><div class="rule-icon">🌱</div><div class="rule-title">1. Start small</div><div class="rule-desc">15 minutes of movement is a better start than a plan you never begin.</div></div>
@@ -307,7 +307,7 @@ ul.clean li{font-size:21px;line-height:1.32;display:flex;gap:12px;align-items:fl
     </section>
 
     <section class="slide">
-      <div class="brand"><div class="mark">SH</div><div><div class="brand-name">Smart Health Club</div><div class="brand-tag">A tiny start is still a start</div></div></div><div class="slide-no">11 / 18</div>
+      <div class="brand"><div class="mark" role="img" aria-label="ReshapeNation logo"></div><div><div class="brand-name">ReshapeNation</div><div class="brand-tag">HEALTH • MOVEMENT • MINDSET</div></div></div><div class="slide-no">11 / 18</div>
       <div class="eyebrow">A simple idea from Atomic Habits</div><h2>Make the first step so easy<br>that you don't argue with yourself.</h2>
       <p class="subtitle">Try a 2-minute version when starting feels difficult.</p>
       <div class="grid2" style="margin-top:25px;max-width:1360px">
@@ -321,7 +321,7 @@ ul.clean li{font-size:21px;line-height:1.32;display:flex;gap:12px;align-items:fl
     </section>
 
     <section class="slide">
-      <div class="brand"><div class="mark">SH</div><div><div class="brand-name">Smart Health Club</div><div class="brand-tag">Change at three levels</div></div></div><div class="slide-no">12 / 18</div>
+      <div class="brand"><div class="mark" role="img" aria-label="ReshapeNation logo"></div><div><div class="brand-name">ReshapeNation</div><div class="brand-tag">HEALTH • MOVEMENT • MINDSET</div></div></div><div class="slide-no">12 / 18</div>
       <div class="eyebrow">Inspired by Atomic Habits · James Clear</div><h2>Don't just change the result.<br>Change the way you see yourself.</h2>
       <div class="grid3" style="margin-top:30px">
         <div class="level" style="background:#e4edf5"><div class="level-no">LEVEL 1</div><div class="level-name">Outcome</div><div class="level-example">What do I want?<br><b>"I want to lose 5 kg."</b></div><div class="level-icon">🎯</div></div>
@@ -333,7 +333,7 @@ ul.clean li{font-size:21px;line-height:1.32;display:flex;gap:12px;align-items:fl
     </section>
 
     <section class="slide">
-      <div class="brand"><div class="mark">SH</div><div><div class="brand-name">Smart Health Club</div><div class="brand-tag">A small shift in self-talk</div></div></div><div class="slide-no">13 / 18</div>
+      <div class="brand"><div class="mark" role="img" aria-label="ReshapeNation logo"></div><div><div class="brand-name">ReshapeNation</div><div class="brand-tag">HEALTH • MOVEMENT • MINDSET</div></div></div><div class="slide-no">13 / 18</div>
       <div class="eyebrow">Identity shift</div><h2>Let's change the way we talk to ourselves.</h2>
       <div class="identity-pair" style="margin-top:26px;max-width:1340px">
         <div class="old">"I have to exercise."</div><div class="new">"I am someone who makes time to move."</div>
@@ -346,7 +346,7 @@ ul.clean li{font-size:21px;line-height:1.32;display:flex;gap:12px;align-items:fl
     </section>
 
     <section class="slide">
-      <div class="brand"><div class="mark">SH</div><div><div class="brand-name">Smart Health Club</div><div class="brand-tag">Real life needs a Plan B</div></div></div><div class="slide-no">14 / 18</div>
+      <div class="brand"><div class="mark" role="img" aria-label="ReshapeNation logo"></div><div><div class="brand-name">ReshapeNation</div><div class="brand-tag">HEALTH • MOVEMENT • MINDSET</div></div></div><div class="slide-no">14 / 18</div>
       <div class="eyebrow">When the day doesn't go to plan</div><h2>Don't make a plan for perfect days only.</h2>
       <p class="subtitle">Office deadlines, travel, guests, family responsibilities… life happens. Decide your backup in advance.</p>
       <div class="grid2" style="margin-top:22px;max-width:1370px">
@@ -359,7 +359,7 @@ ul.clean li{font-size:21px;line-height:1.32;display:flex;gap:12px;align-items:fl
     </section>
 
     <section class="slide">
-      <div class="brand"><div class="mark">SH</div><div><div class="brand-name">Smart Health Club</div><div class="brand-tag">Make progress visible</div></div></div><div class="slide-no">15 / 18</div>
+      <div class="brand"><div class="mark" role="img" aria-label="ReshapeNation logo"></div><div><div class="brand-name">ReshapeNation</div><div class="brand-tag">HEALTH • MOVEMENT • MINDSET</div></div></div><div class="slide-no">15 / 18</div>
       <div class="eyebrow">A simple weekly tracker</div><h2>Don't just track the result.<br>Track the actions.</h2>
       <p class="subtitle">You can use a notebook, calendar or phone reminder. Keep it simple.</p>
       <div class="tracker" style="margin-top:26px;max-width:1350px">
@@ -376,7 +376,7 @@ ul.clean li{font-size:21px;line-height:1.32;display:flex;gap:12px;align-items:fl
     </section>
 
     <section class="slide">
-      <div class="brand"><div class="mark">SH</div><div><div class="brand-name">Smart Health Club</div><div class="brand-tag">Your personal commitment</div></div></div><div class="slide-no">16 / 18</div>
+      <div class="brand"><div class="mark" role="img" aria-label="ReshapeNation logo"></div><div><div class="brand-name">ReshapeNation</div><div class="brand-tag">HEALTH • MOVEMENT • MINDSET</div></div></div><div class="slide-no">16 / 18</div>
       <div class="eyebrow">Activity · take 3 minutes</div><h2>Write your consistency plan.</h2>
       <p class="subtitle">Let's make your goal easier to follow in real life.</p>
       <div class="grid2" style="margin-top:22px;max-width:1360px">
@@ -386,15 +386,15 @@ ul.clean li{font-size:21px;line-height:1.32;display:flex;gap:12px;align-items:fl
         <div class="write-card"><label>My Plan B / if-then plan</label><div class="write-line"></div></div>
       </div>
       <div class="commitment" style="margin-top:24px;max-width:1360px">
-        <div style="font-size:13px;text-transform:uppercase;letter-spacing:.15em;color:#c5dfa9;font-weight:900;margin-bottom:11px">My identity statement</div>
+        <div style="font-size:13px;text-transform:uppercase;letter-spacing:.15em;color:#299447;font-weight:900;margin-bottom:11px">My identity statement</div>
         <div style="font-size:29px;font-weight:850">"I am becoming someone who ______________________________."</div>
-        <div style="font-size:15px;color:#cbd7dc;margin-top:12px">Name: ____________________________   Date: __________________</div>
+        <div style="font-size:15px;color:#607486;margin-top:12px">Name: ____________________________   Date: __________________</div>
       </div>
       <div class="coach-note"><b>Do</b><span>Ask everyone to complete the lines. Let them share one commitment with the group.</span></div>
     </section>
 
     <section class="slide">
-      <div class="brand"><div class="mark">SH</div><div><div class="brand-name">Smart Health Club</div><div class="brand-tag">A few ideas to remember</div></div></div><div class="slide-no">17 / 18</div>
+      <div class="brand"><div class="mark" role="img" aria-label="ReshapeNation logo"></div><div><div class="brand-name">ReshapeNation</div><div class="brand-tag">HEALTH • MOVEMENT • MINDSET</div></div></div><div class="slide-no">17 / 18</div>
       <div class="eyebrow">Before we finish</div><h2>Three things to take away.</h2>
       <div class="col" style="margin-top:25px;max-width:1290px;gap:19px">
         <div class="row" style="align-items:center"><div class="pill">1</div><div><h3 style="margin:0 0 4px">Make the goal clear.</h3><div class="body muted">Know what you want to do, how often and when you'll review it.</div></div></div>
@@ -406,20 +406,20 @@ ul.clean li{font-size:21px;line-height:1.32;display:flex;gap:12px;align-items:fl
     </section>
 
     <section class="slide dark">
-      <div class="brand"><div class="mark">SH</div><div><div class="brand-name">Smart Health Club</div><div class="brand-tag">Think Smart. Live Healthy.</div></div></div><div class="slide-no">18 / 18</div>
+      <div class="brand"><div class="mark" role="img" aria-label="ReshapeNation logo"></div><div><div class="brand-name">ReshapeNation</div><div class="brand-tag">HEALTH • MOVEMENT • MINDSET</div></div></div><div class="slide-no">18 / 18</div>
       <div class="center" style="position:absolute;left:150px;right:150px;top:170px">
         <div style="font-size:82px;margin-bottom:24px">🌱 ✨ 👟</div>
         <div class="eyebrow">Your next step starts today</div>
-        <h2 style="font-size:69px;max-width:1250px;margin-left:auto;margin-right:auto">Small actions.<br><span style="color:#E0B85C">Repeated consistently.</span></h2>
+        <h2 style="font-size:69px;max-width:1250px;margin-left:auto;margin-right:auto">Small actions.<br><span style="color:#F47A28">Repeated consistently.</span></h2>
         <p class="subtitle" style="font-size:27px">You don't have to change everything in one day.<br>Just take the next small step — and keep coming back to it.</p>
         <div style="margin-top:38px;font-size:24px;font-weight:900">Your health. Your greatest asset.</div>
-        <div style="margin-top:18px;color:#c7d6dc;font-size:16px;letter-spacing:.08em">COACH TUSHAR RAUT · SMART HEALTH CLUB</div>
+        <div style="margin-top:18px;color:#607486;font-size:16px;letter-spacing:.08em">COACH TUSHAR RAUT · RESHAPENATION</div>
       </div>
       <div class="coach-note"><b>Final words</b><span>"Let's make this year different — not with bigger promises, but with smaller promises we actually keep."</span></div>
     </section>
 
     <section class="slide">
-      <div class="brand"><div class="mark">SH</div><div><div class="brand-name">Smart Health Club</div><div class="brand-tag">A little reading behind these ideas</div></div></div><div class="slide-no">BONUS</div>
+      <div class="brand"><div class="mark" role="img" aria-label="ReshapeNation logo"></div><div><div class="brand-name">ReshapeNation</div><div class="brand-tag">HEALTH • MOVEMENT • MINDSET</div></div></div><div class="slide-no">BONUS</div>
       <div class="eyebrow">Research & further reading</div><h2>Simple ideas, with good thinking behind them.</h2>
       <div class="col" style="margin-top:24px;max-width:1370px;gap:17px">
         <div class="card"><div class="kicker">Planning ahead</div><h3>Implementation intentions</h3><p class="example">Gollwitzer & Sheeran (2006) reviewed 94 tests and found that specific "if–then" plans can support goal achievement.</p><a href="https://doi.org/10.1016/S0065-2601(06)38002-1" target="_blank" rel="noopener">Read the research ↗</a></div>
@@ -463,7 +463,7 @@ ul.clean li{font-size:21px;line-height:1.32;display:flex;gap:12px;align-items:fl
     next.textContent=index===slides.length-1?'Start again ↺':'Next →';
     counter.textContent=(index+1)+' / '+slides.length;
     bar.style.width=((index+1)/slides.length*100)+'%';
-    document.title=slides[index].querySelector('h1,h2')?.textContent.replace(/\s+/g,' ').trim()+' | Smart Health Club';
+    document.title=slides[index].querySelector('h1,h2')?.textContent.replace(/\s+/g,' ').trim()+' | ReshapeNation';
   }
   prev.addEventListener('click',()=>show(index-1));
   next.addEventListener('click',()=>show(index===slides.length-1?0:index+1));
