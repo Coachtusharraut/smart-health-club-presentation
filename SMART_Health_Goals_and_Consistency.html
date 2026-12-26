@@ -14,7 +14,7 @@ button{font:inherit}
 #app{height:100vh;width:100vw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:8px 12px 12px}
 #stageWrap{position:relative;flex:none;filter:drop-shadow(0 14px 36px rgba(11,36,56,.17));touch-action:pan-y pinch-zoom}
 #stage{width:1600px;height:900px;position:absolute;left:0;top:0;transform-origin:top left;overflow:hidden;border-radius:22px;background:var(--ivory)}
-.slide{position:absolute;inset:0;display:none;overflow:hidden;background:var(--ivory);isolation:isolate;padding:72px 86px 78px}
+.slide{position:absolute;inset:0;display:none;overflow:hidden;background:var(--ivory);isolation:isolate;padding:136px 86px 78px}
 .slide.active{display:block}
 .slide.dark{background:linear-gradient(135deg,#FFFFFF 0%,#F2FAF4 72%,#FFF5EC 100%);color:var(--ink)}
 .slide:before{content:"";position:absolute;left:-220px;bottom:-420px;width:760px;height:470px;border:25px solid rgba(41,148,71,.09);border-radius:50%;transform:rotate(-18deg);z-index:-1;pointer-events:none}
@@ -147,6 +147,10 @@ ul.clean li{font-size:21px;line-height:1.32;display:flex;gap:12px;align-items:fl
 #progress{height:5px;background:rgba(11,36,56,.13);border-radius:9px;flex:1;overflow:hidden}
 #bar{height:100%;width:0;background:var(--gold);border-radius:9px;transition:width .25s ease}
 .nav .hint{font-size:12px;color:#6a777c;margin-left:auto}
+.nav #fullscreen{background:#299447}
+.coach-note{display:none!important}
+.reveal-in{animation:revealIn .28s ease both}
+@keyframes revealIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:650px){#app{padding:4px 0 8px;gap:6px}.nav{width:96vw}.nav .hint{display:none}.nav button{padding:9px 13px}}
 @media print{html,body{height:auto;overflow:visible;background:#fff}#app{height:auto;display:block;padding:0}#stageWrap{width:100%!important;height:auto!important;filter:none}#stage{position:relative;transform:none!important;width:100%;height:auto;overflow:visible;border-radius:0}.slide{position:relative;display:block!important;width:100%;aspect-ratio:16/9;page-break-after:always;break-after:page}.nav{display:none}}
 </style>
@@ -161,7 +165,7 @@ ul.clean li{font-size:21px;line-height:1.32;display:flex;gap:12px;align-items:fl
       <div style="position:absolute;left:88px;top:210px;width:850px">
         <div class="eyebrow">A fresh start • A simple plan • Real life</div>
         <h1>SMART Health<br><span style="color:#F47A28">Goals & Consistency</span></h1>
-        <p class="subtitle">Let's make this year different — not by making bigger promises, but by keeping small promises to ourselves.</p>
+        <p class="subtitle">Whether your day is filled with home, family, work, study or caring for others — let's make health fit real life.</p>
         <div style="display:flex;gap:12px;margin-top:32px;align-items:center"><span class="chip">40–45 MIN</span><span class="chip">THINK • WRITE • COMMIT</span></div>
         <div style="margin-top:48px;font-size:18px;font-weight:800;letter-spacing:.04em">Coach Tushar Raut</div>
       </div>
@@ -188,7 +192,7 @@ ul.clean li{font-size:21px;line-height:1.32;display:flex;gap:12px;align-items:fl
       <div class="eyebrow">The January story</div><h2>Full josh on 1st January…<br>but what happens next?</h2>
       <div class="timeline">
         <div class="timebox"><div class="time-date">1 January</div><div class="time-line">"Kal se daily workout!"</div><div style="font-size:42px;margin-top:18px">🏃‍♀️</div><div class="small">New shoes. New plan. Full motivation.</div></div>
-        <div class="timebox"><div class="time-date">15 January</div><div class="time-line">"Aaj thoda busy hoon…"</div><div style="font-size:42px;margin-top:18px">📅</div><div class="small">Office work. Meetings. Family plans.</div></div>
+        <div class="timebox"><div class="time-date">15 January</div><div class="time-line">"Aaj thoda busy hoon…"</div><div style="font-size:42px;margin-top:18px">📅</div><div class="small">Work, home, family, study, or unexpected plans.</div></div>
         <div class="timebox"><div class="time-date">31 January</div><div class="time-line">"Monday se pakka!"</div><div style="font-size:42px;margin-top:18px">🙈</div><div class="small">The plan is still waiting for Monday.</div></div>
       </div>
       <div class="card navy-bg" style="margin-top:28px;max-width:1370px"><div class="quote">"Problem yeh nahi ki humein healthy nahi banna. Problem yeh hai ki plan real life ke saath fit nahi hota."</div></div>
@@ -203,7 +207,7 @@ ul.clean li{font-size:21px;line-height:1.32;display:flex;gap:12px;align-items:fl
         <div class="card trap"><div class="kicker">01 · Too much, too soon</div><h3>Zero to 100 in one day</h3><p class="example">From no exercise to 90 minutes daily. From irregular meals to a very strict diet.</p></div>
         <div class="card trap"><div class="kicker">02 · Too vague</div><h3>"I'll eat healthy."</h3><p class="example">What does that mean tomorrow morning? What exactly will you do?</p></div>
         <div class="card trap"><div class="kicker">03 · No fixed place or time</div><h3>"Whenever I get time."</h3><p class="example">And then the day fills up. The health activity keeps getting pushed.</p></div>
-        <div class="card trap"><div class="kicker">04 · No Plan B</div><h3>One busy day breaks the plan</h3><p class="example">Travel, guests, deadlines or a late meeting… and there is no backup.</p></div>
+        <div class="card trap"><div class="kicker">04 · No Plan B</div><h3>One busy day breaks the plan</h3><p class="example">Guests, errands, travel or an unexpected responsibility… and there is no backup.</p></div>
       </div>
       <div class="coach-note"><b>Ask</b><span>Which of these feels most familiar? Let people choose one. Make them feel understood.</span></div>
     </section>
@@ -253,11 +257,11 @@ ul.clean li{font-size:21px;line-height:1.32;display:flex;gap:12px;align-items:fl
       <div class="eyebrow">Your life, your goal</div><h2>Pick one area you'd like to improve.</h2>
       <div class="grid3" style="margin-top:28px">
         <div class="card green-bg"><div style="font-size:36px">🥗</div><h3>Food habits</h3><div class="example">"I'll include a protein-rich food at breakfast on 5 weekdays."</div><div class="small" style="margin-top:9px">For example: dal, curd, eggs, paneer or sprouts, as suitable.</div></div>
-        <div class="card blue-bg"><div style="font-size:36px">🚶</div><h3>Daily movement</h3><div class="example">"I'll take a 10-minute walk after lunch, Monday to Friday."</div><div class="small" style="margin-top:9px">Even a meeting-heavy day can have a short movement break.</div></div>
+        <div class="card blue-bg"><div style="font-size:36px">🚶</div><h3>Daily movement</h3><div class="example">"I'll take a 10-minute walk after lunch, Monday to Friday."</div><div class="small" style="margin-top:9px">Even a full day at home or outside can include a little movement.</div></div>
         <div class="card gold-bg"><div style="font-size:36px">🌙</div><h3>Sleep routine</h3><div class="example">"I'll keep my phone away 30 minutes before bedtime, 5 nights a week."</div></div>
-        <div class="card"><div style="font-size:36px">💧</div><h3>Water routine</h3><div class="example">"I'll keep a water bottle at my desk and refill it at planned breaks."</div></div>
+        <div class="card"><div style="font-size:36px">💧</div><h3>Water routine</h3><div class="example">"I'll keep a water bottle nearby and refill it at planned breaks."</div></div>
         <div class="card"><div style="font-size:36px">🧘</div><h3>Stress & reset</h3><div class="example">"I'll take 5 quiet minutes after work before switching to home time."</div></div>
-        <div class="card"><div style="font-size:36px">🧍</div><h3>Desk routine</h3><div class="example">"I'll stand, stretch or move for 2–3 minutes between long work blocks."</div></div>
+        <div class="card"><div style="font-size:36px">🧍</div><h3>Daily movement</h3><div class="example">"I'll stand, stretch or move for 2–3 minutes after sitting or doing one task for a while."</div></div>
       </div>
       <div class="coach-note"><b>Remind</b><span>These are examples, not a checklist. Choose one area that matters to you and fits your current circumstances.</span></div>
     </section>
@@ -348,9 +352,9 @@ ul.clean li{font-size:21px;line-height:1.32;display:flex;gap:12px;align-items:fl
     <section class="slide">
       <div class="brand"><div class="mark" role="img" aria-label="ReshapeNation logo"></div><div><div class="brand-name">ReshapeNation</div><div class="brand-tag">HEALTH • MOVEMENT • MINDSET</div></div></div><div class="slide-no">14 / 18</div>
       <div class="eyebrow">When the day doesn't go to plan</div><h2>Don't make a plan for perfect days only.</h2>
-      <p class="subtitle">Office deadlines, travel, guests, family responsibilities… life happens. Decide your backup in advance.</p>
+      <p class="subtitle">Household responsibilities, work, travel, guests, family commitments… life happens. Decide your backup in advance.</p>
       <div class="grid2" style="margin-top:22px;max-width:1370px">
-        <div class="card"><div class="kicker">Busy office day</div><div style="font-size:22px;font-weight:850">Long meetings, no time for a full workout.</div><div class="ifthen"><span class="if">IF</span><span class="then">Then I'll take a 10-minute walk or a short movement break.</span></div></div>
+        <div class="card"><div class="kicker">A packed day</div><div style="font-size:22px;font-weight:850">Housework, errands, work or caregiving leaves little time.</div><div class="ifthen"><span class="if">IF</span><span class="then">Then I'll take a 10-minute walk, stretch while something cooks, or move gently at home.</span></div></div>
         <div class="card"><div class="kicker">Travel day</div><div style="font-size:22px;font-weight:850">Routine and meals are different.</div><div class="ifthen"><span class="if">IF</span><span class="then">Then I'll plan one walk and make the best practical food choice available.</span></div></div>
         <div class="card"><div class="kicker">Family or guests</div><div style="font-size:22px;font-weight:850">The evening is full.</div><div class="ifthen"><span class="if">IF</span><span class="then">Then I'll take a short walk with family or move it to another time.</span></div></div>
         <div class="card"><div class="kicker">Low-energy day</div><div style="font-size:22px;font-weight:850">I don't feel like doing the full plan.</div><div class="ifthen"><span class="if">IF</span><span class="then">Then I'll choose a gentle, manageable version that suits me.</span></div></div>
@@ -434,7 +438,8 @@ ul.clean li{font-size:21px;line-height:1.32;display:flex;gap:12px;align-items:fl
     <button id="prev" type="button" aria-label="Previous slide">← Back</button>
     <div id="counter">1 / 19</div>
     <div id="progress"><div id="bar"></div></div>
-    <button id="next" type="button" aria-label="Next slide">Next →</button>
+    <button id="next" type="button" aria-label="Reveal next element">Next →</button>
+    <button id="fullscreen" type="button" aria-label="Enter full screen">⛶ Full screen</button>
     <span class="hint">Use ← → keys · Space to advance · swipe on touch</span>
   </div>
 </div>
@@ -445,9 +450,28 @@ ul.clean li{font-size:21px;line-height:1.32;display:flex;gap:12px;align-items:fl
   const slides=Array.from(document.querySelectorAll('.slide'));
   const prev=document.getElementById('prev');
   const next=document.getElementById('next');
+  const fs=document.getElementById('fullscreen');
   const counter=document.getElementById('counter');
   const bar=document.getElementById('bar');
   let index=0,startX=0,startY=0;
+
+  // Reveal each content block separately as the presenter advances.
+  const revealSelector=[
+    '.subtitle','.hero-art','.chip','.poll','.timebox','.card','.smart-row',
+    '.compare-box','.write-card','.level','.identity-pair > div',
+    '.tracker > div','.progress-bars','.progress-labels','.commitment',
+    '.col > .row'
+  ].join(',');
+
+  const states=slides.map(slide=>{
+    const items=Array.from(slide.querySelectorAll(revealSelector));
+    items.forEach(el=>{
+      el.dataset.revealDisplay=getComputedStyle(el).display;
+      el.style.display='none';
+    });
+    return {items,count:0};
+  });
+
   function fit(){
     const availableW=window.innerWidth-24;
     const availableH=window.innerHeight-76;
@@ -456,30 +480,132 @@ ul.clean li{font-size:21px;line-height:1.32;display:flex;gap:12px;align-items:fl
     wrap.style.width=(1600*scale)+'px';
     wrap.style.height=(900*scale)+'px';
   }
-  function show(n){
+
+  function setVisible(el,visible){
+    el.style.display=visible?el.dataset.revealDisplay:'none';
+    if(visible){
+      el.classList.remove('reveal-in');
+      void el.offsetWidth;
+      el.classList.add('reveal-in');
+    }else{
+      el.classList.remove('reveal-in');
+    }
+  }
+
+  function totalReveals(){
+    return states.reduce((n,s)=>n+s.items.length,0);
+  }
+
+  function progressValue(){
+    const before=states.slice(0,index).reduce((n,s)=>n+s.items.length,0);
+    return (before+states[index].count)/Math.max(1,totalReveals()+slides.length)*100;
+  }
+
+  function update(){
+    const state=states[index];
+    const complete=state.count===state.items.length;
+    prev.disabled=index===0&&state.count===0;
+    next.textContent=complete?(index===slides.length-1?'Start again ↺':'Next slide →'):'Next →';
+    next.setAttribute('aria-label',complete?'Go to next slide':'Reveal next element');
+    counter.textContent='Slide '+(index+1)+' / '+slides.length+
+      (state.items.length?'  ·  '+state.count+' / '+state.items.length+' shown':'');
+    bar.style.width=progressValue()+'%';
+    const heading=slides[index].querySelector('h1,h2');
+    document.title=(heading?heading.textContent.trim():'Session')+' | ReshapeNation';
+  }
+
+  function showSlide(n){
     index=Math.max(0,Math.min(slides.length-1,n));
     slides.forEach((s,i)=>s.classList.toggle('active',i===index));
-    prev.disabled=index===0;
-    next.textContent=index===slides.length-1?'Start again ↺':'Next →';
-    counter.textContent=(index+1)+' / '+slides.length;
-    bar.style.width=((index+1)/slides.length*100)+'%';
-    document.title=slides[index].querySelector('h1,h2')?.textContent.replace(/\s+/g,' ').trim()+' | ReshapeNation';
+    const state=states[index];
+    state.items.forEach((el,i)=>setVisible(el,i<state.count));
+    update();
   }
-  prev.addEventListener('click',()=>show(index-1));
-  next.addEventListener('click',()=>show(index===slides.length-1?0:index+1));
+
+  function revealNext(){
+    const state=states[index];
+    if(state.count<state.items.length){
+      setVisible(state.items[state.count],true);
+      state.count++;
+      update();
+      return;
+    }
+    if(index<slides.length-1)showSlide(index+1);
+    else showSlide(0);
+  }
+
+  function goBack(){
+    const state=states[index];
+    if(state.count>0){
+      state.count--;
+      setVisible(state.items[state.count],false);
+      update();
+    }else if(index>0){
+      showSlide(index-1);
+    }
+  }
+
+  prev.addEventListener('click',goBack);
+  next.addEventListener('click',revealNext);
   window.addEventListener('resize',fit);
+
   window.addEventListener('keydown',e=>{
-    if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(index+1)}
-    if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(index-1)}
-    if(e.key==='Home')show(0);
-    if(e.key==='End')show(slides.length-1);
+    if(['ArrowRight','PageDown',' '].includes(e.key)){
+      if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+      e.preventDefault();
+      revealNext();
+    }
+    if(['ArrowLeft','PageUp'].includes(e.key)){
+      if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+      e.preventDefault();
+      goBack();
+    }
+    if(e.key==='Home')showSlide(0);
+    if(e.key==='End'){
+      states.forEach(s=>s.count=s.items.length);
+      showSlide(slides.length-1);
+    }
   });
-  wrap.addEventListener('touchstart',e=>{startX=e.changedTouches[0].screenX;startY=e.changedTouches[0].screenY},{passive:true});
-  wrap.addEventListener('touchend',e=>{
-    const dx=e.changedTouches[0].screenX-startX,dy=e.changedTouches[0].screenY-startY;
-    if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy))show(index+(dx<0?1:-1));
+
+  wrap.addEventListener('touchstart',e=>{
+    startX=e.changedTouches[0].screenX;
+    startY=e.changedTouches[0].screenY;
   },{passive:true});
-  fit();show(0);
+
+  wrap.addEventListener('touchend',e=>{
+    const dx=e.changedTouches[0].screenX-startX;
+    const dy=e.changedTouches[0].screenY-startY;
+    if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)){
+      if(dx<0)revealNext();
+      else goBack();
+    }
+  },{passive:true});
+
+  fs.addEventListener('click',async()=>{
+    try{
+      if(!document.fullscreenElement){
+        if(document.documentElement.requestFullscreen){
+          await document.documentElement.requestFullscreen();
+        }
+      }else if(document.exitFullscreen){
+        await document.exitFullscreen();
+      }
+    }catch(err){
+      fs.textContent='Full screen unavailable';
+      setTimeout(()=>{
+        fs.textContent=document.fullscreenElement?'✕ Exit full screen':'⛶ Full screen';
+      },1800);
+    }
+  });
+
+  document.addEventListener('fullscreenchange',()=>{
+    fs.textContent=document.fullscreenElement?'✕ Exit full screen':'⛶ Full screen';
+    fs.setAttribute('aria-label',document.fullscreenElement?'Exit full screen':'Enter full screen');
+    fit();
+  });
+
+  fit();
+  showSlide(0);
 })();
 </script>
 </body>
