@@ -377,17 +377,13 @@ function setSlide(index, allVisible=false){
   current = Math.max(0, Math.min(slides.length-1, index));
   slides.forEach((s,i)=>s.classList.toggle('active', i===current));
   const els = Array.from(slides[current].querySelectorAll('.reveal'));
-  if(slides[current].classList.contains('cover')){
-    els.forEach(el=>el.classList.add('shown'));
-  }else{
-    els.forEach((el,i)=>el.classList.toggle('shown', allVisible));
-  }
-  build = allVisible ? totalCount(current) : (slides[current].classList.contains('cover') ? totalCount(current) : 0);
+  els.forEach(el=>el.classList.toggle('shown', allVisible));
+  build = allVisible ? totalCount(current) : 0;
   renderState();
 }
 function renderState(){
   const total = totalCount(current);
-  const shown = slides[current].classList.contains('cover') ? total : visibleCount(current);
+  const shown = visibleCount(current);
   build = shown;
   const slideLabel = slides[current].querySelector('.lesson-tag')?.textContent || slides[current].dataset.label || 'ORIENTATION';
   status.textContent = `Slide ${current+1} / ${slides.length} · ${shown}/${total} reveals`;
@@ -395,7 +391,6 @@ function renderState(){
 }
 function next(){
   const s = slides[current];
-  if(s.classList.contains('cover')){ if(current < slides.length-1) setSlide(current+1,false); return; }
   const hidden = Array.from(s.querySelectorAll('.reveal')).find(el=>!el.classList.contains('shown'));
   if(hidden){ hidden.classList.add('shown'); renderState(); }
   else if(current < slides.length-1){ setSlide(current+1,false); }
@@ -403,13 +398,11 @@ function next(){
 function previous(){
   const s = slides[current];
   const visible = Array.from(s.querySelectorAll('.reveal')).filter(el=>el.classList.contains('shown'));
-  if(!s.classList.contains('cover') && visible.length){ visible[visible.length-1].classList.remove('shown'); renderState(); }
+  if(visible.length){ visible[visible.length-1].classList.remove('shown'); renderState(); }
   else if(current>0){ setSlide(current-1,true); }
 }
 function replay(){
-  const s = slides[current];
-  if(s.classList.contains('cover')) return;
-  s.querySelectorAll('.reveal').forEach(el=>el.classList.remove('shown'));
+  slides[current].querySelectorAll('.reveal').forEach(el=>el.classList.remove('shown'));
   renderState();
 }
 async function toggleFull(){
@@ -465,10 +458,10 @@ window.addEventListener('keydown', (e)=>{
   else if(e.key==='ArrowLeft'){ e.preventDefault(); previous(); }
   else if(e.key.toLowerCase()==='r'){ replay(); }
   else if(e.key.toLowerCase()==='f'){ toggleFull(); }
-  else if(e.key==='Home'){ e.preventDefault(); setSlide(0,true); }
+  else if(e.key==='Home'){ e.preventDefault(); setSlide(0,false); }
   else if(e.key==='End'){ e.preventDefault(); setSlide(slides.length-1,true); }
 });
-renderState();
+setSlide(0,false);
 </script>
 </body>
 </html>
