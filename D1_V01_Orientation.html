@@ -154,7 +154,7 @@ button{font:inherit}
 .notes-panel.open{display:block}.notes-head{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#F0D38F;font:700 13px "IBM Plex Mono",monospace;letter-spacing:.12em;margin-bottom:12px}.notes-body{font:500 17px/1.55 Inter,Arial,sans-serif;white-space:pre-wrap;color:#E5EDF2}
 .help{font:600 13px Inter,Arial,sans-serif;color:#667789;white-space:nowrap}
 
-@media(max-width:760px){.app{padding:4px;gap:6px}.stage-wrap{width:calc(100vw - 8px)}.controls{width:calc(100vw - 8px)}.ctrl{padding:8px 10px;font-size:12px}.help{display:none}.status{font-size:11px}.progress{width:70px}}
+@media(max-width:760px){.app{padding:4px;gap:6px}.stage-wrap{width:calc(100vw - 8px)}.controls{width:calc(100vw - 8px)}.ctrl{padding:8px 10px;font-size:12px}.help{display:block;font-size:10px;max-width:150px;line-height:1.2;white-space:normal}.status{font-size:11px}.progress{width:70px}}
 </style>
 </head>
 <body>
@@ -346,7 +346,7 @@ button{font:inherit}
   </div>
   <div class="controls" aria-label="Presentation controls">
     <div class="control-group"><span class="status" id="status">Slide 1 / 12 · Cover</span><div class="progress"><span id="progressBar"></span></div></div>
-    <div class="control-group"><span class="help">SPACE / → next · ← back · R replay · F fullscreen</span><button class="ctrl" id="fullBtn" type="button">Fullscreen</button></div>
+    <div class="control-group"><span class="help">SWIPE ← next reveal · SWIPE → back · SPACE / → next · ← back · R replay · F fullscreen</span><button class="ctrl" id="fullBtn" type="button">Fullscreen</button></div>
   </div>
 </div>
 <script>
