@@ -138,6 +138,23 @@
 .close-aside{background:#fff;border:1px solid var(--line);border-radius:25px;padding:27px;display:flex;flex-direction:column;justify-content:center;gap:16px}
 .close-aside strong{font:900 26px Manrope,Arial,sans-serif;color:var(--navy)}.next-chip{background:var(--pale);border-radius:14px;padding:16px;color:var(--green);font:800 19px/1.2 Manrope,Arial,sans-serif}
 
+/* SPACING REFINEMENT: keep the final skill-check slides compact and consistently aligned */
+.slide[data-index="15"] .content,
+.slide[data-index="16"] .content,
+.slide[data-index="17"] .content,
+.slide[data-index="18"] .content,
+.slide[data-index="19"] .content{top:468px!important;justify-content:flex-start!important;gap:14px!important}
+.slide[data-index="16"] .three-panel{gap:16px}
+.slide[data-index="16"] .concept-card{min-height:245px;padding:23px;gap:12px}
+.slide[data-index="16"] .rating-banner{margin-top:8px}
+.slide[data-index="17"] .action-grid,
+.slide[data-index="18"] .action-grid{gap:14px}
+.slide[data-index="17"] .action-card,
+.slide[data-index="18"] .action-card{min-height:220px;padding:20px;gap:9px}
+.slide[data-index="19"] .close-grid{gap:16px}
+.slide[data-index="19"] .close-main{min-height:320px;padding:27px;justify-content:flex-start;gap:22px}
+.slide[data-index="19"] .close-main p{margin:0}
+.slide[data-index="19"] .close-aside{padding:23px;gap:12px}
 /* FINAL VISUAL FIX: match the approved ivory course-deck theme and separate title zones */
 .cover{background:var(--ivory)!important;color:var(--ink)!important}
 .cover .brand-name{color:var(--navy)!important}
