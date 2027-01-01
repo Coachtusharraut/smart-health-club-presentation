@@ -421,6 +421,16 @@ p{margin:0;color:var(--muted);font:500 27px/1.35 Inter,Arial,sans-serif}
 <section class="slide"><div aria-hidden="true" class="webcam-safe"></div><div class="brand-row"><div aria-label="Official Smart Health Club logo" class="logo-box" role="img"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div><div class="tag">INDIAN FOOD EXAMPLES</div><h1>Make a smarter carbohydrate choice.</h1><p class="sub">A practical guide—not a strict good-food / bad-food list.</p><div class="content"><div class='distinction'><div class='dist-card'><b>Choose less often</b><p>Maida-heavy bakery foods · sugary drinks · frequent chips and fries · pastries.</p></div><div class='dist-card'><b>Choose more often</b><p>Jowar · bajra · ragi · whole wheat · oats · dal and pulses · fruits · vegetables.</p></div></div><div class='reveal key-line'>Rice, roti and potatoes can all fit. Prefer variety and suitable portions.</div></div><div class="footer"><span>DAY 2 · VIDEO 2 · WHAT YOU EAT</span><span class="counter">15 / 17</span></div></section>
 <section class="slide"><div aria-hidden="true" class="webcam-safe"></div><div class="brand-row"><div aria-label="Official Smart Health Club logo" class="logo-box" role="img"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div><div class="tag">KEY LEARNINGS ABOUT CARBS</div><h1>Three things to remember.</h1><p class="sub">Keep it simple and practical.</p><div class="content"><div class='lesson-stack'><div class='reveal detail-card'><b>1. Match food to your activity</b><p>Your energy needs vary with daily movement and exercise.</p></div><div class='reveal detail-card'><b>2. Replace refined choices more often</b><p>Choose whole grains and whole foods regularly.</p></div><div class='reveal detail-card'><b>3. Eat a variety of carbohydrate foods</b><p>Include millets, whole grains, pulses, fruits and vegetables.</p></div></div></div><div class="footer"><span>DAY 2 · VIDEO 2 · WHAT YOU EAT</span><span class="counter">16 / 17</span></div></section>
 <section class="slide"><div aria-hidden="true" class="webcam-safe"></div><div class="brand-row"><div aria-label="Official Smart Health Club logo" class="logo-box" role="img"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div><div class="tag">YOUR NEXT MEAL</div><h1>One small upgrade. Starting today.</h1><p class="sub">Look at your next meal and make one nourishing change.</p><div class="content"><div class='lesson-stack'><div class='reveal detail-card'><b>ADD</b><p>Vegetables, dal, beans or fruit.</p></div><div class='reveal detail-card'><b>SWAP</b><p>Refined grains for whole grains more often.</p></div><div class='reveal detail-card'><b>NOTICE</b><p>Your hunger, energy and food patterns.</p></div><div class='reveal key-line'>Don't aim for perfection. Build a better pattern, one meal at a time.</div></div></div><div class="footer"><span>DAY 2 · VIDEO 2 · WHAT YOU EAT</span><span class="counter">17 / 17</span></div></section>
+  <div class="controls" aria-label="Presentation navigation">
+    <div class="control-group">
+      <button class="ctrl" id="prevBtn" type="button" aria-label="Previous slide">← Previous</button>
+      <span class="status" id="status" aria-live="polite">Slide 1 / 17</span>
+    </div>
+    <div class="control-group">
+      <div class="progress" aria-hidden="true"><span id="controlProgress"></span></div>
+      <button class="ctrl" id="nextBtn" type="button" aria-label="Next slide">Next →</button>
+    </div>
+  </div>
 <script>
 (() => {
   'use strict';
@@ -430,7 +440,8 @@ p{margin:0;color:var(--muted);font:500 27px/1.35 Inter,Arial,sans-serif}
   const status = document.getElementById('status');
   const progressBar = document.getElementById('progressBar');
   const controlProgress = document.getElementById('controlProgress');
-  const fullBtn = document.getElementById('fullBtn');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
   let current = 0;
 
   function updateScale() {
@@ -445,9 +456,11 @@ p{margin:0;color:var(--muted);font:500 27px/1.35 Inter,Arial,sans-serif}
     const total = slides.length;
     const percentage = ((current + 1) / total) * 100;
     const label = slides[current].querySelector('.tag')?.textContent?.trim() || 'AAM FOOD PRINCIPLE';
-    status.textContent = `Slide ${current + 1} / ${total} · ${label}`;
-    progressBar.style.width = `${percentage}%`;
-    controlProgress.style.width = `${percentage}%`;
+    if (status) status.textContent = `Slide ${current + 1} / ${total} · ${label}`;
+    if (progressBar) progressBar.style.width = `${percentage}%`;
+    if (controlProgress) controlProgress.style.width = `${percentage}%`;
+    if (prevBtn) prevBtn.disabled = current === 0;
+    if (nextBtn) nextBtn.disabled = current === total - 1;
     slides.forEach((slide, index) => slide.setAttribute('aria-hidden', index === current ? 'false' : 'true'));
   }
   function show(index) {
@@ -476,10 +489,11 @@ p{margin:0;color:var(--muted);font:500 27px/1.35 Inter,Arial,sans-serif}
       if (!document.fullscreenElement) await stageWrap.requestFullscreen();
       else await document.exitFullscreen();
     } catch (error) {
-      status.textContent = 'Fullscreen is unavailable in this browser';
+      if (status) status.textContent = 'Fullscreen is unavailable in this browser';
     }
   }
-  fullBtn.addEventListener('click', toggleFullscreen);
+  if (prevBtn) prevBtn.addEventListener('click', previous);
+  if (nextBtn) nextBtn.addEventListener('click', next);
   window.addEventListener('keydown', event => {
     if (['INPUT','TEXTAREA'].includes(document.activeElement?.tagName)) return;
     if (['ArrowRight',' ','PageDown'].includes(event.key)) { event.preventDefault(); next(); }
@@ -491,11 +505,11 @@ p{margin:0;color:var(--muted);font:500 27px/1.35 Inter,Arial,sans-serif}
   });
 
   // Swipe navigation works in Chrome on touch devices; tap zones keep the deck usable without a keyboard.
-  let startX = 0, startY = 0, tracking = false, pointerType = 'mouse';
+  let startX = 0, startY = 0, tracking = false;
   stageWrap.addEventListener('pointerdown', event => {
     event.preventDefault();
     if (event.button !== undefined && event.button !== 0) return;
-    startX = event.clientX; startY = event.clientY; pointerType = event.pointerType || 'mouse'; tracking = true;
+    startX = event.clientX; startY = event.clientY; tracking = true;
     try { stageWrap.setPointerCapture(event.pointerId); } catch (_) {}
   });
   stageWrap.addEventListener('pointerup', event => {
