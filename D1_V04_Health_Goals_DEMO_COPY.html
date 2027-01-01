@@ -154,6 +154,21 @@ swipe navigation, replay, notes and fullscreen controls.
 .goal-check-line b{width:30px;height:30px;display:grid;place-items:center;background:#EAF2E6;color:var(--green);border-radius:50%}
 .goal-check-note{background:#FBF4E4;border:1px solid #E9D8B0;border-radius:16px;padding:18px 22px;font:500 17px Inter,Arial,sans-serif;color:#5C6B7B}
 .goal-check-note b{color:var(--navy);margin-right:8px}
+
+/* Expanded session roadmap and large-format outcome-goal examples */
+.roadmap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.roadmap-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:25px 28px;min-height:190px}
+.roadmap-card.tone-green{background:#EDF5EB;border-color:#D6E8D2}.roadmap-card.tone-gold{background:#FBF4E4;border-color:#E9D8B0}
+.roadmap-card>span{font:800 13px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--green)}
+.roadmap-card h3{font:900 26px/1.13 Manrope,Arial,sans-serif;color:var(--navy);margin:17px 0 9px}
+.roadmap-card p{font:500 17px/1.35 Inter,Arial,sans-serif;color:#566779;margin:0}
+.example-goal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.example-goal-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:21px 25px;min-height:174px;display:flex;flex-direction:column;justify-content:center}
+.example-goal-card.tone-green{background:#EDF5EB;border-color:#D6E8D2}.example-goal-card.tone-gold{background:#FBF4E4;border-color:#E9D8B0}
+.example-goal-card>span{font:800 12px "IBM Plex Mono",monospace;letter-spacing:.1em;color:var(--green)}
+.example-goal-card h3{font:800 22px/1.22 Manrope,Arial,sans-serif;color:var(--navy);margin:12px 0 7px}
+.example-goal-card p{font:500 15px/1.3 Inter,Arial,sans-serif;color:#5C6B7B;margin:0}
+.long-example-grid .example-goal-card{min-height:174px}
 </style><style id="shc-swipe-touch-action">#stageWrap,.stage-wrap{touch-action:pan-y pinch-zoom!important;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}</style>
 </head>
 <body><div class="app"><div class="stage-wrap" id="stageWrap"><main class="stage" id="stage" aria-label="Smart Health Club Day 1 Video 4 — Intention and Goal Setting"><section class="slide cover active" data-index="0" data-label="IMMEDIATE & LONG-TERM HEALTH GOALS">
@@ -161,13 +176,13 @@ swipe navigation, replay, notes and fullscreen controls.
 <div class="cover-left">
   <div class="cover-eyebrow">DAY 1 · VIDEO 4 <b>THE HEALTH UPGRADE BLUEPRINT</b></div>
   <h1>Set your health direction.<br><em>Immediate &amp; long-term goals.</em></h1>
-  <p class="cover-lead">Write one goal for the next 90 days—and one for the healthier future you want to build.</p>
+  <p class="cover-lead">Picture the result you have achieved in 90 days—and the healthier future you are already enjoying.</p>
   <div class="cover-steps"><span><b>01</b> IMMEDIATE</span><i></i><span><b>02</b> LONG-TERM</span><i></i><span><b>03</b> CONNECT</span></div>
   <div class="cover-foot">TWO GOALS · ONE HEALTH DIRECTION</div>
 </div>
 <div class="cover-art" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div><div class="goal-core"><div class="goal-core-ring"></div><div class="goal-dot"></div><span>YOUR<br>GOAL</span></div><div class="orbit-label label-1">START</div><div class="orbit-label label-2">BUILD</div><div class="orbit-label label-3">GROW</div></div>
 <div class="cover-bottom"><span>SMART HEALTH CLUB</span><span>THINK SMART. LIVE HEALTHY.</span></div><div class="webcam-safe" aria-hidden="true"></div>
-<div class="notes-data" hidden>Welcome to Day 1, Video 4. Today we will create two connected health goals. The first is your immediate health goal: what you want to work towards over the next 90 days. The second is your long-term health goal: the healthier future you want to build over the coming years. We will use the two goal cards you have received and write exactly what belongs on each one. Keep both cards and a pen ready. You do not need to change everything at once. Your immediate goal is your first milestone; your long-term goal gives that milestone a meaningful direction.</div>
+<div class="notes-data" hidden>Welcome to Day 1, Video 4. Today we will create two connected health goals. The first is your immediate health goal: what you want to work towards over the next 90 days. The second is your long-term health goal: the healthier future you want to build over the coming years. We will use the two goal cards you have received and write exactly what belongs on each one. Keep both cards and a pen ready. You do not need to change everything at once. Both goals are written as if they are already true: one near-term achievement and one long-term vision.</div>
 </section>
 <section class="slide" data-index="1" data-label="WELCOME BACK · PREVIOUS VIDEO"><div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div><div class="lesson-tag">WELCOME BACK</div><h1 class="slide-title">What stood out from the last video?</h1><p class="slide-subtitle">Bring one useful takeaway about lifestyle and everyday health into this lesson.</p><div class="content"><div class="why-layout">
  <div class="why-quote reveal"><span class="eyebrow-light">VIDEO 3 TAKEAWAY</span><h2>What stood out to you?</h2><p>You explored why everyday lifestyle choices matter to health.</p><span class="why-mark">?</span></div>
@@ -178,25 +193,18 @@ swipe navigation, replay, notes and fullscreen controls.
  </div>
 </div>
 <div class="bottom-note reveal"><b>Remember:</b> Lifestyle habits support health. Never stop or change prescribed treatment without advice from your healthcare professional.</div></div><div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span><b>02</b> / 20</span></div><div class="webcam-safe" aria-hidden="true"></div><div class="notes-data" hidden>Welcome back. Before we begin, did you share your notes from the previous video? In that video, you watched a resource about why everyday lifestyle choices matter for health. Think about one idea that stood out. Did it change the way you think about food, movement, sleep, stress or your daily routine?\n\nToday we will move from awareness to intention. A healthy lifestyle can play an important role in supporting health, while medicines and professional care remain important when they are needed. This lesson is not about stopping medicines or replacing medical advice. It is about choosing the habits you want to build alongside appropriate care.\n\nKeep one takeaway from the previous video in mind. We will now give that learning a direction.</div></section>
-<section class="slide " data-index="2" data-label="TODAY’S OUTCOME">
+<section class="slide " data-index="2" data-label="TODAY’S SESSION ROADMAP">
 <div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
-<div class="lesson-tag">TODAY’S OUTCOME</div><h1 class="slide-title">Create two connected health goals.</h1><p class="slide-subtitle">One for what you want to achieve now. One for the healthy future you want to build.</p>
+<div class="lesson-tag">TODAY’S SESSION ROADMAP</div><h1 class="slide-title">What will we explore today?</h1><p class="slide-subtitle">Understand the power of direction, then turn your intention into two clear health goals.</p>
 <div class="content">
-<div class="goal-outcome-layout">
- <div class="goal-outcome-stack">
-  <div class="goal-outcome-tile reveal tone-green"><div class="tile-top"><span>01 · NOW</span><span class="mini-icon">◎</span></div><h3>My Health Goal</h3><p>Choose one meaningful goal for the next 90 days.</p></div>
-  <div class="goal-outcome-tile reveal"><div class="tile-top"><span>02 · FUTURE</span><span class="mini-icon">↗</span></div><h3>My Long-Term Health Goal</h3><p>Describe the healthier life you want to move towards.</p></div>
-  <div class="goal-outcome-tile reveal tone-gold"><div class="tile-top"><span>03 · CONNECTION</span><span class="mini-icon">✓</span></div><h3>Connect the two</h3><p>Make your immediate goal the first step towards your long-term direction.</p></div>
- </div>
- <div class="goal-pair-preview reveal">
-  <div class="mini-goal"><span>IMMEDIATE · NEXT 90 DAYS</span><b>My Health Goal</b><small>One clear starting milestone</small></div>
-  <div class="goal-pair-arrow">→</div>
-  <div class="mini-goal mini-goal-long"><span>LONG-TERM · FUTURE</span><b>My Long-Term Health Goal</b><small>The future you want to build</small></div>
-  <div class="goal-pair-stamp">TODAY → FUTURE → ACTION</div>
- </div>
-</div></div>
-<div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span><b>03</b> / 20</span></div>
-<div class="webcam-safe" aria-hidden="true"></div><div class="notes-data" hidden>Here is what you will leave with. First, an immediate health goal for the next 90 days. Second, a long-term health goal that describes the future you want to move towards. Third, a clear connection between them: the immediate goal should be a useful first milestone on the way to your long-term direction. You do not need ten goals or a perfect plan. Two meaningful goals are enough to begin.</div></section>
+<div class="roadmap-grid">
+ <div class="roadmap-card reveal"><span>01 · THINK</span><h3>The Strangest Secret</h3><p>The idea: “You become what you think about.”</p></div>
+ <div class="roadmap-card reveal tone-green"><span>02 · UNDERSTAND</span><h3>The Power of the Mind</h3><p>How thoughts guide attention, choices and actions.</p></div>
+ <div class="roadmap-card reveal"><span>03 · VISUALISE</span><h3>Picture Your Healthier Life</h3><p>Give your mind a clear and meaningful direction.</p></div>
+ <div class="roadmap-card reveal tone-gold"><span>04 · GET CLEAR</span><h3>Choose Your Health Focus</h3><p>Connect your intention to the six pillars of health.</p></div>
+ <div class="roadmap-card reveal tone-green"><span>05 · WRITE</span><h3>Two SMART Health Goals</h3><p>Complete your 90-day goal and your long-term goal.</p></div>
+ <div class="roadmap-card reveal"><span>06 · APPLY</span><h3>Listen, Reflect &amp; Commit</h3><p>Take away one idea from the audio and choose your next step.</p></div>
+</div></div><div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span><b>03</b> / 20</span></div><div class="webcam-safe" aria-hidden="true"></div><div class="notes-data" hidden>Today’s session has six parts. First, we will explore the central idea from Earl Nightingale’s The Strangest Secret. Second, we will understand how our thoughts can guide our attention and choices. Third, we will visualise the healthier life we want. Fourth, we will choose a health focus using the six pillars. Fifth, we will complete two SMART health goals: an immediate 90-day goal and a long-term goal. Finally, you will listen to The Strangest Secret, reflect on one idea and make a personal commitment. By the end, you will have two written goals and a clearer direction.</div></section>
 <section class="slide" data-index="3" data-label="THE STRANGEST SECRET"><div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div><div class="lesson-tag">THE STRANGEST SECRET</div><h1 class="slide-title">What do you keep thinking about?</h1><p class="slide-subtitle">Earl Nightingale’s classic message invites us to choose our direction deliberately.</p><div class="content"><div class="why-layout">
  <div class="why-quote reveal"><span class="eyebrow-light">THE CENTRAL IDEA</span><h2>“You become what you think about.”</h2><p>— Earl Nightingale</p><span class="why-mark">“</span></div>
  <div class="reason-list">
@@ -215,23 +223,16 @@ swipe navigation, replay, notes and fullscreen controls.
 <div class="bottom-note reveal"><b>Thought → Attention → Choice → Practice.</b> Mindset supports action; it does not replace action.</div></div><div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span><b>05</b> / 20</span></div><div class="webcam-safe" aria-hidden="true"></div><div class="notes-data" hidden>Let’s make this idea practical. Suppose you keep telling yourself, “I never have time to move.” You may stop looking for small opportunities. Now try a more useful thought: “My calendar is busy, but can I protect ten minutes for a walk or a movement break?” That question directs your attention towards options.\n\nA thought can direct attention; attention can influence the choices you notice; and choices repeated can become part of a routine. This is a practical way to work with your mindset. Listening to an audio or repeating an affirmation does not automatically reprogramme the subconscious or guarantee a result. What matters is the meaning you take from it and the actions you practise.</div></section>
 <section class="slide " data-index="5" data-label="YOUR IMMEDIATE STARTING POINT">
 <div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
-<div class="lesson-tag">YOUR IMMEDIATE STARTING POINT</div><h1 class="slide-title">What would you like to improve first?</h1><p class="slide-subtitle">Think about the difference you would like to make over the next 90 days.</p>
+<div class="lesson-tag">YOUR IMMEDIATE STARTING POINT</div><h1 class="slide-title">What result do you want to have achieved?</h1><p class="slide-subtitle">Picture yourself on your chosen 90-day milestone date. What is already true about your health?</p>
 <div class="content">
 <div class="goal-two-col">
- <div class="goal-focus-panel reveal">
-  <span class="eyebrow-light">YOUR IMMEDIATE HEALTH GOAL</span>
-  <h2>By a date about 90 days from now, what would you like to achieve?</h2>
-  <div class="goal-focus-rule"></div>
-  <p>Choose one clear goal that matters to you and feels realistic for your present situation.</p>
- </div>
+ <div class="goal-focus-panel reveal"><span class="eyebrow-light">YOUR IMMEDIATE HEALTH GOAL</span><h2>“By my chosen date, I have…”</h2><div class="goal-focus-rule"></div><p>Write the result you have achieved—as if you are already there. Make it specific, measurable and meaningful.</p></div>
  <div class="goal-outcome-stack">
-  <div class="goal-outcome-tile reveal tone-green"><div class="tile-top"><span>01 · BE SPECIFIC</span></div><h3>What would be different?</h3><p>Describe a result, capability or habit you can recognise.</p></div>
-  <div class="goal-outcome-tile reveal"><div class="tile-top"><span>02 · BE PERSONAL</span></div><h3>Why does it matter?</h3><p>Connect it to your energy, confidence, daily life or the activities you enjoy.</p></div>
-  <div class="goal-outcome-tile reveal tone-gold"><div class="tile-top"><span>03 · BE REALISTIC</span></div><h3>What can you influence?</h3><p>Choose a goal that fits your current ability and circumstances.</p></div>
+  <div class="goal-outcome-tile reveal tone-green"><div class="tile-top"><span>01 · SPECIFIC</span></div><h3>What exactly is different?</h3><p>Weight, waist measurement, energy, mobility, strength, sleep or another meaningful result.</p></div>
+  <div class="goal-outcome-tile reveal"><div class="tile-top"><span>02 · MEASURABLE</span></div><h3>How do you know?</h3><p>Use a clear number, milestone, ability or observable change.</p></div>
+  <div class="goal-outcome-tile reveal tone-gold"><div class="tile-top"><span>03 · PERSONAL</span></div><h3>Why does it excite you?</h3><p>Confidence, favourite clothes, family time, travel, play or feeling energetic.</p></div>
  </div>
-</div></div>
-<div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span><b>06</b> / 20</span></div>
-<div class="webcam-safe" aria-hidden="true"></div><div class="notes-data" hidden>Your immediate health goal is the first milestone. Think about what you would like to improve over roughly the next 90 days. Be specific: what would be different, what would you be able to do, or which habit would become more consistent? Then ask why it matters to you and whether the goal fits your current situation. Choose something meaningful and within your influence. If you have a health condition or a clinical target, follow the guidance of your healthcare professional when setting that target.</div></section>
+</div></div><div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span><b>06</b> / 20</span></div><div class="webcam-safe" aria-hidden="true"></div><div class="notes-data" hidden>Your immediate health goal is a result you want to have achieved by your chosen date, roughly 90 days from now. We are not writing a to-do list here. We are describing the outcome. Imagine that date has arrived and the goal is achieved. Complete the sentence: “By [my chosen date], I have…” Make it specific and measurable where possible. It could relate to weight, waist measurement, energy, strength, mobility, sleep or another result that matters to you. Add the personal benefit that makes the achievement exciting. Choose a realistic target for your body and circumstances; if you have a medical condition or clinical target, use your healthcare professional’s guidance.</div></section>
 <section class="slide" data-index="6" data-label="CHOOSE ONE HEALTH PILLAR"><div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div><div class="lesson-tag">YOUR HEALTH FOCUS</div><h1 class="slide-title">Choose one pillar to focus on first.</h1><p class="slide-subtitle">Use the six pillars introduced in Video 2 to give your intention a clear focus.</p><div class="content"><div class="area-grid">
  <div class="area-card reveal"><span>01 · PILLAR</span><div class="area-symbol">◉</div><h3>What You Eat</h3><p>Food choices and variety.</p></div>
  <div class="area-card reveal"><span>02 · PILLAR</span><div class="area-symbol">◌</div><h3>How You Eat</h3><p>Meal habits, pace and attention.</p></div>
@@ -249,18 +250,18 @@ swipe navigation, replay, notes and fullscreen controls.
   <div class="tile reveal tone-gold"><div class="tile-top"><span>CONNECTION</span></div><h3>Make time for what matters.</h3><p>Choose a reason that feels true in your own life.</p></div>
  </div>
 </div></div><div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span><b>08</b> / 20</span></div><div class="webcam-safe" aria-hidden="true"></div><div class="notes-data" hidden>Take a moment to think about why you want to make a change. Perhaps you want to feel more energetic after work, feel more confident in your routine, or have more capacity for family and interests. There is no correct answer. Your reason belongs to you.\n\nComplete this sentence in your own words: “This matters to me because…” Keep it personal and honest. When a week gets busy, remembering why you chose the goal can help you decide whether the plan still matters and how to adapt it.</div></section>
-<section class="slide " data-index="8" data-label="VISUALISE THE PROCESS">
+<section class="slide " data-index="8" data-label="IMMEDIATE GOAL IDEAS · NEXT 90 DAYS">
 <div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
-<div class="lesson-tag">VISUALISE THE PROCESS</div><h1 class="slide-title">Picture the progress in stages.</h1><p class="slide-subtitle">Imagine what you want to practise now—and the future those actions could help you build.</p>
+<div class="lesson-tag">IMMEDIATE GOAL IDEAS · NEXT 90 DAYS</div><h1 class="slide-title">What could your 90-day goal look like?</h1><p class="slide-subtitle">Choose a result that matters to you. These are examples to inspire—not targets everyone should copy.</p>
 <div class="content">
-<div class="time-horizon-grid">
- <div class="time-horizon-card reveal tone-green"><span class="horizon-kicker">HORIZON 01</span><div class="horizon-time">NEXT 90 DAYS</div><h3>Your first milestone</h3><p>What meaningful change could you begin and practise consistently?</p><div class="horizon-foot">MY HEALTH GOAL</div></div>
- <div class="time-horizon-card reveal"><span class="horizon-kicker">HORIZON 02</span><div class="horizon-time">NEXT FEW YEARS</div><h3>Your long-term direction</h3><p>What kind of health, energy, capability and lifestyle do you want to build?</p><div class="horizon-foot">MY LONG-TERM HEALTH GOAL</div></div>
- <div class="time-horizon-card reveal tone-gold"><span class="horizon-kicker">HORIZON 03</span><div class="horizon-time">THIS WEEK</div><h3>Your first action</h3><p>What is one small step you can take now to move in that direction?</p><div class="horizon-foot">START WHERE YOU ARE</div></div>
-</div>
-<div class="bottom-note reveal"><b>Visualise the process, not a guaranteed result.</b> Focus on actions you can practise and adapt.</div></div>
-<div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span><b>09</b> / 20</span></div>
-<div class="webcam-safe" aria-hidden="true"></div><div class="notes-data" hidden>Now let’s visualise both time horizons. First, imagine the next 90 days: what change would feel meaningful and what actions might help you make progress? Then look further ahead. Imagine the kind of health, energy, physical capability and everyday lifestyle you would like to build over the coming years. Finally, bring your attention back to this week. What is one small action that moves you in that direction? Visualisation is a way to make your intention more concrete; it does not guarantee a particular health outcome.</div></section>
+<div class="example-goal-grid">
+ <div class="example-goal-card reveal tone-green"><span>WEIGHT</span><h3>“By my birthday, I have reduced my weight by 5 kg and now weigh 68 kg.”</h3><p>Use a safe, realistic target for your starting point.</p></div>
+ <div class="example-goal-card reveal"><span>WAIST / BODY COMPOSITION</span><h3>“My waist measurement is 5 cm lower, and my clothes feel comfortable.”</h3><p>Choose a meaningful measure and track it consistently.</p></div>
+ <div class="example-goal-card reveal tone-gold"><span>ENERGY</span><h3>“I wake up feeling refreshed and have steady energy through my workday.”</h3><p>Describe the change you notice in everyday life.</p></div>
+ <div class="example-goal-card reveal"><span>STRENGTH / FITNESS</span><h3>“I comfortably climb four floors and complete my chosen strength routine.”</h3><p>Choose a capability that fits your current health and ability.</p></div>
+ <div class="example-goal-card reveal tone-green"><span>SLEEP</span><h3>“I sleep 7–8 hours on most nights and wake up refreshed.”</h3><p>Set a realistic, observable sleep outcome.</p></div>
+ <div class="example-goal-card reveal tone-gold"><span>CONFIDENCE / FAMILY</span><h3>“I comfortably wear my favourite outfit and enjoy active playtime with my children.”</h3><p>Make the result personal and emotionally meaningful.</p></div>
+</div></div><div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span><b>09</b> / 20</span></div><div class="webcam-safe" aria-hidden="true"></div><div class="notes-data" hidden>Here are examples of immediate 90-day goals. A weight goal might be: “By my birthday, I have reduced my weight by five kilograms and now weigh 68 kilograms.” The numbers are illustrative, not a recommended target for everyone. Another person may choose a waist measurement, comfortable clothes, better energy, climbing stairs comfortably, more consistent sleep or active playtime with their children. The important thing is that the goal describes an achieved result, not the process. Choose one that is specific, measurable where appropriate, realistic for you and genuinely exciting. A meaningful occasion such as your birthday, wedding anniversary, New Year or a special family date can make the deadline memorable.</div></section>
 <section class="slide " data-index="9" data-label="TAKE A MOMENT">
 <div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
 <div class="lesson-tag">TAKE A MOMENT</div><h1 class="slide-title">Imagine your healthier future.</h1><p class="slide-subtitle">You can close your eyes or keep them open. Picture what feels meaningful and realistic for you.</p>
@@ -278,80 +279,58 @@ swipe navigation, replay, notes and fullscreen controls.
 </div></div>
 <div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span><b>10</b> / 20</span></div>
 <div class="webcam-safe" aria-hidden="true"></div><div class="notes-data" hidden>Let’s do a short guided exercise. Keep your eyes open or closed—whichever feels comfortable. Imagine an ordinary day about 90 days from now. What have you started practising? What feels a little easier or more consistent? Now look further into the future. Imagine the activities you want to enjoy, the energy you want to bring to your day and the habits you want to sustain. Picture an ordinary day, not a perfect holiday. Finally, imagine a busy day when your usual plan is not possible. See yourself adapting with a smaller action rather than giving up completely. Take a gentle breath and return your attention to the room. Pause for 30–45 seconds. If visualisation is not comfortable, simply write your answers.</div></section>
-<section class="slide " data-index="10" data-label="BRING IT BACK TO TODAY">
+<section class="slide " data-index="10" data-label="LONG-TERM GOAL IDEAS · YOUR FUTURE">
 <div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
-<div class="lesson-tag">BRING IT BACK TO TODAY</div><h1 class="slide-title">Write down what matters to you.</h1><p class="slide-subtitle">Use these four prompts to prepare for your two goal cards.</p>
+<div class="lesson-tag">LONG-TERM GOAL IDEAS · YOUR FUTURE</div><h1 class="slide-title">What does a healthy future look like to you?</h1><p class="slide-subtitle">Think beyond a number: energy, independence, family memories and the life you want to enjoy.</p>
 <div class="content">
-<div class="reflection-prompt-grid">
- <div class="reflection-prompt reveal"><span>01</span><label>IMMEDIATE GOAL</label><h3>What do I want to improve in the next 90 days?</h3><p>One clear result, capability or habit.</p></div>
- <div class="reflection-prompt reveal"><span>02</span><label>LONG-TERM GOAL</label><h3>Where do I want my health to be in the future?</h3><p>Describe the life and abilities you want to enjoy.</p></div>
- <div class="reflection-prompt reveal"><span>03</span><label>MY REASON</label><h3>Why are these goals important to me?</h3><p>Connect them to your values and everyday life.</p></div>
- <div class="reflection-prompt reveal"><span>04</span><label>MY FIRST STEP</label><h3>What can I begin this week?</h3><p>Choose one action that connects today to your future.</p></div>
-</div></div>
-<div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span><b>11</b> / 20</span></div>
-<div class="webcam-safe" aria-hidden="true"></div><div class="notes-data" hidden>Before you fill in the cards, write a quick response to four prompts. What do you want to improve over the next 90 days? Where would you like your health and lifestyle to be in the future? Why do these goals matter to you? And what is one action you can begin this week? You do not need perfect sentences. These notes will make it easier to write the two cards in your own words.</div></section>
+<div class="example-goal-grid long-example-grid">
+ <div class="example-goal-card reveal tone-green"><span>ENERGY &amp; AGEING WELL</span><h3>“I feel energetic, strong and active, with the vitality I remember from my 20s.”</h3><p>A future where you feel capable and engaged in daily life.</p></div>
+ <div class="example-goal-card reveal"><span>FAMILY &amp; CHILDREN</span><h3>“I run, play and explore with my children, and I am present for their milestones.”</h3><p>Be there for the moments that matter.</p></div>
+ <div class="example-goal-card reveal tone-gold"><span>TRAVEL &amp; ADVENTURE</span><h3>“I enjoy hikes, holidays and adventures without my health holding me back.”</h3><p>Build the capacity to enjoy experiences you value.</p></div>
+ <div class="example-goal-card reveal"><span>STRENGTH &amp; INDEPENDENCE</span><h3>“I am strong, mobile and independent, and I move with confidence at every age.”</h3><p>Think about the abilities you want to maintain.</p></div>
+ <div class="example-goal-card reveal tone-green"><span>CONFIDENCE &amp; SELF-IMAGE</span><h3>“I feel confident in my body and happily wear the clothes I love.”</h3><p>Include the everyday confidence you want to experience.</p></div>
+ <div class="example-goal-card reveal tone-gold"><span>WHOLE-LIFE HEALTH</span><h3>“My lifestyle supports healthy eating, restorative sleep, movement and emotional balance.”</h3><p>Bring the six pillars together in a sustainable way.</p></div>
+</div></div><div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span><b>11</b> / 20</span></div><div class="webcam-safe" aria-hidden="true"></div><div class="notes-data" hidden>Long-term health goals can be about much more than weight. You might want to feel energetic and strong, enjoy the vitality you remember from your 20s, play and explore with your children, be present for their milestones, travel and hike with confidence, remain mobile and independent as you age, or feel comfortable and confident in your favourite clothes. You can also describe a sustainable lifestyle that supports food, eating habits, movement, sleep, emotions and environment. Choose a future date that means something to you: an anniversary, a child’s milestone, a family celebration or a New Year several years ahead. Write the goal as if it is already true.</div></section>
 <section class="slide " data-index="11" data-label="TWO TIME HORIZONS">
 <div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
-<div class="lesson-tag">TWO TIME HORIZONS</div><h1 class="slide-title">Two goals. One connected direction.</h1><p class="slide-subtitle">Your long-term goal gives you a destination. Your immediate goal gives you a place to start.</p>
+<div class="lesson-tag">TWO TIME HORIZONS</div><h1 class="slide-title">Two achieved goals. One connected direction.</h1><p class="slide-subtitle">Your 90-day goal is the next milestone. Your long-term goal is the bigger life you are creating.</p>
 <div class="content">
 <div class="goal-bridge-grid">
- <div class="goal-bridge-card reveal">
-  <div class="goal-bridge-label">01 · IMMEDIATE</div><h2>Next 90 days</h2><p class="goal-bridge-quote">“I will build a regular walking routine.”</p><p>A specific first milestone you can begin practising now.</p>
- </div>
- <div class="goal-bridge-link reveal"><div>→</div><span>BUILDS TOWARDS</span></div>
- <div class="goal-bridge-card goal-bridge-long reveal">
-  <div class="goal-bridge-label">02 · LONG-TERM</div><h2>Future direction</h2><p class="goal-bridge-quote">“I want to enjoy an active lifestyle and feel confident on walks, hikes and travel.”</p><p>A meaningful picture of the future you want to create.</p>
- </div>
+ <div class="goal-bridge-card reveal"><div class="goal-bridge-label">01 · IMMEDIATE · 90 DAYS</div><h2>My Health Goal</h2><p class="goal-bridge-quote">“By my anniversary, I have lost 5 kg, feel lighter and comfortably wear my favourite outfit.”</p><p>A specific result you can celebrate on your chosen date.</p></div>
+ <div class="goal-bridge-link reveal"><div>→</div><span>FIRST MILESTONE</span></div>
+ <div class="goal-bridge-card goal-bridge-long reveal"><div class="goal-bridge-label">02 · LONG-TERM · FUTURE</div><h2>My Long-Term Health Goal</h2><p class="goal-bridge-quote">“I am energetic, strong and active, enjoying travel and family adventures with confidence.”</p><p>A meaningful picture of the future you are building.</p></div>
 </div>
-<div class="bottom-note reveal"><b>Your immediate goal is the first milestone—not the whole journey.</b> Review it, learn and choose the next milestone.</div></div>
-<div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span><b>12</b> / 20</span></div>
-<div class="webcam-safe" aria-hidden="true"></div><div class="notes-data" hidden>Think of the two goals as connected, not competing. Your long-term health goal describes the direction you want to move towards. Your immediate health goal is a first milestone that makes the direction practical. For example, if your long-term vision is to enjoy an active lifestyle, an immediate goal might be to establish a walking routine that fits your current ability. The example is only illustrative. Your immediate goal does not have to achieve the entire long-term vision in 90 days. It simply needs to help you move towards it.</div></section>
+<div class="bottom-note reveal"><b>Both goals describe achievement.</b> Your dates make the milestones clear; your words make the vision meaningful.</div></div><div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span><b>12</b> / 20</span></div><div class="webcam-safe" aria-hidden="true"></div><div class="notes-data" hidden>Notice the difference. Both examples are written as if the achievement is already true. The immediate goal describes a result by a date about 90 days away. The long-term goal describes the life and health you want to experience in the future. They are connected, but they are not a list of actions. The date gives your goal a clear milestone. The result should be specific and meaningful to you. The examples are illustrative; choose a target that is appropriate for your own circumstances.</div></section>
 <section class="slide " data-index="12" data-label="CARD 1 · MY HEALTH GOAL">
 <div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
-<div class="lesson-tag">CARD 1 · MY HEALTH GOAL</div><h1 class="slide-title">Write your immediate health goal.</h1><p class="slide-subtitle">Use the first card for one clear goal you want to work towards over the next 90 days.</p>
+<div class="lesson-tag">CARD 1 · MY HEALTH GOAL</div><h1 class="slide-title">Write your 90-day goal as an achievement.</h1><p class="slide-subtitle">Imagine your chosen milestone date has arrived. Complete the four lines as if you have already achieved it.</p>
 <div class="content">
 <div class="goal-card-instruction-layout">
- <div class="goal-card-demo reveal">
-  <div class="goal-card-corner top"></div><div class="goal-card-corner bottom"></div>
-  <div class="goal-card-pill">My Health <em>Goal</em></div>
-  <div class="goal-card-by"><span class="goal-target">◎</span><b>By</b><i></i><b>, I</b><i></i></div>
-  <div class="goal-card-lines"><div></div><div></div><div></div></div>
-  <div class="goal-card-watermark">SMART HEALTH CLUB</div>
- </div>
+ <div class="goal-card-demo reveal"><div class="goal-card-corner top"></div><div class="goal-card-corner bottom"></div><div class="goal-card-pill">My Health <em>Goal</em></div><div class="goal-card-by"><span class="goal-target">◎</span><b>By</b><i></i><b>, I</b><i></i></div><div class="goal-card-lines"><div></div><div></div><div></div></div><div class="goal-card-watermark">SMART HEALTH CLUB</div></div>
  <div class="goal-card-guidance">
-  <div class="goal-guide-head reveal"><span>CARD 1 · NEXT 90 DAYS</span><h2>What exactly should I write?</h2></div>
-  <div class="goal-guide-step reveal"><b>1</b><div><strong>LINE 1 · DATE + GOAL</strong><span>By [date], I will [one specific, realistic goal].</span></div></div>
-  <div class="goal-guide-step reveal"><b>2</b><div><strong>LINE 2 · ACTION</strong><span>I will work towards it by [the habit or routine].</span></div></div>
-  <div class="goal-guide-step reveal"><b>3</b><div><strong>LINE 3 · FREQUENCY</strong><span>I will practise it [number of days / times].</span></div></div>
-  <div class="goal-guide-step reveal"><b>4</b><div><strong>LINE 4 · TRACKING</strong><span>I will review progress by [a simple measure or weekly check].</span></div></div>
+  <div class="goal-guide-head reveal"><span>CARD 1 · NEXT 90 DAYS</span><h2>Write the result—not the routine.</h2></div>
+  <div class="goal-guide-step reveal"><b>1</b><div><strong>WHAT HAVE I ACHIEVED?</strong><span>“I have lost 5 kg and now weigh 68 kg.”</span></div></div>
+  <div class="goal-guide-step reveal"><b>2</b><div><strong>WHAT HAS CHANGED?</strong><span>“My waist is 5 cm smaller and my clothes fit comfortably.”</span></div></div>
+  <div class="goal-guide-step reveal"><b>3</b><div><strong>HOW DO I FEEL?</strong><span>“I feel energetic, confident and refreshed.”</span></div></div>
+  <div class="goal-guide-step reveal"><b>4</b><div><strong>WHAT CAN I ENJOY NOW?</strong><span>“I happily wear my favourite clothes and play with my kids.”</span></div></div>
  </div>
 </div>
-<div class="goal-example-strip reveal"><b>EXAMPLE ONLY</b><span>By 1 April 2027, I will build a regular walking routine.<br>I will take a 20-minute walk on 4 days each week.<br>I will record each walk in my weekly tracker.<br>I will review my consistency every Sunday.</span></div></div>
-<div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span><b>13</b> / 20</span></div>
-<div class="webcam-safe" aria-hidden="true"></div><div class="notes-data" hidden>Take out the first card: My Health Goal. This is your immediate goal for roughly the next 90 days. On the first line, write the date and your goal: “By [date], I will [specific goal].” Use the remaining lines to explain the practical detail: which habit or action you will practise, how often you will do it and how you will track your progress. One example is: “By 1 April 2027, I will build a regular walking routine. I will take a 20-minute walk on four days each week. I will record each walk in my weekly tracker. I will review my consistency every Sunday.” This is only an example; adjust any activity to your current ability and professional guidance. Choose a goal that is personal, specific and realistic for you.</div></section>
+<div class="goal-example-strip reveal"><b>COMPLETE EXAMPLE</b><span>By my birthday on [date], I have lost 5 kg and now weigh 68 kg. My waist is 5 cm smaller. I feel energetic and confident. I comfortably wear my favourite clothes and enjoy active time with my children.</span></div></div><div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span><b>13</b> / 20</span></div><div class="webcam-safe" aria-hidden="true"></div><div class="notes-data" hidden>Take out Card 1: My Health Goal. Choose a meaningful date about 90 days from now. It could be your birthday, anniversary, New Year or another special occasion. The date is already part of the card prompt: “By [date], I…” Now write as if you have already achieved the goal. Do not write “I will walk” or “I will exercise.” Write the outcome: “I have lost five kilograms and now weigh 68 kilograms. My waist is five centimetres smaller. I feel energetic and confident. I comfortably wear my favourite clothes and enjoy active time with my children.” These are examples only; the numbers should be realistic and appropriate for you. Use the four lines to describe the main result, what has changed, how you feel and what you can enjoy now.</div></section>
 <section class="slide " data-index="13" data-label="CARD 2 · MY LONG-TERM HEALTH GOAL">
 <div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
-<div class="lesson-tag">CARD 2 · MY LONG-TERM HEALTH GOAL</div><h1 class="slide-title">Write your long-term health goal.</h1><p class="slide-subtitle">Use the second card to describe the healthier future you want to build over the coming years.</p>
+<div class="lesson-tag">CARD 2 · MY LONG-TERM HEALTH GOAL</div><h1 class="slide-title">Describe your future as if it is already true.</h1><p class="slide-subtitle">Choose a meaningful future date and write the healthy life you are already enjoying on that day.</p>
 <div class="content">
 <div class="goal-card-instruction-layout">
- <div class="goal-card-demo reveal">
-  <div class="goal-card-corner top"></div><div class="goal-card-corner bottom"></div>
-  <div class="goal-card-pill">My <em>Long-Term</em> Health Goal</div>
-  <div class="goal-card-by"><span class="goal-target">◎</span><b>By</b><i></i><b>, I</b><i></i></div>
-  <div class="goal-card-lines"><div></div><div></div><div></div></div>
-  <div class="goal-card-watermark">SMART HEALTH CLUB</div>
- </div>
+ <div class="goal-card-demo reveal"><div class="goal-card-corner top"></div><div class="goal-card-corner bottom"></div><div class="goal-card-pill">My <em>Long-Term</em> Health Goal</div><div class="goal-card-by"><span class="goal-target">◎</span><b>By</b><i></i><b>, I</b><i></i></div><div class="goal-card-lines"><div></div><div></div><div></div></div><div class="goal-card-watermark">SMART HEALTH CLUB</div></div>
  <div class="goal-card-guidance">
-  <div class="goal-guide-head reveal"><span>CARD 2 · YOUR FUTURE</span><h2>What exactly should I write?</h2></div>
-  <div class="goal-guide-step reveal"><b>1</b><div><strong>LINE 1 · FUTURE DATE + GOAL</strong><span>By [future date], I will [describe the future you want].</span></div></div>
-  <div class="goal-guide-step reveal"><b>2</b><div><strong>LINE 2 · ABILITY / EXPERIENCES</strong><span>I want to be able to [activity or experience].</span></div></div>
-  <div class="goal-guide-step reveal"><b>3</b><div><strong>LINE 3 · LIFESTYLE</strong><span>My everyday habits will include [what you want to sustain].</span></div></div>
-  <div class="goal-guide-step reveal"><b>4</b><div><strong>LINE 4 · WHY IT MATTERS</strong><span>This matters because [your personal reason].</span></div></div>
+  <div class="goal-guide-head reveal"><span>CARD 2 · YOUR FUTURE</span><h2>Write the life you are enjoying.</h2></div>
+  <div class="goal-guide-step reveal"><b>1</b><div><strong>HOW IS YOUR HEALTH?</strong><span>“I am strong, fit, energetic and independent.”</span></div></div>
+  <div class="goal-guide-step reveal"><b>2</b><div><strong>WHAT CAN YOU DO?</strong><span>“I hike, travel and play actively with my children.”</span></div></div>
+  <div class="goal-guide-step reveal"><b>3</b><div><strong>HOW DO YOU FEEL?</strong><span>“I feel confident and comfortable in my body.”</span></div></div>
+  <div class="goal-guide-step reveal"><b>4</b><div><strong>WHY DOES IT MATTER?</strong><span>“I enjoy a full life and am present for my family.”</span></div></div>
  </div>
 </div>
-<div class="goal-example-strip reveal"><b>EXAMPLE ONLY</b><span>By 1 January 2030, I will have a sustainable, active lifestyle.<br>I want to enjoy walks, hikes and travel with confidence.<br>My routine will support movement, nourishment and recovery.<br>I want to stay energetic, capable and independent.</span></div></div>
-<div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span><b>14</b> / 20</span></div>
-<div class="webcam-safe" aria-hidden="true"></div><div class="notes-data" hidden>Now take out the second card: My Long-Term Health Goal. This card is about the future you want to build over the coming years. Choose a meaningful future date. On the first line write: “By [future date], I will [describe the healthier future you want].” Use the other lines to describe the abilities and activities you want to enjoy, the lifestyle habits you want to sustain and why that future matters to you. For example: “By 1 January 2030, I will have a sustainable, active lifestyle. I want to enjoy walks, hikes and travel with confidence. My routine will support movement, nourishment and recovery. I want to stay energetic, capable and independent.” This is just an illustration. Your long-term goal should reflect your values and the life you want to live. It is a direction to work towards, not a promise that every health outcome can be controlled.</div></section>
+<div class="goal-example-strip reveal"><b>COMPLETE EXAMPLE</b><span>By our 20th wedding anniversary on [date], I am fit, energetic and independent. I enjoy travel, hikes and active family time. I feel confident in my body and am present for my children’s milestones.</span></div></div><div class="footer"><span>SMART HEALTH CLUB · HEALTH UPGRADE BLUEPRINT</span><span><b>14</b> / 20</span></div><div class="webcam-safe" aria-hidden="true"></div><div class="notes-data" hidden>Now take out Card 2: My Long-Term Health Goal. Choose a meaningful future date—perhaps a wedding anniversary, a child’s milestone, a family celebration or a New Year several years away. Complete the sentence as if that future is already true. For example: “By our 20th wedding anniversary on [date], I am fit, energetic and independent. I enjoy travel, hikes and active family time. I feel confident in my body and am present for my children’s milestones.” Think about your health, abilities, feelings and the people or experiences that matter to you. This is your long-term vision, not a list of tasks. Make it personal and exciting.</div></section>
 <section class="slide " data-index="14" data-label="CONNECT YOUR TWO GOALS">
 <div class="brand-row"><div class="logo-box" role="img" aria-label="Smart Health Club logo"></div><div class="brand-meta"><div class="brand-name">SMART HEALTH CLUB</div><div class="brand-sub">THINK SMART. LIVE HEALTHY.</div></div></div>
 <div class="lesson-tag">CONNECT YOUR TWO GOALS</div><h1 class="slide-title">Make your immediate goal the first milestone.</h1><p class="slide-subtitle">Check that the goal you are working on now helps you move towards the future you described.</p>
