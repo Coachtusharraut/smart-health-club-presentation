@@ -492,28 +492,6 @@ p{margin:0;color:var(--muted);font:500 27px/1.35 Inter,Arial,sans-serif}
   .aam-food{padding:12px}
 }
 
-
-/* One clear teaching point per tap/swipe; layout stays inside the content column. */
-.reveal .aam-scale.step.show{display:grid!important}
-.reveal .aam-foods.step.show{display:grid!important}
-.reveal .upgrade-row.step.show{display:grid!important}
-
-.reveal{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:center!important;gap:18px!important;width:100%!important;height:100%!important;min-height:0!important}
-.reveal{opacity:1!important;transform:none!important;transition:none!important}
-.reveal .step{display:none!important;opacity:0!important;visibility:hidden!important;transform:translateY(10px);width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
-.reveal .step.show{display:flex!important;opacity:1!important;visibility:visible!important;transform:none!important;animation:stepIn .22s ease-out both}
-@keyframes stepIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-.problem-layout,.reason-layout,.reflection-layout,.upgrade-layout,.action-layout{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:center!important;gap:16px!important;width:100%!important;height:100%!important;min-height:0!important}
-.problem-visual,.reason-card,.reflection-card{width:100%!important;min-height:0!important;max-height:100%!important;padding:18px 22px!important;gap:8px!important}
-.problem-image{height:180px!important;max-height:180px!important}
-.problem-question,.closing-line{width:100%!important;grid-column:auto!important;margin:0!important}
-.aam-layout{width:100%!important;min-height:0!important;justify-content:center!important;gap:18px!important}
-.aam-scale{width:100%!important}
-.aam-foods{width:100%!important}
-.aam-note{width:100%!important;max-width:100%!important}
-.upgrade-row{width:100%!important;min-height:86px!important}
-.action-step{width:100%!important;min-height:150px!important;max-height:100%!important}
-
 </style>
 </head>
 <body>
@@ -528,7 +506,7 @@ p{margin:0;color:var(--muted);font:500 27px/1.35 Inter,Arial,sans-serif}
   <h1>Overfed… but undernourished?</h1>
   <p class="sub">Can someone eat plenty, carry excess body fat, and still have nutrient deficiencies?</p>
   <div class="content"><div class="reveal problem-layout">
-    <div class="problem-visual step">
+    <div class="problem-visual">
       <svg class="problem-image" viewBox="0 0 420 230" role="img" aria-label="Illustration of an overweight adult beside calorie-dense fast food">
         <rect x="8" y="8" width="404" height="214" rx="22" fill="#F7E9DF"/>
         <circle cx="132" cy="62" r="34" fill="#C98762"/><path d="M96 54q8-43 69-26l13 28q-31-18-82-2" fill="#263B4B"/>
@@ -540,7 +518,7 @@ p{margin:0;color:var(--muted);font:500 27px/1.35 Inter,Arial,sans-serif}
       </svg>
       <strong>Plenty of calories</strong><span>Excess body fat can coexist with poor food quality.</span>
     </div>
-    <div class="problem-visual step">
+    <div class="problem-visual">
       <svg class="problem-image" viewBox="0 0 420 230" role="img" aria-label="Illustration of a blood test report highlighting low vitamin B12">
         <rect x="8" y="8" width="404" height="214" rx="22" fill="#E8F0F4"/>
         <rect x="105" y="18" width="215" height="194" rx="12" fill="#fff" stroke="#C6D5DF" stroke-width="3"/>
@@ -554,7 +532,7 @@ p{margin:0;color:var(--muted);font:500 27px/1.35 Inter,Arial,sans-serif}
       </svg>
       <strong>Possible nutrient gaps</strong><span>Some people may also have low B12, vitamin D or other nutrient levels.</span>
     </div>
-    <div class="problem-question step">More food does not always mean better nourishment.</div>
+    <div class="problem-question">More food does not always mean better nourishment.</div>
   </div></div>
   <div class="footer"><span>DAY 2 · VIDEO 2 · WHAT YOU EAT</span><span class="counter">01 / 06</span></div>
 </section>
@@ -565,9 +543,9 @@ p{margin:0;color:var(--muted);font:500 27px/1.35 Inter,Arial,sans-serif}
   <h1>It's not just how much you eat. It's what you eat.</h1>
   <p class="sub">Food can fill your stomach without giving you a balanced range of nutrients.</p>
   <div class="content"><div class="reveal reason-layout">
-    <div class="reason-card step"><div class="reason-icon">🍕</div><strong>More processed choices</strong><p>Packaged snacks, sugary drinks and many refined foods can add calories quickly.</p></div>
-    <div class="reason-card step"><div class="reason-icon">🥗</div><strong>Less nourishing variety</strong><p>Meals may miss vegetables, fruits, pulses, nuts and other nutrient-rich foods.</p></div>
-    <div class="problem-question step">The goal is not simply to eat less. It is to nourish your body better.</div>
+    <div class="reason-card"><div class="reason-icon">🍕</div><strong>More processed choices</strong><p>Packaged snacks, sugary drinks and many refined foods can add calories quickly.</p></div>
+    <div class="reason-card"><div class="reason-icon">🥗</div><strong>Less nourishing variety</strong><p>Meals may miss vegetables, fruits, pulses, nuts and other nutrient-rich foods.</p></div>
+    <div class="problem-question">The goal is not simply to eat less. It is to nourish your body better.</div>
   </div></div>
   <div class="footer"><span>DAY 2 · VIDEO 2 · WHAT YOU EAT</span><span class="counter">02 / 06</span></div>
 </section>
@@ -578,12 +556,12 @@ p{margin:0;color:var(--muted);font:500 27px/1.35 Inter,Arial,sans-serif}
   <h1>Understand the food choices on your plate.</h1>
   <p class="sub">A simple visual framework for becoming more aware of your everyday food pattern.</p>
   <div class="content"><div class="reveal aam-layout">
-    <div class="aam-scale step"><div class="scale-label left">ACID-FORMING<br/>CHOICES</div><div class="scale-track"><span class="scale-dot"></span><span class="scale-neutral">7</span></div><div class="scale-label right">ALKALINE-FORMING<br/>CHOICES</div></div>
-    <div class="aam-foods step">
+    <div class="aam-scale"><div class="scale-label left">ACID-FORMING<br/>CHOICES</div><div class="scale-track"><span class="scale-dot"></span><span class="scale-neutral">7</span></div><div class="scale-label right">ALKALINE-FORMING<br/>CHOICES</div></div>
+    <div class="aam-foods">
       <div class="aam-food acidic"><div class="food-emoji">🥤 🍪 🍟</div><strong>More processed choices</strong><span>Soft drinks · packaged snacks · frequent refined foods</span></div>
       <div class="aam-food alkaline"><div class="food-emoji">🥬 🍎 🫘</div><strong>More whole, plant-rich choices</strong><span>Vegetables · fruits · pulses · nuts and seeds</span></div>
     </div>
-    <div class="aam-note step">In the AAM dietary framework, foods are described as acid-forming or alkaline-forming. This is a food-choice guide—not a measure of your blood pH.</div>
+    <div class="aam-note">In the AAM dietary framework, foods are described as acid-forming or alkaline-forming. This is a food-choice guide—not a measure of your blood pH.</div>
   </div></div>
   <div class="footer"><span>DAY 2 · VIDEO 2 · WHAT YOU EAT</span><span class="counter">03 / 06</span></div>
 </section>
@@ -594,9 +572,9 @@ p{margin:0;color:var(--muted);font:500 27px/1.35 Inter,Arial,sans-serif}
   <h1>Which side does your plate lean towards?</h1>
   <p class="sub">Think about what you eat regularly—not just what you ate today.</p>
   <div class="content"><div class="reveal reflection-layout">
-    <div class="reflection-card step"><div class="food-emoji">🍪 🥤 🍕</div><strong>More packaged and refined foods?</strong><span>Biscuits, chips, sugary drinks and frequent bakery foods.</span></div>
-    <div class="reflection-card step"><div class="food-emoji">🥗 🍲 🍌</div><strong>More whole foods?</strong><span>Dal, vegetables, fruits, whole grains, nuts and seeds.</span></div>
-    <div class="problem-question step">Be honest with yourself. What does your usual plate look like?</div>
+    <div class="reflection-card"><div class="food-emoji">🍪 🥤 🍕</div><strong>More packaged and refined foods?</strong><span>Biscuits, chips, sugary drinks and frequent bakery foods.</span></div>
+    <div class="reflection-card"><div class="food-emoji">🥗 🍲 🍌</div><strong>More whole foods?</strong><span>Dal, vegetables, fruits, whole grains, nuts and seeds.</span></div>
+    <div class="problem-question">Be honest with yourself. What does your usual plate look like?</div>
   </div></div>
   <div class="footer"><span>DAY 2 · VIDEO 2 · WHAT YOU EAT</span><span class="counter">04 / 06</span></div>
 </section>
@@ -607,10 +585,10 @@ p{margin:0;color:var(--muted);font:500 27px/1.35 Inter,Arial,sans-serif}
   <h1>Small swaps. Better everyday choices.</h1>
   <p class="sub">You don't need a fancy diet. Start with familiar Indian foods.</p>
   <div class="content"><div class="reveal upgrade-layout">
-    <div class="upgrade-row step"><div class="upgrade-from">🍪 Biscuits with tea</div><div class="upgrade-arrow">→</div><div class="upgrade-to">🍎 Fruit or roasted chana</div></div>
-    <div class="upgrade-row step"><div class="upgrade-from">🥤 Sugary drinks</div><div class="upgrade-arrow">→</div><div class="upgrade-to">💧 Water or unsweetened drinks</div></div>
-    <div class="upgrade-row step"><div class="upgrade-from">🍞 Refined foods often</div><div class="upgrade-arrow">→</div><div class="upgrade-to">🌾 Whole grains more often</div></div>
-    <div class="upgrade-row step"><div class="upgrade-from">🍽️ Meals low in variety</div><div class="upgrade-arrow">→</div><div class="upgrade-to">🥬 Add vegetables and dal</div></div>
+    <div class="upgrade-row"><div class="upgrade-from">🍪 Biscuits with tea</div><div class="upgrade-arrow">→</div><div class="upgrade-to">🍎 Fruit or roasted chana</div></div>
+    <div class="upgrade-row"><div class="upgrade-from">🥤 Sugary drinks</div><div class="upgrade-arrow">→</div><div class="upgrade-to">💧 Water or unsweetened drinks</div></div>
+    <div class="upgrade-row"><div class="upgrade-from">🍞 Refined foods often</div><div class="upgrade-arrow">→</div><div class="upgrade-to">🌾 Whole grains more often</div></div>
+    <div class="upgrade-row"><div class="upgrade-from">🍽️ Meals low in variety</div><div class="upgrade-arrow">→</div><div class="upgrade-to">🥬 Add vegetables and dal</div></div>
   </div></div>
   <div class="footer"><span>DAY 2 · VIDEO 2 · WHAT YOU EAT</span><span class="counter">05 / 06</span></div>
 </section>
@@ -621,10 +599,10 @@ p{margin:0;color:var(--muted);font:500 27px/1.35 Inter,Arial,sans-serif}
   <h1>One better food choice. Starting today.</h1>
   <p class="sub">Observe your usual food pattern and make one simple upgrade.</p>
   <div class="content"><div class="reveal action-layout">
-    <div class="action-step step"><span>01</span><strong>NOTICE</strong><p>What do I eat most often?</p></div>
-    <div class="action-step step"><span>02</span><strong>ADD</strong><p>Can I add a fruit, vegetable or dal?</p></div>
-    <div class="action-step step"><span>03</span><strong>SWAP</strong><p>Can I replace one packaged choice?</p></div>
-    <div class="closing-line step">Don't aim for perfection. Build a better pattern, one meal at a time.</div>
+    <div class="action-step"><span>01</span><strong>NOTICE</strong><p>What do I eat most often?</p></div>
+    <div class="action-step"><span>02</span><strong>ADD</strong><p>Can I add a fruit, vegetable or dal?</p></div>
+    <div class="action-step"><span>03</span><strong>SWAP</strong><p>Can I replace one packaged choice?</p></div>
+    <div class="closing-line">Don't aim for perfection. Build a better pattern, one meal at a time.</div>
   </div></div>
   <div class="footer"><span>DAY 2 · VIDEO 2 · WHAT YOU EAT</span><span class="counter">06 / 06</span></div>
 </section>
@@ -680,17 +658,17 @@ p{margin:0;color:var(--muted);font:500 27px/1.35 Inter,Arial,sans-serif}
     updateStatus();
   }
   function next() {
-    const pending = slides[current].querySelector('.reveal .step:not(.show)');
+    const pending = slides[current].querySelector('.reveal:not(.show)');
     if (pending) { pending.classList.add('show'); return; }
     if (current < slides.length - 1) show(current + 1);
   }
   function previous() {
-    const visible = Array.from(slides[current].querySelectorAll('.reveal .step.show'));
+    const visible = Array.from(slides[current].querySelectorAll('.reveal.show'));
     if (visible.length) { visible[visible.length - 1].classList.remove('show'); return; }
     if (current > 0) show(current - 1);
   }
   function replay() {
-    slides[current].querySelectorAll('.reveal .step').forEach(node => node.classList.remove('show'));
+    slides[current].querySelectorAll('.reveal').forEach(node => node.classList.remove('show'));
   }
   async function toggleFullscreen() {
     try {
