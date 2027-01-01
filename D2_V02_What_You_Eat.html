@@ -300,18 +300,28 @@ p{margin:0;color:var(--muted);font:500 27px/1.35 Inter,Arial,sans-serif}
 .micro-role-grid div{min-width:0;padding:clamp(10px,1.4vw,22px)}
 .micro-role-grid b{font-size:clamp(15px,1.5vw,22px)}
 .micro-role-grid span{font-size:clamp(13px,1.2vw,18px)}
-@media(max-width:900px){
- .slide{padding:30px 42px 66px}
- .slide .brand-row{flex-basis:90px;min-height:90px;height:90px;gap:14px}
- .slide .brand-name{font-size:clamp(13px,1.6vw,20px)}
- .slide .brand-sub{font-size:clamp(8px,.9vw,12px)}
- .slide .tag{font-size:clamp(9px,1vw,13px);margin-top:4px}
- .slide h1{font-size:clamp(30px,5vw,58px);line-height:1.05;margin-top:8px}
- .slide .sub{font-size:clamp(14px,1.8vw,20px);margin-top:7px}
- .slide .content{margin-top:14px}
- .slide .footer{left:42px;right:42px;bottom:22px;font-size:clamp(9px,1vw,13px)}
- .concept-stage .concept-word{min-height:75px;padding:14px 26px}
-}
+/* Fixed 1920x1080 slide canvas scales as a whole on phones. Keep typography in canvas units. */
+.slide{box-sizing:border-box;padding:50px 92px 92px}
+.slide .brand-row{height:136px;min-height:136px;flex:0 0 136px}
+.slide .brand-name{font-size:34px}
+.slide .brand-sub{font-size:18px}
+.slide .tag{font-size:21px;margin-top:18px}
+.slide h1{font-size:68px;line-height:1.08;margin:12px 0 0;max-width:100%;overflow-wrap:anywhere}
+.slide .sub{font-size:26px;line-height:1.35;margin-top:10px;max-width:100%}
+.slide .content{margin-top:20px;overflow:hidden;min-height:0}
+.slide .content>*{max-width:100%;max-height:100%;box-sizing:border-box}
+.slide .footer{left:92px;right:92px;bottom:34px;font-size:17px}
+.slide .dist-card{padding:24px}
+.slide .dist-card p{font-size:22px;line-height:1.4}
+.slide .detail-card{padding:18px 24px}
+.slide .detail-card b{font-size:25px}
+.slide .detail-card p{font-size:21px;line-height:1.4}
+.slide .swap{grid-template-columns:90px minmax(0,1fr) 45px minmax(0,1.4fr);font-size:54px;padding:14px 20px}
+.slide .swap b,.slide .swap strong{font-size:25px;line-height:1.25}
+.slide .lesson-stack{gap:14px}
+.slide .food-side li{font-size:21px;line-height:1.35}
+.slide .daily-log-row{min-height:48px}
+@media(max-width:900px){.app{gap:7px}.stage-wrap{width:min(calc(100vw - 16px),calc(177.7778dvh - 130px))}}
 
 
 /* Premium, visual pH teaching slide */
