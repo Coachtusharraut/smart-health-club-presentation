@@ -431,6 +431,61 @@ p{margin:0;color:var(--muted);font:500 27px/1.35 Inter,Arial,sans-serif}
 .closing-line{grid-column:1/-1;background:var(--navy);color:white;border-radius:20px;padding:24px;text-align:center;font-size:clamp(22px,2vw,34px);font-weight:800}
 @media(max-width:900px){.problem-layout,.reason-layout,.reflection-layout{grid-template-columns:1fr 1fr}.upgrade-row{grid-template-columns:1fr 42px 1fr;padding:12px}.action-layout{gap:12px}.action-step{padding:15px}}
 
+
+/* Design refinement: keep the presenter video inset clear on every slide */
+.slide .webcam-safe{
+  position:absolute!important;top:auto!important;right:54px!important;bottom:108px!important;
+  width:420px!important;height:236px!important;display:block!important;
+  background:var(--ivory)!important;border:0!important;border-radius:0!important;
+  z-index:20!important;pointer-events:none!important;box-shadow:none!important;
+}
+/* Stronger type hierarchy and more balanced visual proportions */
+.slide h1{font-size:clamp(70px,4.2vw,82px)!important;line-height:1.06!important;max-width:1450px!important}
+.slide .sub{font-size:clamp(29px,1.65vw,34px)!important;line-height:1.3!important}
+.slide .tag{font-size:23px!important;letter-spacing:.08em!important}
+.slide .content{margin-top:18px!important;overflow:visible!important}
+.problem-layout,.reason-layout,.reflection-layout,.upgrade-layout,.action-layout{gap:22px!important}
+.problem-layout{grid-template-columns:1fr 1fr!important;grid-template-rows:minmax(0,1fr) auto!important;align-content:stretch!important}
+.problem-visual,.reason-card,.reflection-card{padding:20px 24px!important;border-radius:22px!important;gap:10px!important;min-height:0!important}
+.problem-image{width:100%;height:210px;max-height:210px;display:block;object-fit:contain}
+.problem-visual strong,.reason-card strong,.reflection-card strong{font-size:clamp(28px,1.75vw,34px)!important;line-height:1.15!important}
+.problem-visual span,.reason-card p,.reflection-card span{font-size:clamp(22px,1.25vw,25px)!important;line-height:1.3!important}
+.problem-question{font-size:clamp(27px,1.8vw,34px)!important;padding:17px 26px!important;border-radius:17px!important}
+.reason-layout,.reflection-layout{grid-template-columns:1fr 1fr!important;grid-template-rows:minmax(0,1fr) auto!important;align-content:stretch!important}
+.reason-icon{font-size:48px!important}
+.aam-layout{gap:25px!important;justify-content:flex-start!important;padding-top:8px!important}
+.aam-scale{grid-template-columns:1fr 4.4fr 1fr!important;gap:24px!important}
+.scale-label{font-size:clamp(22px,1.5vw,28px)!important}
+.scale-track{height:48px!important;border-radius:28px!important}
+.scale-dot{width:52px!important;height:52px!important;border-width:6px!important}
+.scale-neutral{top:53px!important;font-size:19px!important}
+.aam-foods{gap:24px!important}
+.aam-food{padding:20px 24px!important;gap:9px!important;border-radius:20px!important}
+.aam-food .food-emoji{font-size:clamp(50px,3.5vw,68px)!important}
+.aam-food strong{font-size:clamp(27px,1.75vw,34px)!important}
+.aam-food span{font-size:clamp(21px,1.3vw,25px)!important;line-height:1.3!important}
+.aam-note{font-size:19px!important;max-width:1300px!important}
+.upgrade-row{padding:13px 20px!important;border-radius:16px!important;gap:10px!important}
+.upgrade-from,.upgrade-to{font-size:clamp(24px,1.5vw,29px)!important;line-height:1.2!important}
+.upgrade-arrow{font-size:32px!important}
+.action-layout{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:minmax(0,1fr) auto!important}
+.action-step{padding:18px 20px!important;gap:10px!important;border-radius:20px!important}
+.action-step span{font-size:34px!important}
+.action-step strong{font-size:29px!important}
+.action-step p{font-size:24px!important;line-height:1.25!important}
+.closing-line{font-size:clamp(27px,1.8vw,34px)!important;padding:19px 24px!important}
+@media(max-width:900px){
+  .slide .webcam-safe{right:22px!important;bottom:86px!important;width:32%!important;height:20%!important}
+  .slide h1{font-size:clamp(34px,4.2vw,70px)!important}
+  .slide .sub{font-size:clamp(18px,1.65vw,29px)!important}
+  .problem-image{height:150px;max-height:150px}
+  .problem-visual strong,.reason-card strong,.reflection-card strong{font-size:clamp(18px,1.75vw,28px)!important}
+  .problem-visual span,.reason-card p,.reflection-card span{font-size:clamp(15px,1.25vw,22px)!important}
+  .aam-scale{grid-template-columns:1fr 3fr 1fr;gap:10px}
+  .aam-foods{gap:12px}
+  .aam-food{padding:12px}
+}
+
 </style>
 </head>
 <body>
@@ -445,8 +500,32 @@ p{margin:0;color:var(--muted);font:500 27px/1.35 Inter,Arial,sans-serif}
   <h1>Overfed… but undernourished?</h1>
   <p class="sub">Can someone eat plenty, carry excess body fat, and still have nutrient deficiencies?</p>
   <div class="content"><div class="reveal problem-layout">
-    <div class="problem-visual"><div class="food-emoji">🍟 🍔 🥤</div><strong>Plenty of calories</strong><span>Frequent energy-dense, highly processed choices</span></div>
-    <div class="problem-visual"><div class="food-emoji">📋 🧪</div><strong>Yet nutrient gaps</strong><span>Some people may also have low levels of nutrients such as B12 or vitamin D.</span></div>
+    <div class="problem-visual">
+      <svg class="problem-image" viewBox="0 0 420 230" role="img" aria-label="Illustration of an overweight adult beside calorie-dense fast food">
+        <rect x="8" y="8" width="404" height="214" rx="22" fill="#F7E9DF"/>
+        <circle cx="132" cy="62" r="34" fill="#C98762"/><path d="M96 54q8-43 69-26l13 28q-31-18-82-2" fill="#263B4B"/>
+        <path d="M78 202q-5-90 54-102 66-7 85 102" fill="#477A68"/>
+        <path d="M100 122q33 25 66 0l25 80H75z" fill="#E4B65C"/>
+        <rect x="253" y="135" width="52" height="63" rx="8" fill="#D99B36"/><path d="M250 134h58l-8-18h-42z" fill="#B74C39"/>
+        <path d="M258 110h48l-8-18h-32z" fill="#E6C16B"/><rect x="326" y="114" width="43" height="83" rx="8" fill="#D85B4D"/><path d="M326 128h43" stroke="#fff" stroke-width="6"/><path d="M344 114l8-24" stroke="#6B8E73" stroke-width="5" stroke-linecap="round"/>
+        <path d="M235 199h150" stroke="#C9B9A7" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <strong>Plenty of calories</strong><span>Excess body fat can coexist with poor food quality.</span>
+    </div>
+    <div class="problem-visual">
+      <svg class="problem-image" viewBox="0 0 420 230" role="img" aria-label="Illustration of a blood test report highlighting low vitamin B12">
+        <rect x="8" y="8" width="404" height="214" rx="22" fill="#E8F0F4"/>
+        <rect x="105" y="18" width="215" height="194" rx="12" fill="#fff" stroke="#C6D5DF" stroke-width="3"/>
+        <rect x="124" y="35" width="90" height="12" rx="6" fill="#294C65"/><rect x="124" y="56" width="175" height="5" rx="3" fill="#D6E0E6"/>
+        <text x="124" y="86" font-size="13" font-family="Arial" font-weight="700" fill="#294C65">NUTRIENT PANEL</text>
+        <text x="124" y="112" font-size="14" font-family="Arial" fill="#536878">Vitamin B12</text><rect x="124" y="121" width="164" height="9" rx="4" fill="#E5EBEF"/><rect x="124" y="121" width="58" height="9" rx="4" fill="#D85B4D"/>
+        <rect x="124" y="141" width="80" height="24" rx="6" fill="#FBE8E5"/><text x="134" y="158" font-size="13" font-family="Arial" font-weight="700" fill="#B4453C">LOW*</text>
+        <text x="124" y="188" font-size="12" font-family="Arial" fill="#758695">*Illustrative report only</text>
+        <circle cx="335" cy="76" r="25" fill="#DCE9DF"/><path d="M335 61v30M320 76h30" stroke="#39734B" stroke-width="6" stroke-linecap="round"/>
+        <path d="M58 175h27m-13-13v27" stroke="#D49A28" stroke-width="7" stroke-linecap="round"/>
+      </svg>
+      <strong>Possible nutrient gaps</strong><span>Some people may also have low B12, vitamin D or other nutrient levels.</span>
+    </div>
     <div class="problem-question">More food does not always mean better nourishment.</div>
   </div></div>
   <div class="footer"><span>DAY 2 · VIDEO 2 · WHAT YOU EAT</span><span class="counter">01 / 06</span></div>
